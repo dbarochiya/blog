@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="night">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Local Studio · Dhruv Barochiya</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <script>(function(){try{var s=localStorage.getItem('theme');document.documentElement.dataset.theme=(s==='day'||s==='night')?s:'night';}catch(e){}})();</script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    :root, html[data-theme="night"] {
+      --bg: #090a0e; --panel: #0e1016; --surface: #13161e; --input: #0a0c10;
+      --text: #f4f4f5; --muted: #a1a1aa; --faint: #71717a;
+      --rule: rgba(255,255,255,0.10); --rule-soft: rgba(255,255,255,0.06);
+      --accent: #34d399; --accent-ink: #090a0e; --danger: #f87171; --amber: #fbbf24;
+      color-scheme: dark;
+    }
+    html[data-theme="day"] {
+      --bg: #f6f6f2; --panel: #ffffff; --surface: #f1f1ec; --input: #ffffff;
+      --text: #090a0e; --muted: #52525b; --faint: #686872;
+      --rule: rgba(9,10,14,0.13); --rule-soft: rgba(9,10,14,0.08);
+      --accent: #047857; --accent-ink: #ffffff; --danger: #dc2626; --amber: #c2410c;
+      color-scheme: light;
+    }
+    html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif; font-size: 13.5px; }
+    .mono { font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; }
+    .app { display: grid; grid-template-columns: 210px minmax(0, 1fr) var(--preview-w, 42%); height: 100vh; overflow: hidden; }
+    .app.no-preview { grid-template-columns: 210px minmax(0, 1fr); }
+    .app.no-preview .preview-pane { display: none; }
+
+    /* Sidebar */
+    .side { background: var(--panel); border-right: 1px solid var(--rule); padding: 16px 12px; display: flex; flex-direction: column; gap: 6px; overflow-y: auto; }
+    .brand { padding: 4px 10px 14px; border-bottom: 1px solid var(--rule-soft); margin-bottom: 8px; }
+    .brand-title { font-weight: 700; font-size: 14px; }
+    .brand-sub { font-size: 10.5px; color: var(--accent); margin-top: 2px; }
+    .nav-btn { display: flex; align-items: center; justify-content: space-between; width: 100%; background: none; border: none; color: var(--muted); padding: 8px 10px; border-radius: 8px; cursor: pointer; font: inherit; font-weight: 500; text-align: left; }
+    .nav-btn:hover { background: var(--surface); color: var(--text); }
+    .nav-btn.is-active { background: var(--accent); color: var(--accent-ink); font-weight: 700; }
+    .nav-count { font-size: 11px; opacity: 0.78; }
+    .side-spacer { flex: 1; }
+    .side-action { width: 100%; background: var(--surface); border: 1px solid var(--rule); color: var(--text); padding: 7px 10px; border-radius: 8px; cursor: pointer; font-size: 12px; text-decoration: none; text-align: center; display: block; }
+    .side-action:hover { border-color: var(--accent); }
+
+    /* Editor Pane */
+    .editor-pane { display: flex; flex-direction: column; min-width: 0; height: 100vh; overflow: hidden; }
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 20px; border-bottom: 1px solid var(--rule); background: var(--panel); flex-shrink: 0; }
+    .topbar h1 { margin: 0; font-size: 15px; font-weight: 600; }
+    .topbar-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .btn { border: 1px solid var(--rule); background: var(--surface); color: var(--text); padding: 6px 12px; border-radius: 8px; cursor: pointer; font: inherit; font-size: 12px; font-weight: 500; }
+    .btn:hover { border-color: var(--accent); }
+    .btn-primary { background: var(--accent); color: var(--accent-ink); border-color: transparent; font-weight: 700; }
+    .btn-primary:disabled { opacity: 0.5; cursor: wait; }
+    .btn-danger { color: var(--danger); }
+    .btn-sm { padding: 4px 8px; font-size: 11.5px; }
+    .scroll { flex: 1; overflow-y: auto; padding: 20px; display: flex; flex-direction: column; gap: 16px; }
+
+    /* Forms & Cards */
+    .card { border: 1px solid var(--rule); border-radius: 12px; background: var(--panel); padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+    .card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .card-title { font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); }
+    .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px; }
+    .field { display: flex; flex-direction: column; gap: 4px; }
+    .field label { font-size: 11px; font-weight: 500; color: var(--muted); }
+    input[type="text"], input[type="email"], input[type="url"], select, textarea {
+      width: 100%; border: 1px solid var(--rule); border-radius: 8px; background: var(--input); color: var(--text);
+      padding: 7px 10px; font: inherit; font-size: 13px; outline: none;
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--accent); }
+    textarea { resize: vertical; min-height: 70px; line-height: 1.55; }
+    .md-area { min-height: 360px; font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; font-size: 12.5px; line-height: 1.65; }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 4px; padding: 6px; border: 1px solid var(--rule); border-radius: 8px; background: var(--surface); }
+    .tb-btn { background: none; border: 1px solid transparent; color: var(--text); padding: 3px 8px; border-radius: 5px; cursor: pointer; font-size: 11.5px; }
+    .tb-btn:hover { border-color: var(--rule); background: var(--panel); }
+
+    .row-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; border: 1px solid var(--rule-soft); border-radius: 9px; background: var(--surface); cursor: pointer; }
+    .row-item:hover { border-color: var(--accent); }
+    .row-item.is-selected { border-color: var(--accent); }
+    .pill { font-size: 10.5px; padding: 2px 7px; border-radius: 999px; border: 1px solid var(--rule); color: var(--muted); }
+    .pill-pub { color: var(--accent); border-color: var(--accent); }
+    .pill-draft { color: var(--amber); border-color: var(--amber); }
+
+    .md-preview { padding: 16px; border: 1px solid var(--rule); border-radius: 10px; background: var(--input); line-height: 1.72; font-size: 14.5px; max-height: 460px; overflow-y: auto; }
+    .md-preview img { max-width: 100%; height: auto; border-radius: 8px; }
+    .md-preview pre { background: #07090d; color: #e5e7eb; padding: 12px; border-radius: 8px; overflow-x: auto; }
+
+    /* Live Site Preview */
+    .preview-pane { border-left: 1px solid var(--rule); display: flex; flex-direction: column; background: var(--surface); height: 100vh; }
+    .preview-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 14px; border-bottom: 1px solid var(--rule); background: var(--panel); }
+    .preview-wrap { flex: 1; display: flex; justify-content: center; overflow: auto; padding: 0; background: var(--bg); }
+    .preview-wrap.is-mob { padding: 16px; }
+    .preview-wrap iframe { border: none; width: 100%; height: 100%; background: var(--bg); }
+    .preview-wrap.is-mob iframe { width: 375px; height: 780px; border-radius: 16px; border: 1px solid var(--rule); box-shadow: 0 18px 40px rgba(0,0,0,0.35); }
+
+    /* Toast */
+    .toast { position: fixed; right: 20px; bottom: 20px; padding: 10px 14px; border-radius: 10px; background: var(--accent); color: var(--accent-ink); font-weight: 700; font-size: 12.5px; box-shadow: 0 10px 28px rgba(0,0,0,0.35); opacity: 0; transform: translateY(10px); pointer-events: none; transition: opacity 0.18s ease, transform 0.18s ease; z-index: 99; }
+    .toast.is-show { opacity: 1; transform: translateY(0); }
+    .toast.is-err { background: var(--danger); color: #fff; }
+    @media (max-width: 1020px) { .app { grid-template-columns: 185px minmax(0, 1fr); } .preview-pane { display: none; } }
+  </style>
+</head>
+<body>
+  <div id="app" class="app">
+    <aside class="side">
+      <div class="brand">
+        <div class="brand-title">Local Studio</div>
+        <div class="brand-sub mono">127.0.0.1 only · saves to disk</div>
+      </div>
+      <button class="nav-btn is-active" data-tab="builds">Builds &amp; Tools <span class="nav-count mono" id="cnt-builds">0</span></button>
+      <button class="nav-btn" data-tab="posts">Posts &amp; Notes <span class="nav-count mono" id="cnt-posts">0</span></button>
+      <button class="nav-btn" data-tab="writing">Substack / Links <span class="nav-count mono" id="cnt-writing">0</span></button>
+      <button class="nav-btn" data-tab="site">Profile &amp; About</button>
+      <div class="side-spacer"></div>
+      <button class="side-action mono" id="btn-sync">↻ Sync Substack RSS</button>
+      <a class="side-action mono" href="/" target="_blank" rel="noopener">Open Live Site ↗</a>
+      <button class="side-action mono" id="btn-theme">Night / Day</button>
+    </aside>
+
+    <section class="editor-pane">
+      <header class="topbar">
+        <h1 id="pane-title">Builds &amp; Tools</h1>
+        <div class="topbar-actions">
+          <button class="btn" id="btn-toggle-preview">Hide Preview</button>
+          <button class="btn btn-primary" id="btn-save">Save &amp; Rebuild</button>
+        </div>
+      </header>
+      <div id="editor-scroll" class="scroll"></div>
+    </section>
+
+    <aside class="preview-pane">
+      <div class="preview-bar">
+        <span class="mono" style="font-size:11px;color:var(--muted);" id="preview-url">/</span>
+        <div style="display:flex;gap:6px;">
+          <button class="btn btn-sm btn-primary" id="btn-pv-desk">Desktop</button>
+          <button class="btn btn-sm" id="btn-pv-mob">375px</button>
+          <button class="btn btn-sm" id="btn-pv-reload" title="Reload preview">↻</button>
+        </div>
+      </div>
+      <div id="preview-wrap" class="preview-wrap">
+        <iframe id="preview-frame" src="/" title="Live site preview"></iframe>
+      </div>
+    </aside>
+  </div>
+
+  <div id="toast" class="toast mono"></div>
+
+  <script>
+    const state = {
+      tab: 'builds',
+      site: null,
+      builds: [],
+      writing: [],
+      posts: [],
+      selectedSlug: null,
+      postDraft: null,
+      postMode: 'edit', // 'edit' | 'preview'
+      showNewPost: false,
+      previewMob: false,
+      showPreview: true,
+      dirty: false,
+    };
+
+    const $ = (sel) => document.querySelector(sel);
+    const esc = (s) => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+
+    function toast(msg, isErr = false) {
+      const el = $('#toast');
+      el.textContent = msg;
+      el.className = 'toast mono is-show' + (isErr ? ' is-err' : '');
+      clearTimeout(el._t);
+      el._t = setTimeout(() => { el.className = 'toast mono'; }, 2400);
+    }
+
+    function markDirty() { state.dirty = true; $('#btn-save').textContent = 'Save & Rebuild *'; }
+    function clearDirty() { state.dirty = false; $('#btn-save').textContent = 'Save & Rebuild'; }
+
+    function reloadPreview(urlPath) {
+      const frame = $('#preview-frame');
+      const target = urlPath || frame.getAttribute('data-url') || '/';
+      frame.setAttribute('data-url', target);
+      $('#preview-url').textContent = target;
+      frame.src = `${target}${target.includes('?') ? '&' : '?'}t=${Date.now()}`;
+    }
+
+    async function api(url, opts = {}) {
+      const res = await fetch(url, {
+        headers: { 'Content-Type': 'application/json' },
+        ...opts,
+      });
+      const json = await res.json();
+      if (!res.ok) throw new Error(json.error || `HTTP ${res.status}`);
+      return json;
+    }
+
+    async function loadAll() {
+      const [site, builds, writing, posts] = await Promise.all([
+        api('/__api/data/site.json'),
+        api('/__api/data/builds.json'),
+        api('/__api/data/writing.json'),
+        api('/__api/posts'),
+      ]);
+      state.site = site;
+      state.builds = builds;
+      state.writing = writing;
+      state.posts = posts;
+      updateCounts();
+      render();
+    }
+
+    function updateCounts() {
+      $('#cnt-builds').textContent = state.builds.length;
+      $('#cnt-posts').textContent = state.posts.length;
+      $('#cnt-writing').textContent = state.writing.length;
+    }
+
+    /* ---------------- Render Tabs ---------------- */
+    function renderBuilds() {
+      const wrap = $('#editor-scroll');
+      wrap.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <span style="color:var(--muted);font-size:12.5px;">Edits save straight to <code class="mono">data/builds.json</code> and rebuild the live site.</span>
+          <button class="btn btn-primary btn-sm" id="add-build">+ New Build</button>
+        </div>
+        ${state.builds.map((b, i) => `
+          <div class="card" data-bi="${i}">
+            <div class="card-head">
+              <span class="card-title mono">${esc(b.title || 'Untitled Build')}</span>
+              <div style="display:flex;gap:4px;">
+                <button class="btn btn-sm" data-move-build="${i}" data-dir="-1">↑</button>
+                <button class="btn btn-sm" data-move-build="${i}" data-dir="1">↓</button>
+                <button class="btn btn-sm btn-danger" data-del-build="${i}">Delete</button>
+              </div>
+            </div>
+            <div class="grid2">
+              <div class="field"><label>Title</label><input type="text" data-bf="title" data-i="${i}" value="${esc(b.title)}"/></div>
+              <div class="field"><label>When (e.g. 2026, OSS)</label><input type="text" data-bf="when" data-i="${i}" value="${esc(b.when)}"/></div>
+              <div class="field"><label>Badge (e.g. Building, Tool)</label><input type="text" data-bf="badge" data-i="${i}" value="${esc(b.badge)}"/></div>
+              <div class="field"><label>Tags (comma separated)</label><input type="text" data-bf="tags" data-i="${i}" value="${esc((b.tags || []).join(', '))}"/></div>
+            </div>
+            <div class="field"><label>One-line Summary</label><input type="text" data-bf="summary" data-i="${i}" value="${esc(b.summary)}"/></div>
+            <div class="field"><label>Why I built it (shown when expanded)</label><textarea data-bf="why" data-i="${i}">${esc(b.why)}</textarea></div>
+            <div class="grid2">
+              <div class="field"><label>Repo Label</label><input type="text" data-bf="repoLabel" data-i="${i}" value="${esc(b.repoLabel)}"/></div>
+              <div class="field"><label>Repo URL</label><input type="url" data-bf="repoUrl" data-i="${i}" value="${esc(b.repoUrl)}" placeholder="https://github.com/..."/></div>
+              <div class="field"><label>Live Demo URL</label><input type="url" data-bf="demoUrl" data-i="${i}" value="${esc(b.demoUrl)}" placeholder="https://..."/></div>
+              <div class="field"><label>Status Note (if no repo yet)</label><input type="text" data-bf="statusNote" data-i="${i}" value="${esc(b.statusNote)}"/></div>
+            </div>
+            <div class="field"><label>CLI / Code Snippet (optional)</label><textarea class="mono" data-bf="snippet" data-i="${i}" style="font-size:12px;">${esc(b.snippet)}</textarea></div>
+          </div>
+        `).join('')}
+      `;
+
+      wrap.querySelectorAll('[data-bf]').forEach((el) => {
+        el.addEventListener('input', () => {
+          const idx = Number(el.dataset.i);
+          const f = el.dataset.bf;
+          state.builds[idx][f] = f === 'tags'
+            ? el.value.split(',').map((s) => s.trim()).filter(Boolean)
+            : el.value;
+          if (f === 'title') {
+            const head = el.closest('.card')?.querySelector('.card-title');
+            if (head) head.textContent = el.value || 'Untitled Build';
+          }
+          markDirty();
+        });
+      });
+      $('#add-build').onclick = () => {
+        state.builds.unshift({
+          id: `build-${Date.now()}`, when: '2026', badge: 'Building',
+          title: 'New Project', summary: '', why: '', tags: ['tool'],
+        });
+        markDirty(); updateCounts(); renderBuilds();
+      };
+      wrap.querySelectorAll('[data-del-build]').forEach((b) => b.onclick = () => {
+        state.builds.splice(Number(b.dataset.delBuild), 1);
+        markDirty(); updateCounts(); renderBuilds();
+      });
+      wrap.querySelectorAll('[data-move-build]').forEach((b) => b.onclick = () => {
+        const i = Number(b.dataset.moveBuild);
+        const j = i + Number(b.dataset.dir);
+        if (j < 0 || j >= state.builds.length) return;
+        [state.builds[i], state.builds[j]] = [state.builds[j], state.builds[i]];
+        markDirty(); renderBuilds();
+      });
+    }
+
+    function renderWriting() {
+      const wrap = $('#editor-scroll');
+      wrap.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+          <span style="color:var(--muted);font-size:12.5px;">External writing &amp; Substack items (<code class="mono">data/writing.json</code>).</span>
+          <button class="btn btn-primary btn-sm" id="add-writing">+ Add Link</button>
+        </div>
+        ${state.writing.map((w, i) => `
+          <div class="card">
+            <div class="card-head">
+              <span class="card-title mono">${esc(w.title || 'Untitled Link')}</span>
+              <button class="btn btn-sm btn-danger" data-del-w="${i}">Delete</button>
+            </div>
+            <div class="grid2">
+              <div class="field"><label>Title</label><input type="text" data-wf="title" data-i="${i}" value="${esc(w.title)}"/></div>
+              <div class="field"><label>When</label><input type="text" data-wf="when" data-i="${i}" value="${esc(w.when)}"/></div>
+              <div class="field"><label>Badge</label><input type="text" data-wf="badge" data-i="${i}" value="${esc(w.badge)}"/></div>
+              <div class="field"><label>URL</label><input type="url" data-wf="url" data-i="${i}" value="${esc(w.url)}"/></div>
+            </div>
+            <div class="field"><label>Summary</label><input type="text" data-wf="summary" data-i="${i}" value="${esc(w.summary)}"/></div>
+          </div>
+        `).join('')}
+      `;
+      wrap.querySelectorAll('[data-wf]').forEach((el) => {
+        el.addEventListener('input', () => {
+          state.writing[Number(el.dataset.i)][el.dataset.wf] = el.value;
+          markDirty();
+        });
+      });
+      $('#add-writing').onclick = () => {
+        state.writing.unshift({
+          id: `link-${Date.now()}`, when: 'New', badge: 'Substack',
+          title: 'New Essay', summary: '', url: 'https://dbarochiya.substack.com/', tags: ['substack'],
+        });
+        markDirty(); updateCounts(); renderWriting();
+      };
+      wrap.querySelectorAll('[data-del-w]').forEach((b) => b.onclick = () => {
+        state.writing.splice(Number(b.dataset.delW), 1);
+        markDirty(); updateCounts(); renderWriting();
+      });
+    }
+
+    function renderSite() {
+      const s = state.site;
+      const wrap = $('#editor-scroll');
+      wrap.innerHTML = `
+        <div class="card">
+          <div class="card-title mono">Identity &amp; Hero</div>
+          <div class="grid2">
+            <div class="field"><label>Name</label><input type="text" data-sf="name" value="${esc(s.name)}"/></div>
+            <div class="field"><label>Tagline</label><input type="text" data-sf="tagline" value="${esc(s.tagline)}"/></div>
+            <div class="field"><label>Top Bar Eyebrow</label><input type="text" data-sf="eyebrow" value="${esc(s.eyebrow)}"/></div>
+            <div class="field"><label>Role</label><input type="text" data-sf="role" value="${esc(s.role)}"/></div>
+            <div class="field"><label>Location</label><input type="text" data-sf="location" value="${esc(s.location)}"/></div>
+            <div class="field"><label>Email</label><input type="email" data-sf="email" value="${esc(s.email)}"/></div>
+          </div>
+          <div class="field"><label>NOW Status (left rail)</label><textarea data-sf="now">${esc(s.now)}</textarea></div>
+          <div class="field"><label>SEO Description</label><textarea data-sf="description">${esc(s.description)}</textarea></div>
+        </div>
+
+        <div class="card">
+          <div class="card-title mono">Links</div>
+          <div class="grid2">
+            ${Object.keys(s.social || {}).map((k) => `
+              <div class="field"><label>${esc(k)}</label><input type="url" data-soc="${esc(k)}" value="${esc(s.social[k])}"/></div>
+            `).join('')}
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <span class="card-title mono">About Paragraphs</span>
+            <button class="btn btn-sm" id="add-about">+ Paragraph</button>
+          </div>
+          ${(s.about || []).map((p, i) => `
+            <div style="display:flex;gap:8px;align-items:flex-start;">
+              <textarea data-ab="${i}" style="flex:1;">${esc(p)}</textarea>
+              <button class="btn btn-sm btn-danger" data-del-ab="${i}">×</button>
+            </div>
+          `).join('')}
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <span class="card-title mono">Focus Items (About tab)</span>
+            <button class="btn btn-sm" id="add-focus">+ Focus</button>
+          </div>
+          ${(s.focus || []).map((f, i) => `
+            <div class="grid2" style="align-items:end;border-bottom:1px solid var(--rule-soft);padding-bottom:8px;">
+              <div class="field"><label>Title</label><input type="text" data-fc="title" data-i="${i}" value="${esc(f.title)}"/></div>
+              <div style="display:flex;gap:6px;align-items:end;">
+                <div class="field" style="flex:1;"><label>Detail</label><input type="text" data-fc="detail" data-i="${i}" value="${esc(f.detail)}"/></div>
+                <button class="btn btn-sm btn-danger" data-del-fc="${i}">×</button>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <span class="card-title mono">Principles</span>
+            <button class="btn btn-sm" id="add-prin">+ Principle</button>
+          </div>
+          ${(s.principles || []).map((p, i) => `
+            <div style="display:flex;gap:8px;align-items:center;">
+              <input type="text" data-pr="${i}" value="${esc(p)}" style="flex:1;"/>
+              <button class="btn btn-sm btn-danger" data-del-pr="${i}">×</button>
+            </div>
+          `).join('')}
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <span class="card-title mono">Experience / Background</span>
+            <button class="btn btn-sm" id="add-exp">+ Role</button>
+          </div>
+          ${(s.experience || []).map((e, i) => `
+            <div style="border:1px solid var(--rule-soft);border-radius:9px;padding:10px;display:flex;flex-direction:column;gap:8px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <span class="mono" style="font-size:11px;color:var(--muted);">Role #${i + 1}</span>
+                <button class="btn btn-sm btn-danger" data-del-exp="${i}">Delete</button>
+              </div>
+              <div class="grid2">
+                <div class="field"><label>Role</label><input type="text" data-ex="role" data-i="${i}" value="${esc(e.role)}"/></div>
+                <div class="field"><label>Company</label><input type="text" data-ex="company" data-i="${i}" value="${esc(e.company)}"/></div>
+                <div class="field"><label>Period</label><input type="text" data-ex="period" data-i="${i}" value="${esc(e.period)}"/></div>
+                <div class="field"><label>Location</label><input type="text" data-ex="location" data-i="${i}" value="${esc(e.location)}"/></div>
+              </div>
+              <div class="field"><label>Highlights (one per line)</label><textarea data-ex="highlights" data-i="${i}">${esc((e.highlights || []).join('\n'))}</textarea></div>
+            </div>
+          `).join('')}
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <span class="card-title mono">Stack / Skills</span>
+            <button class="btn btn-sm" id="add-skill">+ Group</button>
+          </div>
+          ${(s.skills || []).map((g, i) => `
+            <div class="grid2" style="align-items:end;border-bottom:1px solid var(--rule-soft);padding-bottom:8px;">
+              <div class="field"><label>Category</label><input type="text" data-sk="category" data-i="${i}" value="${esc(g.category)}"/></div>
+              <div style="display:flex;gap:6px;align-items:end;">
+                <div class="field" style="flex:1;"><label>Items (comma separated)</label><input type="text" data-sk="items" data-i="${i}" value="${esc((g.items || []).join(', '))}"/></div>
+                <button class="btn btn-sm btn-danger" data-del-sk="${i}">×</button>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+
+      wrap.querySelectorAll('[data-sf]').forEach((el) => el.addEventListener('input', () => { state.site[el.dataset.sf] = el.value; markDirty(); }));
+      wrap.querySelectorAll('[data-soc]').forEach((el) => el.addEventListener('input', () => { state.site.social[el.dataset.soc] = el.value; markDirty(); }));
+      wrap.querySelectorAll('[data-ab]').forEach((el) => el.addEventListener('input', () => { state.site.about[Number(el.dataset.ab)] = el.value; markDirty(); }));
+      wrap.querySelectorAll('[data-fc]').forEach((el) => el.addEventListener('input', () => { state.site.focus[Number(el.dataset.i)][el.dataset.fc] = el.value; markDirty(); }));
+      wrap.querySelectorAll('[data-pr]').forEach((el) => el.addEventListener('input', () => { state.site.principles[Number(el.dataset.pr)] = el.value; markDirty(); }));
+      wrap.querySelectorAll('[data-ex]').forEach((el) => el.addEventListener('input', () => {
+        const idx = Number(el.dataset.i);
+        const f = el.dataset.ex;
+        state.site.experience[idx][f] = f === 'highlights' ? el.value.split('\n').map((l) => l.trim()).filter(Boolean) : el.value;
+        markDirty();
+      }));
+      wrap.querySelectorAll('[data-sk]').forEach((el) => el.addEventListener('input', () => {
+        const idx = Number(el.dataset.i);
+        const f = el.dataset.sk;
+        state.site.skills[idx][f] = f === 'items' ? el.value.split(',').map((t) => t.trim()).filter(Boolean) : el.value;
+        markDirty();
+      }));
+      $('#add-about').onclick = () => { state.site.about = state.site.about || []; state.site.about.push(''); markDirty(); renderSite(); };
+      wrap.querySelectorAll('[data-del-ab]').forEach((b) => b.onclick = () => { state.site.about.splice(Number(b.dataset.delAb), 1); markDirty(); renderSite(); });
+      $('#add-focus').onclick = () => { state.site.focus = state.site.focus || []; state.site.focus.push({ title: '', detail: '' }); markDirty(); renderSite(); };
+      wrap.querySelectorAll('[data-del-fc]').forEach((b) => b.onclick = () => { state.site.focus.splice(Number(b.dataset.delFc), 1); markDirty(); renderSite(); });
+      $('#add-prin').onclick = () => { state.site.principles = state.site.principles || []; state.site.principles.push(''); markDirty(); renderSite(); };
+      wrap.querySelectorAll('[data-del-pr]').forEach((b) => b.onclick = () => { state.site.principles.splice(Number(b.dataset.delPr), 1); markDirty(); renderSite(); });
+      $('#add-exp').onclick = () => { state.site.experience = state.site.experience || []; state.site.experience.push({ role: '', company: '', period: '', location: '', highlights: [] }); markDirty(); renderSite(); };
+      wrap.querySelectorAll('[data-del-exp]').forEach((b) => b.onclick = () => { state.site.experience.splice(Number(b.dataset.delExp), 1); markDirty(); renderSite(); });
+      $('#add-skill').onclick = () => { state.site.skills = state.site.skills || []; state.site.skills.push({ category: '', items: [] }); markDirty(); renderSite(); };
+      wrap.querySelectorAll('[data-del-sk]').forEach((b) => b.onclick = () => { state.site.skills.splice(Number(b.dataset.delSk), 1); markDirty(); renderSite(); });
+    }
+
+    async function selectPost(slug, skipConfirm = false) {
+      if (!skipConfirm && state.dirty && state.selectedSlug && state.selectedSlug !== slug && !confirm('Discard unsaved edits to the current post?')) {
+        return;
+      }
+      const data = await api(`/__api/posts/${encodeURIComponent(slug)}`);
+      state.selectedSlug = slug;
+      state.showNewPost = false;
+      state.postDraft = {
+        meta: { ...data.meta, tags: Array.isArray(data.meta.tags) ? data.meta.tags.join(', ') : (data.meta.tags || '') },
+        body: data.body,
+      };
+      state.postMode = 'edit';
+      clearDirty();
+      renderPosts();
+      if (data.meta.published !== false) reloadPreview(`/${slug}/`);
+    }
+
+    function insertMd(prefix, suffix = '') {
+      const ta = $('#md-editor');
+      if (!ta) return;
+      const start = ta.selectionStart;
+      const end = ta.selectionEnd;
+      const sel = ta.value.slice(start, end) || 'text';
+      ta.value = ta.value.slice(0, start) + prefix + sel + suffix + ta.value.slice(end);
+      ta.focus();
+      ta.selectionStart = start + prefix.length;
+      ta.selectionEnd = start + prefix.length + sel.length;
+      state.postDraft.body = ta.value;
+      markDirty();
+    }
+
+    function renderPosts() {
+      const wrap = $('#editor-scroll');
+      const d = state.postDraft;
+      wrap.innerHTML = `
+        <div class="card">
+          <div class="card-head">
+            <span class="card-title mono">All Posts &amp; Drafts</span>
+            <button class="btn btn-primary btn-sm" id="btn-new-post">+ New Post / Note</button>
+          </div>
+          ${state.showNewPost ? `
+            <div style="border:1px solid var(--accent);border-radius:10px;padding:12px;background:var(--surface);display:flex;flex-direction:column;gap:10px;">
+              <div class="grid2">
+                <div class="field"><label>Title</label><input type="text" id="np-title" placeholder="e.g. Zero-bloat static sites"/></div>
+                <div class="field"><label>Type</label>
+                  <select id="np-type">
+                    <option value="article">Article</option>
+                    <option value="observation">Observation</option>
+                  </select>
+                </div>
+              </div>
+              <div style="display:flex;gap:8px;justify-content:flex-end;">
+                <button class="btn btn-sm" type="button" id="np-cancel">Cancel</button>
+                <button class="btn btn-primary btn-sm" type="button" id="np-create">Create Draft</button>
+              </div>
+            </div>
+          ` : ''}
+          <div style="display:flex;flex-direction:column;gap:6px;">
+            ${state.posts.map((p) => `
+              <div class="row-item ${state.selectedSlug === p.slug ? 'is-selected' : ''}" data-open-post="${esc(p.slug)}">
+                <div style="min-width:0;">
+                  <div style="font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(p.title)}</div>
+                  <div class="mono" style="font-size:11px;color:var(--faint);">/${esc(p.slug)}/</div>
+                </div>
+                <div style="display:flex;gap:6px;flex-shrink:0;">
+                  <span class="pill mono">${esc(p.type)}</span>
+                  <span class="pill mono ${p.published ? 'pill-pub' : 'pill-draft'}">${p.published ? 'Published' : 'Draft'}</span>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+
+        ${d ? `
+          <div class="card">
+            <div class="card-head">
+              <span class="card-title mono" style="text-transform:none;letter-spacing:0.01em;word-break:break-word;">Editing: /${esc(state.selectedSlug)}/</span>
+              <div style="display:flex;gap:6px;">
+                <button class="btn btn-sm ${state.postMode === 'edit' ? 'btn-primary' : ''}" id="pm-edit">Write</button>
+                <button class="btn btn-sm ${state.postMode === 'preview' ? 'btn-primary' : ''}" id="pm-prev">Preview</button>
+                <button class="btn btn-sm btn-danger" id="pm-del">Delete</button>
+              </div>
+            </div>
+            <div class="grid2">
+              <div class="field"><label>Title</label><input type="text" data-pm="title" value="${esc(d.meta.title)}"/></div>
+              <div class="field"><label>Subtitle</label><input type="text" data-pm="subtitle" value="${esc(d.meta.subtitle)}"/></div>
+              <div class="field"><label>Type</label>
+                <select data-pm="type">
+                  <option value="article" ${d.meta.type !== 'observation' ? 'selected' : ''}>Article</option>
+                  <option value="observation" ${d.meta.type === 'observation' ? 'selected' : ''}>Observation</option>
+                </select>
+              </div>
+              <div class="field"><label>Tags (comma separated)</label><input type="text" data-pm="tags" value="${esc(d.meta.tags)}"/></div>
+            </div>
+            <div class="field"><label>Archive / Historical Banner (optional)</label><input type="text" data-pm="archive_note" value="${esc(d.meta.archive_note || '')}" placeholder="e.g. Published in 2019 — tooling note..."/></div>
+            <label style="display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-size:12.5px;color:var(--text);">
+              <input type="checkbox" id="pm-pub" ${d.meta.published !== false ? 'checked' : ''} /> Published on live site
+            </label>
+
+            ${state.postMode === 'edit' ? `
+              <div class="toolbar mono">
+                <button class="tb-btn" type="button" data-md-b="bold"><strong>B</strong></button>
+                <button class="tb-btn" type="button" data-md-b="italic"><em>I</em></button>
+                <button class="tb-btn" type="button" data-md-b="h2">H2</button>
+                <button class="tb-btn" type="button" data-md-b="h3">H3</button>
+                <button class="tb-btn" type="button" data-md-b="quote">Quote</button>
+                <button class="tb-btn" type="button" data-md-b="code">Code</button>
+                <button class="tb-btn" type="button" data-md-b="fence">Block</button>
+                <button class="tb-btn" type="button" data-md-b="list">List</button>
+                <button class="tb-btn" type="button" data-md-b="link">Link</button>
+                <button class="tb-btn" type="button" id="btn-md-img">Image</button>
+                <input type="file" id="md-img-file" accept="image/png,image/jpeg,image/webp,image/gif" style="display:none;" />
+              </div>
+              <textarea id="md-editor" class="md-area">${esc(d.body)}</textarea>
+            ` : `<div id="md-preview-box" class="md-preview">Rendering preview…</div>`}
+          </div>
+        ` : ''}
+      `;
+
+      wrap.querySelectorAll('[data-open-post]').forEach((el) => el.onclick = () => selectPost(el.dataset.openPost));
+      $('#btn-new-post').onclick = () => {
+        state.showNewPost = !state.showNewPost;
+        renderPosts();
+        const inp = $('#np-title');
+        if (inp) inp.focus();
+      };
+      const npCancel = $('#np-cancel');
+      if (npCancel) npCancel.onclick = () => { state.showNewPost = false; renderPosts(); };
+      const npCreate = $('#np-create');
+      if (npCreate) npCreate.onclick = async () => {
+        const title = ($('#np-title')?.value || '').trim();
+        const type = $('#np-type')?.value || 'article';
+        if (!title) { toast('Enter a title first.', true); return; }
+        try {
+          const res = await api('/__api/posts', { method: 'POST', body: JSON.stringify({ title, type, published: false }) });
+          state.posts = await api('/__api/posts');
+          updateCounts();
+          await selectPost(res.slug, true);
+          toast(`Created draft /${res.slug}/`);
+        } catch (err) { toast(err.message, true); }
+      };
+
+      if (d) {
+        wrap.querySelectorAll('[data-pm]').forEach((el) => el.addEventListener('input', () => { d.meta[el.dataset.pm] = el.value; markDirty(); }));
+        $('#pm-pub').addEventListener('change', (e) => { d.meta.published = e.target.checked; markDirty(); });
+        $('#pm-edit').onclick = () => { state.postMode = 'edit'; renderPosts(); };
+        $('#pm-prev').onclick = async () => {
+          state.postMode = 'preview'; renderPosts();
+          const { html } = await api('/__api/preview', { method: 'POST', body: JSON.stringify({ slug: state.selectedSlug, body: state.postDraft.body }) });
+          const box = $('#md-preview-box');
+          if (box) box.innerHTML = html;
+        };
+        $('#pm-del').onclick = async () => {
+          if (!confirm(`Permanently delete /${state.selectedSlug}/ and its assets from disk?`)) return;
+          try {
+            await api(`/__api/posts/${encodeURIComponent(state.selectedSlug)}`, { method: 'DELETE' });
+            state.selectedSlug = null;
+            state.postDraft = null;
+            clearDirty();
+            state.posts = await api('/__api/posts');
+            updateCounts();
+            renderPosts();
+            reloadPreview('/');
+            toast('Post deleted & site rebuilt');
+          } catch (err) { toast(err.message, true); }
+        };
+        const imgBtn = $('#btn-md-img');
+        const imgInput = $('#md-img-file');
+        if (imgBtn && imgInput) {
+          imgBtn.onclick = () => imgInput.click();
+          imgInput.onchange = () => {
+            const file = imgInput.files && imgInput.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = async () => {
+              try {
+                const res = await api(`/__api/posts/${encodeURIComponent(state.selectedSlug)}/upload`, {
+                  method: 'POST',
+                  body: JSON.stringify({ filename: file.name, dataUrl: reader.result }),
+                });
+                insertMd(`\n${res.markdown}\n`, '');
+                toast(`Uploaded ${res.filename} — save to rebuild`);
+              } catch (err) { toast(err.message, true); }
+            };
+            reader.readAsDataURL(file);
+          };
+        }
+        const ta = $('#md-editor');
+        if (ta) ta.addEventListener('input', () => { d.body = ta.value; markDirty(); });
+        wrap.querySelectorAll('[data-md-b]').forEach((b) => b.onclick = () => {
+          const k = b.dataset.mdB;
+          if (k === 'bold') insertMd('**', '**');
+          if (k === 'italic') insertMd('_', '_');
+          if (k === 'h2') insertMd('\n## ', '');
+          if (k === 'h3') insertMd('\n### ', '');
+          if (k === 'quote') insertMd('\n> ', '');
+          if (k === 'code') insertMd('`', '`');
+          if (k === 'fence') insertMd('\n```bash\n', '\n```\n');
+          if (k === 'list') insertMd('\n- ', '');
+          if (k === 'link') insertMd('[', '](https://)');
+        });
+      }
+    }
+
+    function render() {
+      document.querySelectorAll('.nav-btn').forEach((b) => b.classList.toggle('is-active', b.dataset.tab === state.tab));
+      const titles = { builds: 'Builds & Tools', posts: 'Posts & Notes', writing: 'Substack / External Links', site: 'Profile & About' };
+      $('#pane-title').textContent = titles[state.tab];
+      if (state.tab === 'builds') renderBuilds();
+      else if (state.tab === 'posts') renderPosts();
+      else if (state.tab === 'writing') renderWriting();
+      else renderSite();
+    }
+
+    async function saveCurrent() {
+      const btn = $('#btn-save');
+      btn.disabled = true;
+      try {
+        let res;
+        if (state.tab === 'builds') {
+          res = await api('/__api/data/builds.json', { method: 'POST', body: JSON.stringify(state.builds) });
+          reloadPreview('/?tab=builds');
+        } else if (state.tab === 'writing') {
+          res = await api('/__api/data/writing.json', { method: 'POST', body: JSON.stringify(state.writing) });
+          reloadPreview('/?tab=blog');
+        } else if (state.tab === 'site') {
+          res = await api('/__api/data/site.json', { method: 'POST', body: JSON.stringify(state.site) });
+          reloadPreview('/about/');
+        } else if (state.tab === 'posts' && state.selectedSlug && state.postDraft) {
+          res = await api(`/__api/posts/${encodeURIComponent(state.selectedSlug)}`, {
+            method: 'POST',
+            body: JSON.stringify(state.postDraft),
+          });
+          state.posts = await api('/__api/posts');
+          updateCounts();
+          reloadPreview(state.postDraft.meta.published !== false ? `/${state.selectedSlug}/` : '/');
+        } else {
+          res = await api('/__api/rebuild', { method: 'POST', body: '{}' });
+          reloadPreview('/');
+        }
+        clearDirty();
+        toast(`✓ Saved & rebuilt (${res.build.ms}ms)`);
+      } catch (err) {
+        toast(`Error: ${err.message}`, true);
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    document.querySelectorAll('.nav-btn').forEach((b) => b.onclick = () => {
+      state.tab = b.dataset.tab;
+      render();
+      if (state.tab === 'builds') reloadPreview('/?tab=builds');
+      else if (state.tab === 'writing') reloadPreview('/?tab=blog');
+      else if (state.tab === 'site') reloadPreview('/about/');
+    });
+
+    $('#btn-save').onclick = saveCurrent;
+    $('#btn-theme').onclick = () => {
+      const next = document.documentElement.dataset.theme === 'day' ? 'night' : 'day';
+      document.documentElement.dataset.theme = next;
+      try { localStorage.setItem('theme', next); } catch (_) {}
+      reloadPreview();
+    };
+    $('#btn-sync').onclick = async () => {
+      try {
+        const res = await api('/__api/sync-substack', { method: 'POST', body: '{}' });
+        state.writing = await api('/__api/data/writing.json');
+        updateCounts();
+        if (state.tab === 'writing') renderWriting();
+        reloadPreview('/?tab=blog');
+        toast(res.sync.output || 'Synced Substack feed');
+      } catch (err) { toast(err.message, true); }
+    };
+    $('#btn-toggle-preview').onclick = () => {
+      state.showPreview = !state.showPreview;
+      $('#app').classList.toggle('no-preview', !state.showPreview);
+      $('#btn-toggle-preview').textContent = state.showPreview ? 'Hide Preview' : 'Show Preview';
+    };
+    $('#btn-pv-desk').onclick = () => {
+      $('#preview-wrap').classList.remove('is-mob');
+      $('#btn-pv-desk').classList.add('btn-primary');
+      $('#btn-pv-mob').classList.remove('btn-primary');
+    };
+    $('#btn-pv-mob').onclick = () => {
+      $('#preview-wrap').classList.add('is-mob');
+      $('#btn-pv-mob').classList.add('btn-primary');
+      $('#btn-pv-desk').classList.remove('btn-primary');
+    };
+    $('#btn-pv-reload').onclick = () => reloadPreview();
+
+    document.addEventListener('keydown', (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 's') {
+        e.preventDefault();
+        saveCurrent();
+      }
+    });
+
+    window.addEventListener('beforeunload', (e) => {
+      if (state.dirty) { e.preventDefault(); e.returnValue = ''; }
+    });
+
+    loadAll().catch((err) => toast(err.message, true));
+  </script>
+</body>
+</html>

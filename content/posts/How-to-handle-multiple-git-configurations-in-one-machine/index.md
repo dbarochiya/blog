@@ -1,46 +1,45 @@
 ---
 title: "How to handle multiple git configurations in one machine"
-subtitle : "You might get hard time mangaing many cats but when it comes to git profiles there is something we can do"
+subtitle : "You might get hard time managing many cats but when it comes to git profiles there is something we can do"
 cover : "./cover.jpg"
 date: "2021-01-03T19:29:31.900Z"
 tags: [Tech]
 published: true
 ---
 
-![cover.jpg](./cover.jpg)
+![Multiple Git profiles illustration](./cover.jpg)
 
-Let's get straight to the solution - The answer lies in the `.gitconfig` file - this is starter point for the git to identify what configurations needs to be used. The idea is to segregating the repos on your machine into  multiple directories by separating the profiles you want with and then define `.gitconfig` file per profile. 
+Let's get straight to the solution — the answer lies in the `.gitconfig` file, which is the starting point Git uses to identify what configuration needs to be loaded. The idea is to segregate repos on your machine into separate directories per profile and then define a `.gitconfig` file for each profile.
 
 ---
 
 ## Step 1 → create separate directories for repos
 
-This is where you start - organise the projects that you are working on into separate folders by the profiles you want to work with. For example let's say there are two git profiles you are working, this use case would represent most of us.   
+This is where you start — organize the projects you are working on into separate folders by the profiles you want to work with. For example, let's say there are two Git profiles you use (this covers most of us):
 
 - `WORK` → for work related projects
 - `PERSONAL` → for open source and side projects
 
 ## Step 2 → create global git configuration
 
-Create the global `.gitconfig` file into your home directory if it doesn't already exists and add all the profile directories as an entry like the below file. It is very much intuitive what it does - if your directory path where you create the git directory matches with one of the path in `inclideIF`  then use that particular profile specific configuration file otherwise use the default configurations. 
+Create the global `.gitconfig` file in your home directory if it doesn't already exist and add each profile directory as an entry like the example below. It is intuitive what it does — if the directory path of a repo matches one of the paths in `includeIf`, Git loads that profile-specific configuration file; otherwise it uses the default configuration.
 
 File → $HOME/.gitconfig
 
-```
+```ini
 [includeIf "gitdir:~/personal/"]
   path = ~/.gitconfig-personal
 [includeIf "gitdir:~/work/"]
   path = ~/.gitconfig-work
-
 ```
 
 ## Step 3 → create individual git configurations for profiles
 
-If you haven't noticed by now - we have just mentioned the `.gitconfig-personal` and  `.gitconfig-work` files in the global gitconfig files but we are yet to create them. These individual files can contain all the customisation that you need to perform form user name, and email to commit hooks. 
+We referenced `.gitconfig-personal` and `.gitconfig-work` in the global config above, so now let's create them. These individual files can contain all profile-specific customization, from user name and email to commit hooks.
 
-FIle → $HOME/.gitconfig-work
+File → $HOME/.gitconfig-work
 
-```bash
+```ini
 [user]
  name = work_user
  email = work@email
@@ -48,7 +47,7 @@ FIle → $HOME/.gitconfig-work
 
 File → $HOME/.gitconfig-personal
 
-```bash
+```ini
 [user]
  name = personal_user
  email = personal@email
@@ -69,19 +68,19 @@ $ cd ~/work
 $ mkdir work-test-repo
 $ cd work-test-repo
 $ git init
-		*Initialized empty Git repository in /Users/dbarochiya/work/work-test-repo/.git/*
-$ git config -l   
-		*credential.helper=osxkeychain
-		includeif.gitdir:~/personal/.path=~/.gitconfig-personal
-		includeif.gitdir:~/work/.path=~/.gitconfig-work
-		**user.name=work_user
-		user.email = work@email**
-		core.repositoryformatversion=0
-		core.filemode=true
-		core.bare=false
-		core.logallrefupdates=true
-		core.ignorecase=true
-		core.precomposeunicode=true*                                                                                                                  
+  Initialized empty Git repository in /Users/dbarochiya/work/work-test-repo/.git/
+$ git config -l
+  credential.helper=osxkeychain
+  includeif.gitdir:~/personal/.path=~/.gitconfig-personal
+  includeif.gitdir:~/work/.path=~/.gitconfig-work
+  user.name=work_user
+  user.email=work@email
+  core.repositoryformatversion=0
+  core.filemode=true
+  core.bare=false
+  core.logallrefupdates=true
+  core.ignorecase=true
+  core.precomposeunicode=true
 ```
 
 
@@ -89,19 +88,19 @@ $ git config -l
 $ cd ~/personal
 $ mkdir personal-test-repo
 $ git init
-	*Initialized empty Git repository in /Users/dbarochiya/personal/.git/*
+  Initialized empty Git repository in /Users/dbarochiya/personal/.git/
 $ git config -l
-	*credential.helper=osxkeychain
-	includeif.gitdir:~/personal/.path=~/.gitconfig-personal
-	**user.name=personal_user
-	user.email=personal@email.com**
-	includeif.gitdir:~/work/.path=~/.gitconfig-work
-	core.repositoryformatversion=0
-	core.filemode=true
-	core.bare=false
-	core.logallrefupdates=true
-	core.ignorecase=true
-	core.precomposeunicode=true*
+  credential.helper=osxkeychain
+  includeif.gitdir:~/personal/.path=~/.gitconfig-personal
+  user.name=personal_user
+  user.email=personal@email.com
+  includeif.gitdir:~/work/.path=~/.gitconfig-work
+  core.repositoryformatversion=0
+  core.filemode=true
+  core.bare=false
+  core.logallrefupdates=true
+  core.ignorecase=true
+  core.precomposeunicode=true
 ```
 
 Voila - see the different email and user name is changed in both case. Depending on the path of the git repo it is able to use the custom `gitconfig` files.

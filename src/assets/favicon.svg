@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <style>
+    .bg { fill: #090a0e; }
+    .rim { stroke: rgba(255,255,255,0.14); }
+    .axis { stroke: rgba(255,255,255,0.14); }
+    .ring { stroke: rgba(52,211,153,0.30); }
+    .wave { stroke: #34d399; }
+    .dot { fill: #34d399; }
+    .dot-in { fill: #090a0e; }
+    @media (prefers-color-scheme: light) {
+      .bg { fill: #f6f6f2; }
+      .rim { stroke: rgba(9,10,14,0.15); }
+      .axis { stroke: rgba(9,10,14,0.12); }
+      .ring { stroke: rgba(4,120,87,0.28); }
+      .wave { stroke: #047857; }
+      .dot { fill: #047857; }
+      .dot-in { fill: #f6f6f2; }
+    }
+  </style>
+  <rect class="bg rim" x="2" y="2" width="60" height="60" rx="16" stroke-width="2"/>
+  <line class="axis" x1="12" y1="32" x2="52" y2="32" stroke-width="1.6"/>
+  <circle class="ring" cx="32" cy="32" r="19" stroke-width="2"/>
+  <path class="wave" d="M12 32 C17 15, 25 15, 32 32 C39 49, 47 49, 52 32" stroke-width="4.4" stroke-linecap="round"/>
+  <circle class="dot" cx="22.5" cy="19.2" r="5"/>
+  <circle class="dot-in" cx="22.5" cy="19.2" r="1.8"/>
+</svg>

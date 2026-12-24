@@ -1,7 +1,6 @@
 ---
-title: "ZERO to ONE - by Peter Theil"
+title: "ZERO to ONE - by Peter Thiel"
 subtitle: "Book review of this dot.com era author"
-cover: '../avatar.jpg'
 date: "2019-05-08T12:21:10.974Z"
 tags: [Book Review]
 published: true
@@ -20,4 +19,3 @@ published: true
 -   Long-term planning is often undervalued by our definite short-term world.
 -   Founders only sell when they have no more concrete visions for the company, in which case acquirer probably overpaid; definite founders with robust plans don’t sell, which means the offer wasn’t high enough.
 -    You should focus relentlessly on something you’re good at doing, but before that, you must think hard about whether it will be valuable in the future.
--

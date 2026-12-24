@@ -1,0 +1,81 @@
+{
+  "name": "Dhruv Barochiya",
+  "tagline": "crafting quiet software.",
+  "eyebrow": "CS ENGINEER · TOOLS & WRITING",
+  "role": "Software Engineer",
+  "location": "Bengaluru, India",
+  "siteUrl": "https://dhruvbarochiya.com",
+  "description": "Software engineer at Juniper Networks in Bengaluru who loves documentation and design — building practical web tools, open-source templates, and technical notes.",
+  "email": "dhruv.barochia34788@gmail.com",
+  "now": "Building AutoLens, Asset Analyzer, and PromptVault, simplifying my publishing stack, and writing notes on Technical Glitch.",
+  "timezone": "Asia/Kolkata",
+  "analyticsId": "G-JC8L8Q9FGC",
+  "social": {
+    "substack": "https://dbarochiya.substack.com/",
+    "github": "https://github.com/dbarochiya",
+    "linkedin": "https://www.linkedin.com/in/dbarochiya/",
+    "x": "https://x.com/dhruvbarochiya",
+    "medium": "https://medium.com/@dhruvbarochiya",
+    "coffee": "https://www.buymeacoffee.com/dhruvbarochiya"
+  },
+  "about": [
+    "I'm a software engineer at Juniper Networks in Bengaluru who cares deeply about clear documentation, thoughtful design, and software that feels fast and calm to use. With a background in computer science, I prefer understanding the fundamentals before reaching for another layer of abstraction.",
+    "Most of my side projects start from everyday friction: AutoLens breaks down the true total cost of owning a car, Asset Analyzer tracks multi-account investments purely through cashflow, and my React portfolio template (200+ stars on GitHub) grew out of a weekend freeCodeCamp guide.",
+    "I believe in keeping things simple, sharing what I learn openly, and writing things down clearly—both here and on my Substack newsletter, Technical Glitch."
+  ],
+  "focus": [
+    {
+      "title": "Practical Tools & Utilities",
+      "detail": "Building AutoLens (car TCO analyzer), Asset Analyzer (cashflow portfolio tracker), and PromptVault alongside small CLI helpers that remove daily friction."
+    },
+    {
+      "title": "Writing & Documentation",
+      "detail": "Publishing essays on Technical Glitch (Substack) and keeping concise engineering notes, workflows, and tutorials right here."
+    },
+    {
+      "title": "Open Source & Performance",
+      "detail": "Maintaining zero-bloat web architecture, fast static publishing, and approachable starter repos for other developers."
+    }
+  ],
+  "principles": [
+    "Keep the stack as simple as the problem allows—remove overhead before optimizing it.",
+    "Make tools fast to open, easy to understand, and pleasant to use on both mobile and desktop.",
+    "Write things down clearly; good documentation helps both future-me and someone else stuck on the same problem."
+  ],
+  "experience": [
+    {
+      "role": "Software Engineer",
+      "company": "Juniper Networks",
+      "period": "Present",
+      "location": "Bengaluru, India",
+      "highlights": [
+        "Focused on reliable software, crisp documentation, clean design, and removing accidental complexity.",
+        "Builds practical client-side web tools and zero-framework publishing workflows on the side."
+      ]
+    },
+    {
+      "role": "Open Source & Technical Writer",
+      "company": "GitHub · freeCodeCamp · Substack",
+      "period": "2019 — Present",
+      "location": "Open Source",
+      "highlights": [
+        "Authored the freeCodeCamp React portfolio guide and companion template repo (200+ stars on GitHub).",
+        "Writes practical guides on Git workflows, CI/CD automation, and essays on technology via Technical Glitch."
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "category": "Languages & Web",
+      "items": ["JavaScript", "TypeScript", "Python", "HTML5", "CSS3", "Node.js"]
+    },
+    {
+      "category": "Frameworks & Architecture",
+      "items": ["React", "Vite", "Static Site Generation", "REST APIs", "Web Performance"]
+    },
+    {
+      "category": "Tooling & Craft",
+      "items": ["Git", "CLI Utilities", "GitHub Actions", "Technical Writing", "Linux / macOS"]
+    }
+  ]
+}

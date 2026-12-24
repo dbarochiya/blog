@@ -2,6 +2,7 @@
 title: "Automate deployment of projects to GitHub-pages using Travis CI"
 subtitle: "Learn how to automate your build & deployment process to GitHub-pages using the Travis-CI"
 cover : './asset-1.png'
+archive_note: "Published in 2019 — Travis CI's free open-source tier has since changed. For new projects, GitHub Actions is the recommended alternative."
 date: "2019-06-08T12:18:59.578Z"
 tags: [Tech,Devops,CI/CD]
 published: true
@@ -57,7 +58,7 @@ Continuous Integration, Continuous Delivery, Continuous Deployment are some of t
 
 ### Enough talking !!! Let’s do some action
 
-As you have already deployed on the GitHub pages using the `gh-pages` node module, there will be a branch called `gh-pages`on the repository which holds the files which are deployed onto the Github pages servers. After the integration of the Travis CI, we would ab able to implement the system where any changes made by the user on the `master` branch will automatically trigger a build. If the build is successful, then the build scripts will be triggered which will update the `gh-pages` branch. User will be notified about the status of the build via email notifications from the Travis CI
+As you have already deployed on GitHub Pages using the `gh-pages` node module, there will be a branch called `gh-pages` on the repository holding the deployed files. After integrating Travis CI, any changes pushed to `master` automatically trigger a build and update the `gh-pages` branch, with build status sent via email notifications.
 
 ![](./asset-3.png)
 
@@ -72,17 +73,15 @@ As you have already deployed on the GitHub pages using the `gh-pages` node modul
 
 This file contains the instructions which tell Travis-CI — what?..how?..when?
 
-> **NOTE**: When you trigger a job in the Travis-CI, it will boot up a virtual machine with the appropriate deployment environment configured in the `_.travis.yml_`
+> **NOTE**: When you trigger a job in Travis CI, it boots up a virtual machine with the deployment environment configured in `.travis.yml`.
 
-.travis.yml file
+Let’s break down the code —
 
-Let’s break down the code — 
+`on`: Travis CI automatically triggers a job whenever changes are pushed to the branch specified in this field.
 
-`on` : Travis-CI will automatically trigger a job whenever there are some changes made on the branch specified in this field.
+`deploy`: In this field we declare the deployment [provider for GitHub Pages](https://docs.travis-ci.com/user/deployment/pages/) provided by Travis CI, which configures the deployment environment.
 
-`deploy` : In this filed we have declared that we will use the deployment [provider for the GitHub pages](https://docs.travis-ci.com/user/deployment/pages/) provided by the Travis-CI which is nothing but the configuration instructions for setting up the environment for deployment.
-
-`script` : This filed contains the build scripts which will be executed while running the job. For this case that is the build script, you can also add test scrips ( code-coverage, fusion test, etc.) before the build.
+`script`: This field contains the build scripts executed while running the job. You can also add test scripts (code coverage, integration tests, etc.) before the build.
 
 `cache` : Travis-CI provides an option to cache the library files and modules which will be the constant for all the builds. Cached files can be used again by the later build jobs which decreases the end-to-end running time of the job.
 
@@ -124,7 +123,7 @@ There are plenty of security practices we ignore while coding & building web app
 
 I will mention the errors I encountered while working on my project(I would encourage you to mention the errors you have encountered) The great thing is that most of them have their own dedicated web-pages which explain the underlying problem and offers the solutions/workarounds ( Workarounds — we all love it even knowing that we shouldn’t !! )
 
--   **Using target=\_blank in HTML `<href>` tag :** This is more serious security flaw than it looks. You can learn more about it [here.](https://mathiasbynens.github.io/rel-noopener/)
+-   **Using `target="_blank"` on HTML `<a>` tags without `rel="noopener"`:** This is a more serious security flaw than it looks. You can learn more about it [here](https://mathiasbynens.github.io/rel-noopener/).
 -   **Redundancy in HTML code**: There were many redundant tags/class names which were making the code look like junk.
 
 Best way to prevent these errors is to install the `es-lint` plug-in in whichever text-editor you are using.
@@ -150,4 +149,4 @@ I would like to take a moment to acknowledge the work of the people who gave me 
 
 ---
 
-![Photo by [Clemens van Lay](https://unsplash.com/@clemensvanlay?utm_source=medium&utm_medium=referral) on [Unsplash](https://unsplash.com?utm_source=medium&utm_medium=referral)](./asset-9)
+![Photo by Clemens van Lay on Unsplash](./asset-9.png)

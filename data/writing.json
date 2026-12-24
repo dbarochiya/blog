@@ -1,0 +1,48 @@
+[
+  {
+    "id": "substack-join-my-chat",
+    "when": "2023",
+    "badge": "Substack",
+    "title": "Join my chat",
+    "summary": "A private space for us to converse and connect",
+    "url": "https://dbarochiya.substack.com/p/join-my-chat",
+    "meta": "dbarochiya.substack.com",
+    "pubDate": "2023-04-11T18:43:40.688Z",
+    "tags": [
+      "substack",
+      "essay",
+      "writing"
+    ]
+  },
+  {
+    "id": "substack-my-aha-moments-with-chatgpt",
+    "when": "2023",
+    "badge": "Substack",
+    "title": "My first few aha moments with ChatGPT",
+    "summary": "ChatGPT is already started new revolution with how people work !! Here is my first few aha moments using chatGPT",
+    "url": "https://dbarochiya.substack.com/p/my-aha-moments-with-chatgpt",
+    "meta": "dbarochiya.substack.com",
+    "pubDate": "2023-03-28T11:29:56.521Z",
+    "tags": [
+      "substack",
+      "essay",
+      "writing"
+    ]
+  },
+  {
+    "id": "newsletter-technical-glitch",
+    "when": "Substack",
+    "badge": "Newsletter",
+    "title": "Technical Glitch by Dhruv",
+    "summary": "Writing about technology, people, and their interactions — especially when it goes sideways.",
+    "url": "https://dbarochiya.substack.com/",
+    "meta": "dbarochiya.substack.com",
+    "tags": [
+      "substack",
+      "newsletter",
+      "essays",
+      "writing",
+      "technology"
+    ]
+  }
+]

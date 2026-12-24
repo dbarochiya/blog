@@ -4,13 +4,20 @@
     "when": "2026",
     "badge": "Tool · Live",
     "title": "AutoLens",
-    "summary": "Client-side car Total Cost of Ownership (TCO) analyzer comparing EMI, regional taxes, fuel, maintenance, and depreciation.",
+    "summary": "Car Total Cost of Ownership (TCO) analyzer comparing EMI, regional taxes, fuel, maintenance, and depreciation.",
     "why": "Strips away guesswork when buying a car with side-by-side comparisons, Chart.js breakdowns, and Google Sheets as a live runtime data source with 15-minute resilient caching.",
     "snippet": "$ git clone https://github.com/dbarochiya/autolens.git",
     "repoLabel": "github.com/dbarochiya/autolens",
     "repoUrl": "https://github.com/dbarochiya/autolens",
     "demoUrl": "https://dbarochiya.github.io/autolens/",
-    "tags": ["tool", "build", "autolens", "vite", "javascript", "chartjs"]
+    "tags": [
+      "tool",
+      "build",
+      "autolens",
+      "vite",
+      "javascript",
+      "chartjs"
+    ]
   },
   {
     "id": "asset-analyzer",
@@ -23,7 +30,14 @@
     "repoLabel": "github.com/dbarochiya/asset-analyzer",
     "repoUrl": "https://github.com/dbarochiya/asset-analyzer",
     "demoUrl": "https://dbarochiya.github.io/asset-analyzer/",
-    "tags": ["tool", "build", "asset-analyzer", "finance", "pwa", "cashflow"]
+    "tags": [
+      "tool",
+      "build",
+      "asset-analyzer",
+      "finance",
+      "pwa",
+      "cashflow"
+    ]
   },
   {
     "id": "react-portfolio-me",
@@ -36,41 +50,29 @@
     "repoLabel": "github.com/dbarochiya/me",
     "repoUrl": "https://github.com/dbarochiya/me",
     "demoUrl": "https://dbarochiya.github.io/me/",
-    "tags": ["react", "portfolio", "github-pages", "open-source", "template"]
-  },
-  {
-    "id": "blog-engine",
-    "when": "2026",
-    "badge": "Open Source",
-    "title": "dhruvbarochiya.com",
-    "summary": "Pure Node static publishing engine compiling Markdown posts and JSON data into pure HTML & CSS.",
-    "why": "Replaced legacy Gatsby v2 and React runtime overhead so pages load instantaneously and weekly updates take one small edit.",
-    "snippet": "$ node scripts/build.js\n→ Built HTML, RSS, OG cards & WebP assets",
-    "repoLabel": "github.com/dbarochiya/blog",
-    "repoUrl": "https://github.com/dbarochiya/blog",
-    "demoUrl": "https://dhruvbarochiya.com",
-    "tags": ["node", "static-site", "performance", "markdown", "open-source"]
-  },
-  {
-    "id": "new-post-cli",
-    "when": "2026",
-    "badge": "Tool · CLI",
-    "title": "new-post scaffolder",
-    "summary": "One-command Node helper generating dated Markdown articles or quick engineering observations.",
-    "why": "Removes frontmatter boilerplate so capturing an observation takes three seconds from the terminal.",
-    "snippet": "$ npm run new-post -- \"Static site speed\" --type observation\n→ Created content/posts/static-site-speed/index.md",
-    "repoLabel": "scripts/new-post.js",
-    "repoUrl": "https://github.com/dbarochiya/blog/blob/master/scripts/new-post.js",
-    "tags": ["node", "cli", "workflow", "markdown", "developer-tools"]
+    "tags": [
+      "react",
+      "portfolio",
+      "github-pages",
+      "open-source",
+      "template"
+    ]
   },
   {
     "id": "promptvault",
     "when": "2026",
-    "badge": "Building",
+    "badge": "AI · Local",
     "title": "PromptVault",
-    "summary": "In active development — notes, demo, and link coming soon.",
-    "why": "Part of a small set of personal tools for keeping reusable engineering workflows organized.",
-    "statusNote": "Active build · details coming soon",
-    "tags": ["tool", "build", "promptvault", "prompts"]
+    "summary": "Local-first AI memory for storing, organizing, and reusing prompts, context snippets, and workflows.",
+    "why": "Built to keep personal AI memory and repeatable engineering prompts searchable and portable on your own machine—without vendor lock-in.",
+    "statusNote": "Public GitHub link coming soon",
+    "tags": [
+      "ai",
+      "local-memory",
+      "tool",
+      "build",
+      "promptvault",
+      "prompts"
+    ]
   }
 ]

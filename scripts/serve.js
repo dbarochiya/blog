@@ -57,7 +57,7 @@ const server = http.createServer((req, res) => {
   }
 
   const ext = path.extname(target).toLowerCase();
-  const isHashed = !is404 && (reqPath.startsWith('/assets/') || reqPath === '/favicon.svg' || reqPath === '/avatar.jpeg');
+  const isHashed = !is404 && (reqPath.startsWith('/assets/') || reqPath === '/favicon.svg' || reqPath === '/apple-touch-icon.png' || reqPath === '/og-card.png');
   const headers = {
     'Content-Type': MIME[ext] || 'application/octet-stream',
     'Cache-Control': isHashed ? 'public, max-age=31536000, immutable' : 'no-cache',

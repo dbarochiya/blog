@@ -1,13 +1,13 @@
 {
   "name": "Dhruv Barochiya",
   "tagline": "crafting quiet software.",
-  "eyebrow": "CS ENGINEER · TOOLS & WRITING",
-  "role": "Software Engineer",
+  "eyebrow": "PLATFORM · AI & TOOLING",
+  "role": "Senior Software Engineer",
   "location": "Bengaluru, India",
   "siteUrl": "https://dhruvbarochiya.com",
-  "description": "Software engineer at Juniper Networks in Bengaluru who loves documentation and design — building practical web tools, open-source templates, and technical notes.",
+  "description": "Senior Software Engineer at Hewlett Packard Enterprise (HPE) building internal developer platforms, DevOps/CI infrastructure, and an AI knowledge (RAG) platform powered by context engineering and MCP tools.",
   "email": "dhruv.barochia34788@gmail.com",
-  "now": "Building AutoLens, Asset Analyzer, and PromptVault, simplifying my publishing stack, and writing notes on Technical Glitch.",
+  "now": "Senior Software Engineer on HPE's platform team building DevOps/CI tooling and an internal AI knowledge platform—a full RAG system with ingestion, sanitization, quality ranking, project-scoped search, and invisible MCP context engineering for faster AI-assisted dev workflows. Also building AutoLens, Asset Analyzer, and PromptVault on the side.",
   "timezone": "Asia/Kolkata",
   "analyticsId": "G-JC8L8Q9FGC",
   "social": {
@@ -19,38 +19,39 @@
     "coffee": "https://www.buymeacoffee.com/dhruvbarochiya"
   },
   "about": [
-    "I'm a software engineer at Juniper Networks in Bengaluru who cares deeply about clear documentation, thoughtful design, and software that feels fast and calm to use. With a background in computer science, I prefer understanding the fundamentals before reaching for another layer of abstraction.",
-    "Most of my side projects start from everyday friction: AutoLens breaks down the true total cost of owning a car, Asset Analyzer tracks multi-account investments purely through cashflow, and my React portfolio template (200+ stars on GitHub) grew out of a weekend freeCodeCamp guide.",
-    "I believe in keeping things simple, sharing what I learn openly, and writing things down clearly—both here and on my Substack newsletter, Technical Glitch."
+    "I'm a Senior Software Engineer at Hewlett Packard Enterprise (HPE) in Bengaluru, working on the platform team behind our internal developer tools, DevOps infrastructure, and CI lifecycle.",
+    "Lately, my focus is AI for developer productivity. I built an internal AI knowledge platform—beyond simple RAG pipelines—that centralizes and sanitizes engineering data, scores and ranks source quality, and delivers project-scoped retrieval. Behind the scenes, context engineering and integrated MCP (Model Context Protocol) tools ground developer answers in trusted company data and connect directly to testing workflows for faster, higher-confidence commits.",
+    "Outside work, I build pragmatic tools like AutoLens, Asset Analyzer, and PromptVault (local-first AI memory), maintain a 200+ star React portfolio template, and write about software, documentation, and design here and on Technical Glitch (Substack)."
   ],
   "focus": [
     {
-      "title": "Practical Tools & Utilities",
-      "detail": "Building AutoLens (car TCO analyzer), Asset Analyzer (cashflow portfolio tracker), and PromptVault alongside small CLI helpers that remove daily friction."
+      "title": "AI Knowledge & Context Engineering",
+      "detail": "Full-stack RAG platforms: ingestion, data sanitization, quality scoring, ranking/search, project-scoped access, and invisible MCP tool grounding."
     },
     {
-      "title": "Writing & Documentation",
-      "detail": "Publishing essays on Technical Glitch (Substack) and keeping concise engineering notes, workflows, and tutorials right here."
+      "title": "Internal Developer Platforms & CI",
+      "detail": "DevOps infrastructure, CI/CD lifecycles, and AI-assisted testing and commit workflows that cut friction across engineering teams."
     },
     {
-      "title": "Open Source & Performance",
-      "detail": "Maintaining zero-bloat web architecture, fast static publishing, and approachable starter repos for other developers."
+      "title": "Independent Tools & Writing",
+      "detail": "Shipping AutoLens, Asset Analyzer, and PromptVault while sharing clear documentation, engineering notes, and essays on Substack."
     }
   ],
   "principles": [
     "Keep the stack as simple as the problem allows—remove overhead before optimizing it.",
-    "Make tools fast to open, easy to understand, and pleasant to use on both mobile and desktop.",
+    "Ground AI answers in curated, quality-ranked data and make context engineering invisible to developers.",
     "Write things down clearly; good documentation helps both future-me and someone else stuck on the same problem."
   ],
   "experience": [
     {
-      "role": "Software Engineer",
-      "company": "Juniper Networks",
+      "role": "Senior Software Engineer — Platform & AI",
+      "company": "Hewlett Packard Enterprise (HPE)",
       "period": "Present",
       "location": "Bengaluru, India",
       "highlights": [
-        "Focused on reliable software, crisp documentation, clean design, and removing accidental complexity.",
-        "Builds practical client-side web tools and zero-framework publishing workflows on the side."
+        "Builds internal developer tools, DevOps infrastructure, and CI lifecycle automation for engineering teams.",
+        "Architected an internal AI knowledge (RAG) platform with centralized ingestion, sanitization, data quality scoring, search ranking, and project-scoped retrieval.",
+        "Integrated MCP tools for invisible context engineering and testing access—grounding AI answers in company data to speed up AI-assisted development and commits."
       ]
     },
     {
@@ -60,22 +61,22 @@
       "location": "Open Source",
       "highlights": [
         "Authored the freeCodeCamp React portfolio guide and companion template repo (200+ stars on GitHub).",
-        "Writes practical guides on Git workflows, CI/CD automation, and essays on technology via Technical Glitch."
+        "Builds open-source web tools (AutoLens, Asset Analyzer) and writes technical notes and essays on Technical Glitch."
       ]
     }
   ],
   "skills": [
     {
+      "category": "AI & Knowledge Platforms",
+      "items": ["RAG Systems", "Context Engineering", "MCP Tools", "Search & Ranking", "Data Quality"]
+    },
+    {
+      "category": "Platform & DevOps",
+      "items": ["Internal Developer Tools", "CI/CD Lifecycles", "DevOps Infrastructure", "GitHub Actions", "Linux / macOS"]
+    },
+    {
       "category": "Languages & Web",
-      "items": ["JavaScript", "TypeScript", "Python", "HTML5", "CSS3", "Node.js"]
-    },
-    {
-      "category": "Frameworks & Architecture",
-      "items": ["React", "Vite", "Static Site Generation", "REST APIs", "Web Performance"]
-    },
-    {
-      "category": "Tooling & Craft",
-      "items": ["Git", "CLI Utilities", "GitHub Actions", "Technical Writing", "Linux / macOS"]
+      "items": ["JavaScript", "TypeScript", "Python", "Node.js", "React", "Vite", "HTML5 / CSS3"]
     }
   ]
 }

@@ -206,7 +206,7 @@ function analyticsSnippet(site) {
 function renderHead({ site, title, description, canonicalUrl, ogType = 'website', ogImagePath = '', ogCardType = 'summary_large_image', articleMeta = null, jsonLd = null, inlineCss, jsHref, noindex = false }) {
   const fullTitle = title ? `${title} · ${site.name}` : `${site.name} — ${site.role}`;
   const desc = description || site.description;
-  const fallbackImg = sharp ? '/og-card.png' : '/avatar.jpeg';
+  const fallbackImg = sharp ? '/og-card.png' : '/favicon.svg';
   const ogImage = `${site.siteUrl}${ogImagePath || fallbackImg}`;
   const hasLargeOg = Boolean(sharp || ogImagePath);
   const twitterCard = hasLargeOg ? ogCardType : 'summary';
@@ -331,25 +331,40 @@ async function optimizeImage(srcFile, outRelPath, maxWidth = 1200) {
   return { outRelPath, width: null, height: null, size: fs.statSync(fullOut).size };
 }
 
-async function copyAvatar(site) {
-  const srcAvatar = path.join(ROOT, 'content', 'images', 'avatar.jpeg');
-  if (fs.existsSync(srcAvatar)) {
-    if (sharp) {
-      await sharp(srcAvatar).resize(160, 160, { fit: 'cover' }).jpeg({ quality: 85 }).toFile(path.join(OUT_DIR, 'avatar.jpeg'));
-      await sharp(srcAvatar).resize(180, 180, { fit: 'cover' }).png({ compressionLevel: 9 }).toFile(path.join(OUT_DIR, 'apple-touch-icon.png'));
-    } else {
-      fs.copyFileSync(srcAvatar, path.join(OUT_DIR, 'avatar.jpeg'));
-      fs.copyFileSync(srcAvatar, path.join(OUT_DIR, 'apple-touch-icon.png'));
-    }
-  }
+async function generateGeometricIcon(outRelPath, size) {
+  if (!sharp) return false;
+  const fullOut = path.join(OUT_DIR, outRelPath);
+  ensureDir(path.dirname(fullOut));
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 256 256">
+    <defs>
+      <radialGradient id="glow" cx="72%" cy="22%" r="68%">
+        <stop offset="0%" stop-color="#34d399" stop-opacity="0.28"/>
+        <stop offset="100%" stop-color="#090a0e" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+    <rect width="256" height="256" fill="#090a0e"/>
+    <rect width="256" height="256" fill="url(#glow)"/>
+    <circle cx="128" cy="128" r="78" fill="none" stroke="rgba(52,211,153,0.26)" stroke-width="5"/>
+    <circle cx="128" cy="128" r="46" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="3"/>
+    <line x1="36" y1="128" x2="220" y2="128" stroke="rgba(255,255,255,0.12)" stroke-width="3"/>
+    <path d="M40 128 C64 60, 96 60, 128 128 C160 196, 192 196, 216 128" fill="none" stroke="#34d399" stroke-width="11" stroke-linecap="round"/>
+    <circle cx="88" cy="78" r="14" fill="#34d399"/>
+    <circle cx="88" cy="78" r="5" fill="#090a0e"/>
+  </svg>`;
+  await sharp(Buffer.from(svg)).png({ compressionLevel: 9 }).toFile(fullOut);
+  return true;
+}
+
+async function copyBrandAssets(site) {
   const srcFav = path.join(ASSETS_SRC, 'favicon.svg');
   if (fs.existsSync(srcFav)) {
     fs.copyFileSync(srcFav, path.join(OUT_DIR, 'favicon.svg'));
   }
+  await generateGeometricIcon('apple-touch-icon.png', 180);
   await generateOgCard('og-card.png', {
     eyebrow: site.eyebrow || site.role.toUpperCase(),
     title: site.name,
-    subtitle: site.tagline + ' — ' + site.description,
+    subtitle: `${site.role} · Hewlett Packard Enterprise`,
     italicTitle: false,
   });
 }
@@ -373,7 +388,7 @@ async function loadAndBuildPosts() {
     const slug = dir.name;
     const imageMap = new Map();
 
-    // Pre-optimize any referenced local images (supports ./asset.png and ../avatar.jpg)
+    // Pre-optimize any referenced local images (e.g. ./asset.png)
     const imgRegex = /!\[[^\]]*\]\(([^)\s]+)(?:\s+"[^"]*")?\)/g;
     let m;
     while ((m = imgRegex.exec(body)) !== null) {
@@ -679,7 +694,7 @@ function renderShellPage({ site, builds, writing, posts, inlineCss, jsHref, init
         url: `${site.siteUrl}/`,
         jobTitle: site.role,
         description: site.description,
-        image: `${site.siteUrl}/avatar.jpeg`,
+        image: `${site.siteUrl}/og-card.png`,
         sameAs: Object.values(site.social || {}).filter(Boolean),
       },
       {
@@ -702,7 +717,7 @@ function renderShellPage({ site, builds, writing, posts, inlineCss, jsHref, init
       <section class="nr-hero">
         <h1 class="nr-name-title">${escapeHtml(site.name)} <span class="nr-serif-em">&mdash;&nbsp;${escapeHtml(site.tagline)}</span></h1>
         <p class="nr-hero-sub">
-          I&apos;m a software engineer at Juniper Networks building practical tools like <strong>AutoLens</strong>, <strong>Asset Analyzer</strong>, and <strong>PromptVault</strong>, maintaining open source, and writing notes here and on <a href="${escapeHtml(site.social.substack)}" target="_blank" rel="noopener noreferrer" class="nr-text-link">Substack ↗</a>.
+          I&apos;m a Senior Software Engineer at Hewlett Packard Enterprise (HPE) building internal developer platforms, an AI knowledge (RAG) platform with MCP context engineering, and tools like <strong>AutoLens</strong>, <strong>Asset Analyzer</strong>, and <strong>PromptVault</strong>. I write notes here and on <a href="${escapeHtml(site.social.substack)}" target="_blank" rel="noopener noreferrer" class="nr-text-link">Substack ↗</a>.
         </p>
       </section>
 
@@ -742,7 +757,7 @@ function renderShellPage({ site, builds, writing, posts, inlineCss, jsHref, init
 function renderPostPage({ site, post, prev, next, inlineCss, jsHref }) {
   const canonical = post.canonicalLink || `${site.siteUrl}${post.url}`;
   const shareUrl = `${site.siteUrl}${post.url}`;
-  const ogImg = post.ogImagePath ? `${site.siteUrl}${post.ogImagePath}` : `${site.siteUrl}${sharp ? '/og-card.png' : '/avatar.jpeg'}`;
+  const ogImg = post.ogImagePath ? `${site.siteUrl}${post.ogImagePath}` : `${site.siteUrl}${sharp ? '/og-card.png' : '/favicon.svg'}`;
   const postLd = {
     '@context': 'https://schema.org',
     '@type': 'BlogPosting',
@@ -924,7 +939,7 @@ async function build() {
   const jsHref = `/assets/app.js?v=${shortHash(jsBuf)}`;
   writeOut('assets/app.js', jsBuf);
 
-  await copyAvatar(site);
+  await copyBrandAssets(site);
   const posts = await loadAndBuildPosts();
   for (const post of posts) {
     const ogRel = `assets/og/${post.slug.replace(/[^a-zA-Z0-9._-]/g, '-')}.png`;

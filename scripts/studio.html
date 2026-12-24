@@ -107,7 +107,7 @@
       </div>
       <button class="nav-btn is-active" data-tab="builds">Builds &amp; Tools <span class="nav-count mono" id="cnt-builds">0</span></button>
       <button class="nav-btn" data-tab="posts">Posts &amp; Notes <span class="nav-count mono" id="cnt-posts">0</span></button>
-      <button class="nav-btn" data-tab="writing">Substack / Links <span class="nav-count mono" id="cnt-writing">0</span></button>
+      <button class="nav-btn" data-tab="writing">External Writing <span class="nav-count mono" id="cnt-writing">0</span></button>
       <button class="nav-btn" data-tab="site">Profile &amp; About</button>
       <div class="side-spacer"></div>
       <button class="side-action mono" id="btn-sync">↻ Sync Substack RSS</button>
@@ -287,7 +287,7 @@
       const wrap = $('#editor-scroll');
       wrap.innerHTML = `
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-          <span style="color:var(--muted);font-size:12.5px;">External writing &amp; Substack items (<code class="mono">data/writing.json</code>).</span>
+          <span style="color:var(--muted);font-size:12.5px;">All externally published items — Substack posts, guest articles, talks, podcasts, etc. (<code class="mono">data/writing.json</code>). Any entry whose ID does not start with <code class="mono">substack-</code> is kept safe during Substack sync.</span>
           <button class="btn btn-primary btn-sm" id="add-writing">+ Add Link</button>
         </div>
         ${state.writing.map((w, i) => `
@@ -668,7 +668,7 @@
 
     function render() {
       document.querySelectorAll('.nav-btn').forEach((b) => b.classList.toggle('is-active', b.dataset.tab === state.tab));
-      const titles = { builds: 'Builds & Tools', posts: 'Posts & Notes', writing: 'Substack / External Links', site: 'Profile & About' };
+      const titles = { builds: 'Builds & Tools', posts: 'Posts & Notes', writing: 'External Writing & Links', site: 'Profile & About' };
       $('#pane-title').textContent = titles[state.tab];
       if (state.tab === 'builds') renderBuilds();
       else if (state.tab === 'posts') renderPosts();

@@ -67,8 +67,6 @@ It’s obvious that you don’t want to look bad on your own portfolio website. 
 
 Legend has it that **good things come only with good music…** _and_ you surely don’t want to miss out any great things.
 
-![A glimpse of my portfolio website](./asset-2.png)
-
 ### Let’s jump into the building part
 
 In the following sections, I will describe steps to building the portfolio app but you don’t have to follow the same code I use. Focus on learning the concept and show some creativity! Further reading has been divided into three sections.

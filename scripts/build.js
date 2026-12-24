@@ -718,7 +718,7 @@ function renderShellPage({ site, builds, writing, posts, inlineCss, jsHref, init
       <section class="nr-hero">
         <h1 class="nr-name-title">${escapeHtml(site.name)} <span class="nr-serif-em">&mdash;&nbsp;${escapeHtml(site.tagline)}</span></h1>
         <p class="nr-hero-sub">
-          I&apos;m a Senior Software Engineer at Hewlett Packard Enterprise (HPE) building internal developer platforms, an AI knowledge (RAG) platform with MCP context engineering, and tools like <strong>AutoLens</strong>, <strong>Asset Analyzer</strong>, and <strong>PromptVault</strong>. I write notes here and on <a href="${escapeHtml(site.social.substack)}" target="_blank" rel="noopener noreferrer" class="nr-text-link">Substack ↗</a>.
+          Senior Software Engineer at Hewlett Packard Enterprise (HPE). I build internal developer platforms, CI/CD infrastructure, and grounded AI systems powered by RAG, context engineering, and MCP tooling — with notes here and on <a href="${escapeHtml(site.social.substack)}" target="_blank" rel="noopener noreferrer" class="nr-text-link">Substack ↗</a>.
         </p>
       </section>
 

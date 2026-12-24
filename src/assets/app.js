@@ -186,8 +186,105 @@
     }
   }
 
+  function buildLorenz3d() {
+    const dt = 0.006;
+    const sigma = 10;
+    const rho = 28;
+    const beta = 8 / 3;
+    const step = (s) => {
+      const f = ([x, y, z]) => [sigma * (y - x), x * (rho - z) - y, x * y - beta * z];
+      const k1 = f(s);
+      const k2 = f([s[0] + 0.5 * dt * k1[0], s[1] + 0.5 * dt * k1[1], s[2] + 0.5 * dt * k1[2]]);
+      const k3 = f([s[0] + 0.5 * dt * k2[0], s[1] + 0.5 * dt * k2[1], s[2] + 0.5 * dt * k2[2]]);
+      const k4 = f([s[0] + dt * k3[0], s[1] + dt * k3[1], s[2] + dt * k3[2]]);
+      return [
+        s[0] + (dt / 6) * (k1[0] + 2 * k2[0] + 2 * k3[0] + k4[0]),
+        s[1] + (dt / 6) * (k1[1] + 2 * k2[1] + 2 * k3[1] + k4[1]),
+        s[2] + (dt / 6) * (k1[2] + 2 * k2[2] + 2 * k3[2] + k4[2]),
+      ];
+    };
+    let s = [0.1, 0, 0];
+    for (let i = 0; i < 5600; i += 1) s = step(s);
+    const pts = [];
+    for (let i = 0; i < 1860; i += 1) {
+      s = step(s);
+      if (i % 3 === 0) pts.push([s[0], s[1], s[2] - 25]);
+    }
+    return pts;
+  }
+
   function complexCharts() {
+    const lorenzPts = buildLorenz3d();
+    const lorenzLen = lorenzPts.length;
     return [
+      // 0. Flagship Opening — Real-Time 3D Lorenz Strange Attractor (always plays first)
+      (ctx, w, h, t, ptr, pal) => {
+        const cx = w / 2;
+        const cy = h / 2;
+        const yaw = -Math.PI / 4 + (ptr.inside ? (ptr.nx - 0.5) * 1.45 : Math.sin(t * 0.24) * 0.26);
+        const pitch = 0.17 + (ptr.inside ? (ptr.ny - 0.5) * 0.95 : Math.cos(t * 0.20) * 0.10);
+        const cyw = Math.cos(yaw);
+        const syw = Math.sin(yaw);
+        const cp = Math.cos(pitch);
+        const sp = Math.sin(pitch);
+        const scale = Math.min(w * 0.0175, h * 0.0215);
+
+        const proj = new Array(lorenzLen);
+        for (let i = 0; i < lorenzLen; i += 1) {
+          const p = lorenzPts[i];
+          const rx = p[0] * cyw - p[1] * syw;
+          const ry = p[0] * syw + p[1] * cyw;
+          const rz = p[2];
+          proj[i] = [cx + rx * scale, cy - (rz * cp - ry * sp) * scale];
+        }
+
+        // Subtle orbital framing ring
+        ctx.strokeStyle = pal.ring;
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.arc(cx, cy, Math.min(w, h) * 0.44, 0, TWO_PI);
+        ctx.stroke();
+
+        // Full balanced butterfly ghost manifold
+        ctx.strokeStyle = pal.ghost;
+        ctx.lineWidth = 1.05;
+        ctx.lineJoin = 'round';
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(proj[0][0], proj[0][1]);
+        for (let i = 1; i < lorenzLen; i += 1) ctx.lineTo(proj[i][0], proj[i][1]);
+        ctx.stroke();
+
+        // Luminous 3-band comet trail sweeping continuously through both wings
+        const head = Math.floor((t * 54) % lorenzLen);
+        const tailLen = Math.round(lorenzLen * 0.42);
+        const drawBand = (fromBack, toBack, color, width) => {
+          ctx.strokeStyle = color;
+          ctx.lineWidth = width;
+          ctx.beginPath();
+          for (let k = toBack; k >= fromBack; k -= 1) {
+            const pt = proj[(head - k + lorenzLen) % lorenzLen];
+            if (k === toBack) ctx.moveTo(pt[0], pt[1]);
+            else ctx.lineTo(pt[0], pt[1]);
+          }
+          ctx.stroke();
+        };
+        drawBand(Math.round(tailLen * 0.56), tailLen, pal.alt, 1.35);
+        drawBand(Math.round(tailLen * 0.18), Math.round(tailLen * 0.58), pal.line, 1.85);
+        drawBand(0, Math.round(tailLen * 0.20), pal.line, 2.5);
+
+        // Glowing phase head dot
+        const hp = proj[head];
+        ctx.fillStyle = pal.ghost;
+        ctx.beginPath();
+        ctx.arc(hp[0], hp[1], 7, 0, TWO_PI);
+        ctx.fill();
+        ctx.fillStyle = pal.line;
+        ctx.beginPath();
+        ctx.arc(hp[0], hp[1], 3.1, 0, TWO_PI);
+        ctx.fill();
+      },
+
       // 1. Argand Plane — Chained Complex Epicycles z(t) = Σ r_k e^(i ω_k t)
       (ctx, w, h, t, ptr, pal) => {
         drawAxes(ctx, w, h, pal.axis, pal.ring, true);
@@ -760,14 +857,15 @@
     if (!canvases.length) return;
 
     const charts = complexCharts();
-    const order = shuffledIndices(charts.length);
+    const restOrder = shuffledIndices(charts.length - 1).map((i) => i + 1);
+    const order = [0, ...restOrder];
     const pointerStates = new Map();
     const visibleSet = new Set();
 
     let idxA = 0;
-    let t = Math.random() * 8;
-    const DWELL = 5.4;
-    const TRANSITION = 0.95;
+    let t = Math.random() * 6;
+    const DWELL = 6.2;
+    const TRANSITION = 1.0;
     const CYCLE = DWELL + TRANSITION;
     let elapsedSec = 0;
     let lastFrameNow = performance.now();

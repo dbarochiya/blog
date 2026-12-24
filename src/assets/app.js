@@ -230,8 +230,8 @@
       (ctx, w, h, t, ptr, pal) => {
         const cx = w / 2;
         const cy = h / 2;
-        const yaw = -Math.PI / 4 + (ptr.inside ? (ptr.nx - 0.5) * 1.45 : Math.sin(t * 0.24) * 0.26);
-        const pitch = 0.17 + (ptr.inside ? (ptr.ny - 0.5) * 0.95 : Math.cos(t * 0.20) * 0.10);
+        const yaw = (ptr.inside ? (ptr.nx - 0.5) * 1.65 : Math.sin(t * 0.22) * 0.24);
+        const pitch = 0.04 + (ptr.inside ? (ptr.ny - 0.5) * 0.95 : Math.cos(t * 0.18) * 0.08);
         const cyw = Math.cos(yaw);
         const syw = Math.sin(yaw);
         const cp = Math.cos(pitch);

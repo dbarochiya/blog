@@ -135,10 +135,10 @@ async function generateOgCard(outRelPath, { eyebrow, title, subtitle, italicTitl
     </defs>
     <rect width="1200" height="630" fill="#090a0e"/>
     <rect width="1200" height="630" fill="url(#g)"/>
-    <g transform="translate(805, 80) scale(0.46)">
-      <path d="${FINE_SEGS[0]}" fill="none" stroke="#34d399" stroke-opacity="0.22" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="${FINE_SEGS[1]}" fill="none" stroke="#34d399" stroke-opacity="0.46" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="${FINE_SEGS[2]}" fill="none" stroke="#34d399" stroke-opacity="0.72" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+    <g transform="translate(718, 92) scale(0.42)">
+      <path d="${FINE_SEGS[0]}" fill="none" stroke="#34d399" stroke-opacity="0.28" stroke-width="7.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="${FINE_SEGS[1]}" fill="none" stroke="#38bdf8" stroke-opacity="0.52" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="${FINE_SEGS[2]}" fill="none" stroke="#6ee7b7" stroke-opacity="0.92" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
     </g>
     <rect x="72" y="72" width="1056" height="486" rx="22" fill="none" stroke="rgba(255,255,255,0.10)" stroke-width="1.5"/>
     <text x="116" y="150" fill="#34d399" font-family="ui-monospace, Menlo, monospace" font-size="22" letter-spacing="2.2">+ ${xmlEscape(eyebrow)}</text>
@@ -365,9 +365,12 @@ function buildIco(entries) {
 }
 
 function toFullBleedIconSvg(svg) {
-  return svg
+  const full = svg
     .replace(/<rect x="1\.5" y="1\.5" width="61" height="61" rx="15" stroke="[^"]*" stroke-width="[^"]*"\/>/, '')
     .replace(/<rect x="1\.5" y="1\.5" width="61" height="61" rx="15"/g, '<rect width="64" height="64"');
+  // Apply Android/iOS maskable safe-zone padding so wingtips never clip circular masks
+  return full
+    .replace(/(<rect width="64" height="64"[^>]*\/>\s*)(<path[\s\S]*)(<\/svg>)/, '$1<g transform="translate(32 32) scale(0.82) translate(-32 -32)">$2</g>$3');
 }
 
 async function copyBrandAssets(site) {

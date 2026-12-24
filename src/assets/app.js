@@ -186,7 +186,7 @@
   }
 
   function buildLorenz3d() {
-    const dt = 0.006;
+    const dt = 0.004;
     const sigma = 10;
     const rho = 28;
     const beta = 8 / 3;
@@ -203,8 +203,8 @@
       ];
     };
     let s = [0.1, 0, 0];
-    for (let i = 0; i < 5600; i += 1) s = step(s);
-    const count = 620;
+    for (let i = 0; i < 4000; i += 1) s = step(s);
+    const count = 900;
     const xs = new Float32Array(count);
     const ys = new Float32Array(count);
     const zs = new Float32Array(count);
@@ -230,13 +230,13 @@
       (ctx, w, h, t, ptr, pal) => {
         const cx = w / 2;
         const cy = h / 2;
-        const yaw = (ptr.inside ? (ptr.nx - 0.5) * 1.65 : Math.sin(t * 0.22) * 0.24);
-        const pitch = 0.04 + (ptr.inside ? (ptr.ny - 0.5) * 0.95 : Math.cos(t * 0.18) * 0.08);
+        const yaw = (ptr.inside ? (ptr.nx - 0.5) * 1.65 : Math.sin(t * 0.20) * 0.20);
+        const pitch = 0.03 + (ptr.inside ? (ptr.ny - 0.5) * 0.90 : Math.cos(t * 0.16) * 0.06);
         const cyw = Math.cos(yaw);
         const syw = Math.sin(yaw);
         const cp = Math.cos(pitch);
         const sp = Math.sin(pitch);
-        const scale = Math.min(w * 0.0175, h * 0.0215);
+        const scale = Math.min(w * 0.0172, h * 0.0222);
 
         const { xs, ys, zs } = lorenz;
         for (let i = 0; i < lorenzLen; i += 1) {
@@ -248,16 +248,25 @@
           projY[i] = cy - (zs[i] * cp - ry * sp) * scale;
         }
 
-        // Subtle orbital framing ring
+        // Subtle 24-tick orbital instrument dial matching brand_kit marks
+        const dialR = Math.min(w, h) * 0.455;
         ctx.strokeStyle = pal.ring;
-        ctx.lineWidth = 1;
+        ctx.lineWidth = 0.9;
         ctx.beginPath();
-        ctx.arc(cx, cy, Math.min(w, h) * 0.44, 0, TWO_PI);
+        ctx.arc(cx, cy, dialR, 0, TWO_PI);
+        ctx.stroke();
+        ctx.beginPath();
+        for (let i = 0; i < 24; i += 1) {
+          const a = (i / 24) * TWO_PI;
+          const tickLen = i % 6 === 0 ? 5.5 : (i % 3 === 0 ? 3.5 : 2);
+          ctx.moveTo(cx + Math.cos(a) * dialR, cy + Math.sin(a) * dialR);
+          ctx.lineTo(cx + Math.cos(a) * (dialR + tickLen), cy + Math.sin(a) * (dialR + tickLen));
+        }
         ctx.stroke();
 
-        // Full balanced butterfly ghost manifold
+        // Full silk butterfly ghost manifold
         ctx.strokeStyle = pal.ghost;
-        ctx.lineWidth = 1.05;
+        ctx.lineWidth = 0.9;
         ctx.lineJoin = 'round';
         ctx.lineCap = 'round';
         ctx.beginPath();
@@ -265,12 +274,10 @@
         for (let i = 1; i < lorenzLen; i += 1) ctx.lineTo(projX[i], projY[i]);
         ctx.stroke();
 
-        // Luminous 3-band comet trail sweeping continuously through both wings
-        const head = Math.floor((t * 54) % lorenzLen);
-        const tailLen = Math.round(lorenzLen * 0.42);
-        const drawBand = (fromBack, toBack, color, width) => {
-          ctx.strokeStyle = color;
-          ctx.lineWidth = width;
+        // Soft optical-bloom comet trail sweeping continuously across both wings
+        const head = Math.floor((t * 62) % lorenzLen);
+        const tailLen = Math.round(lorenzLen * 0.34);
+        const traceBand = (fromBack, toBack) => {
           ctx.beginPath();
           let prevIdx = -1;
           for (let k = toBack; k >= fromBack; k -= 1) {
@@ -281,18 +288,29 @@
           }
           ctx.stroke();
         };
-        drawBand(Math.round(tailLen * 0.56), tailLen, pal.alt, 1.35);
-        drawBand(Math.round(tailLen * 0.18), Math.round(tailLen * 0.58), pal.line, 1.85);
-        drawBand(0, Math.round(tailLen * 0.20), pal.line, 2.5);
+        const prevAlpha = ctx.globalAlpha;
+        ctx.strokeStyle = pal.alt;
+        ctx.lineWidth = 1.05;
+        ctx.globalAlpha = prevAlpha * 0.45;
+        traceBand(Math.round(tailLen * 0.56), tailLen);
+        ctx.globalAlpha = prevAlpha;
+        ctx.strokeStyle = pal.ghost;
+        ctx.lineWidth = 4.2;
+        traceBand(0, Math.round(tailLen * 0.24));
+        ctx.strokeStyle = pal.line;
+        ctx.lineWidth = 1.35;
+        traceBand(Math.round(tailLen * 0.16), Math.round(tailLen * 0.60));
+        ctx.lineWidth = 1.9;
+        traceBand(0, Math.round(tailLen * 0.20));
 
-        // Glowing phase head dot
+        // Refined luminous phase head
         ctx.fillStyle = pal.ghost;
         ctx.beginPath();
-        ctx.arc(projX[head], projY[head], 7, 0, TWO_PI);
+        ctx.arc(projX[head], projY[head], 5.6, 0, TWO_PI);
         ctx.fill();
         ctx.fillStyle = pal.line;
         ctx.beginPath();
-        ctx.arc(projX[head], projY[head], 3.1, 0, TWO_PI);
+        ctx.arc(projX[head], projY[head], 2.2, 0, TWO_PI);
         ctx.fill();
       },
 

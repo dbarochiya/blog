@@ -123,13 +123,13 @@ async function generateOgCard(outRelPath, { eyebrow, title, subtitle, italicTitl
   const fullOut = path.join(OUT_DIR, outRelPath);
   ensureDir(path.dirname(fullOut));
   const titleLines = wrapLines(title, italicTitle ? 28 : 24, 4);
-  const subLines = wrapLines(subtitle, 50, 2);
+  const subLines = wrapLines(subtitle, 56, 3);
   const isLong = titleLines.length > 2;
   const titleSize = italicTitle ? 48 : (titleLines.length >= 4 ? 38 : (isLong ? 42 : 48));
   const titleLh = titleLines.length >= 4 ? 46 : (isLong ? 50 : 58);
   const titleY = titleLines.length >= 4 ? 218 : (isLong ? 232 : 264);
   const subY = titleY + (titleLines.length - 1) * titleLh + (isLong ? 42 : 50);
-  const ruleY = Math.min(480, subY + Math.max(0, subLines.length - 1) * 30 + 22);
+  const ruleY = Math.min(480, subY + Math.max(0, subLines.length - 1) * 30 + 24);
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
     <defs>
       <radialGradient id="g" cx="77%" cy="50%" r="44%">

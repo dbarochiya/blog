@@ -40,6 +40,7 @@ html[data-theme="night"] {
   --plot-axis: rgba(255, 255, 255, 0.11);
   --plot-ring: rgba(255, 255, 255, 0.08);
   --focus-ring: rgba(52, 211, 153, 0.55);
+  --focus-halo: rgba(52, 211, 153, 0.14);
   color-scheme: dark;
 }
 
@@ -76,6 +77,7 @@ html[data-theme="day"] {
   --plot-axis: rgba(9, 10, 14, 0.13);
   --plot-ring: rgba(9, 10, 14, 0.09);
   --focus-ring: rgba(5, 150, 105, 0.5);
+  --focus-halo: rgba(5, 150, 105, 0.14);
   color-scheme: light;
 }
 
@@ -608,11 +610,7 @@ a {
 
 .nr-search-bar:focus-within {
   border-color: var(--accent);
-  box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.14);
-}
-
-html[data-theme="day"] .nr-search-bar:focus-within {
-  box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.14);
+  box-shadow: 0 0 0 3px var(--focus-halo);
 }
 
 .nr-search-icon {

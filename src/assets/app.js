@@ -262,10 +262,13 @@
           ctx.strokeStyle = color;
           ctx.lineWidth = width;
           ctx.beginPath();
+          let prevIdx = -1;
           for (let k = toBack; k >= fromBack; k -= 1) {
-            const pt = proj[(head - k + lorenzLen) % lorenzLen];
-            if (k === toBack) ctx.moveTo(pt[0], pt[1]);
+            const idx = (head - k + lorenzLen) % lorenzLen;
+            const pt = proj[idx];
+            if (prevIdx === -1 || idx < prevIdx) ctx.moveTo(pt[0], pt[1]);
             else ctx.lineTo(pt[0], pt[1]);
+            prevIdx = idx;
           }
           ctx.stroke();
         };

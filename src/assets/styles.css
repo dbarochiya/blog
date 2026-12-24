@@ -262,18 +262,20 @@ a {
 
 .nr-tick {
   width: 1px;
-  height: 4px;
+  height: 12px;
   background: var(--tick-base);
-  transition: height 0.28s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.24s ease;
+  transform-origin: bottom center;
+  transform: scaleY(0.3333);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.24s ease;
 }
 
 .nr-tick.is-near {
-  height: 8px;
+  transform: scaleY(0.6667);
   background: var(--tick-near);
 }
 
 .nr-tick.is-hit {
-  height: 12px;
+  transform: scaleY(1);
   background: var(--accent);
   box-shadow: 0 0 8px var(--accent-glow);
 }

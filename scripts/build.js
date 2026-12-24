@@ -151,13 +151,16 @@ async function generateOgCard(outRelPath, { eyebrow, title, subtitle, italicTitl
 }
 
 function cspMeta(site) {
-  const ga = site.analyticsId ? ' https://www.googletagmanager.com https://www.google-analytics.com' : '';
+  const gaScript = site.analyticsId ? ' https://www.googletagmanager.com' : '';
+  const gaConnect = site.analyticsId
+    ? ' https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://www.google.com'
+    : '';
   const policy = [
     "default-src 'self'",
-    `script-src 'self' 'unsafe-inline'${ga}`,
+    `script-src 'self' 'unsafe-inline'${gaScript}`,
     "style-src 'self' 'unsafe-inline'",
     `img-src 'self' data: https:`,
-    `connect-src 'self'${ga}`,
+    `connect-src 'self'${gaConnect}`,
     "font-src 'self'",
     "base-uri 'self'",
     "form-action 'self'",
@@ -203,7 +206,7 @@ function formatFullDate(iso) {
 function analyticsSnippet(site) {
   if (!site.analyticsId) return '';
   const id = escapeHtml(site.analyticsId);
-  return `<script>(function(){var h=location.hostname;if(h==='localhost'||h==='127.0.0.1'||h==='')return;var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=${id}';document.head.appendChild(s);window.dataLayer=window.dataLayer||[];function g(){dataLayer.push(arguments);}window.gtag=g;g('js',new Date());g('config','${id}',{anonymize_ip:true});})();</script>`;
+  return `<script>(function(){var h=location.hostname;if(h==='localhost'||h==='127.0.0.1'||h==='')return;window.dataLayer=window.dataLayer||[];function g(){dataLayer.push(arguments);}window.gtag=g;g('js',new Date());g('config','${id}',{anonymize_ip:true,allow_google_signals:false,allow_ad_personalization_signals:false});var loaded=false;function load(){if(loaded)return;loaded=true;var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=${id}';document.head.appendChild(s);}function defer(){if('requestIdleCallback' in window){requestIdleCallback(load,{timeout:3000});}else{setTimeout(load,2500);}}if(document.readyState==='complete'){defer();}else{window.addEventListener('load',defer,{once:true});}['pointerdown','keydown','scroll'].forEach(function(e){window.addEventListener(e,load,{once:true,passive:true});});})();</script>`;
 }
 
 function renderHead({ site, title, description, canonicalUrl, ogType = 'website', ogImagePath = '', ogCardType = 'summary_large_image', articleMeta = null, jsonLd = null, inlineCss, jsHref, noindex = false }) {
@@ -609,7 +612,7 @@ function renderShellPage({ site, builds, writing, posts, inlineCss, jsHref, init
               ${b.snippet ? `<pre class="nr-pre-snip nr-mono">${escapeHtml(b.snippet)}</pre>` : ''}
               <div class="nr-acc-links nr-mono">
                 ${sanitizeUrl(b.repoUrl, { allowMailto: false, allowRelative: false }) ? `<a href="${escapeHtml(sanitizeUrl(b.repoUrl, { allowMailto: false, allowRelative: false }))}" target="_blank" rel="noopener noreferrer">${escapeHtml(b.repoLabel || 'Repository')} ↗</a>` : `<span style="color:var(--faint);">${escapeHtml(b.statusNote || 'Active build')}</span>`}
-                ${sanitizeUrl(b.demoUrl, { allowMailto: false, allowRelative: false }) ? `<a href="${escapeHtml(sanitizeUrl(b.demoUrl, { allowMailto: false, allowRelative: false }))}" target="_blank" rel="noopener noreferrer">Live demo ↗</a>` : ''}
+                ${sanitizeUrl(b.demoUrl, { allowMailto: false, allowRelative: false }) ? `<a href="${escapeHtml(sanitizeUrl(b.demoUrl, { allowMailto: false, allowRelative: false }))}" target="_blank" rel="noopener noreferrer" aria-label="Live demo for ${escapeHtml(b.title)}">Live demo ↗</a>` : ''}
               </div>
             </div>
           </div>
@@ -846,18 +849,51 @@ function renderRedirectPage(targetUrl) {
 </html>`;
 }
 
-function renderRss(site, posts) {
-  const latest = posts[0]?.date ? new Date(posts[0].date).toUTCString() : new Date().toUTCString();
-  const items = posts.map((p) => {
+function renderRss(site, posts, writing = []) {
+  const seen = new Set();
+  const entries = [];
+
+  for (const p of posts) {
     const link = `${site.siteUrl}${p.url}`;
-    const pubDate = p.date ? new Date(p.date).toUTCString() : new Date().toUTCString();
-    const cats = p.tags.map((t) => `\n      <category>${escapeHtml(t)}</category>`).join('');
+    const ts = p.date ? new Date(p.date).getTime() : 0;
+    if (seen.has(link)) continue;
+    seen.add(link);
+    entries.push({
+      title: p.title,
+      link,
+      ts: Number.isNaN(ts) ? 0 : ts,
+      pubDate: p.date && !Number.isNaN(ts) ? new Date(ts).toUTCString() : new Date().toUTCString(),
+      description: p.subtitle || p.title,
+      tags: p.tags || [],
+    });
+  }
+
+  for (const w of writing) {
+    const link = sanitizeUrl(w.url, { allowMailto: false, allowRelative: false });
+    if (!link || !w.pubDate || seen.has(link)) continue;
+    const ts = new Date(w.pubDate).getTime();
+    if (Number.isNaN(ts)) continue;
+    seen.add(link);
+    entries.push({
+      title: w.title,
+      link,
+      ts,
+      pubDate: new Date(ts).toUTCString(),
+      description: w.summary || w.title,
+      tags: w.tags || [],
+    });
+  }
+
+  entries.sort((a, b) => b.ts - a.ts);
+  const latest = entries[0]?.pubDate || new Date().toUTCString();
+  const items = entries.map((e) => {
+    const cats = e.tags.map((t) => `\n      <category>${escapeHtml(t)}</category>`).join('');
     return `    <item>
-      <title>${escapeHtml(p.title)}</title>
-      <link>${escapeHtml(link)}</link>
-      <guid isPermaLink="true">${escapeHtml(link)}</guid>
-      <pubDate>${pubDate}</pubDate>
-      <description>${escapeHtml(p.subtitle || p.title)}</description>${cats}
+      <title>${escapeHtml(e.title)}</title>
+      <link>${escapeHtml(e.link)}</link>
+      <guid isPermaLink="true">${escapeHtml(e.link)}</guid>
+      <pubDate>${e.pubDate}</pubDate>
+      <description>${escapeHtml(e.description)}</description>${cats}
     </item>`;
   }).join('\n');
 
@@ -970,7 +1006,7 @@ async function build() {
   writeOut('about/index.html', renderShellPage({ site, builds, writing, posts, inlineCss, jsHref, initialTab: 'about', title: 'About', description: `About ${site.name} — background, focus, experience, and stack.`, canonicalUrl: `${site.siteUrl}/about/` }));
   writeOut('404.html', renderNotFoundPage({ site, inlineCss, jsHref }));
   writeOut('manifest.webmanifest', renderManifest(site));
-  writeOut('rss.xml', renderRss(site, posts));
+  writeOut('rss.xml', renderRss(site, posts, writing));
   writeOut('sitemap.xml', renderSitemap(site, posts));
   writeOut('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${site.siteUrl}/sitemap.xml\n`);
   writeOut('llms.txt', renderLlmsTxt(site, builds, writing, posts));

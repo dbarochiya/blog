@@ -205,11 +205,20 @@ async function renderAnimatedGif(pts, endSize = 512, outPath, fps = 24, frames =
     const headIdx = Math.floor((f / frames) * n);
     // Split comet into 3 fading segments wrapping around smoothly
     const getSeg = (offsetStart, offsetEnd) => {
-      const seg = [];
-      for (let k = offsetStart; k <= offsetEnd; k += 1) {
-        seg.push(scaled[(headIdx - k + n) % n]);
+      const chunks = [];
+      let cur = [];
+      let prevIdx = -1;
+      for (let k = offsetEnd; k >= offsetStart; k -= 1) {
+        const idx = (headIdx - k + n) % n;
+        if (prevIdx !== -1 && idx < prevIdx) {
+          if (cur.length > 1) chunks.push(toSmoothSvgPath(cur));
+          cur = [];
+        }
+        cur.push(scaled[idx]);
+        prevIdx = idx;
       }
-      return toSmoothSvgPath(seg.reverse());
+      if (cur.length > 1) chunks.push(toSmoothSvgPath(cur));
+      return chunks.join('');
     };
     const sFar = getSeg(Math.round(tailLen * 0.55), tailLen);
     const sMid = getSeg(Math.round(tailLen * 0.22), Math.round(tailLen * 0.58));

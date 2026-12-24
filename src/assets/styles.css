@@ -137,10 +137,6 @@ a {
   z-index: 100;
 }
 
-.nr-serif {
-  font-family: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
-}
-
 .nr-mono {
   font-family: ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, monospace;
   font-variant-numeric: tabular-nums;
@@ -262,7 +258,7 @@ a {
 
 .nr-tick {
   width: 1px;
-  height: 12px;
+  height: 100%;
   background: var(--tick-base);
   transform-origin: bottom center;
   transform: scaleY(0.3333);
@@ -398,11 +394,6 @@ a {
   font-weight: 400;
   line-height: 1.66;
   color: var(--muted);
-}
-
-.nr-hero-sub strong {
-  color: var(--text);
-  font-weight: 600;
 }
 
 .nr-text-link {
@@ -640,12 +631,6 @@ html[data-theme="day"] .nr-search-bar:focus-within {
   font-size: 14.5px;
   font-weight: 500;
   font-family: inherit;
-}
-
-.nr-search-input::-webkit-search-cancel-button,
-.nr-search-input::-webkit-search-decoration {
-  -webkit-appearance: none;
-  appearance: none;
 }
 
 .nr-search-input::placeholder {
@@ -926,9 +911,11 @@ html[data-theme="day"] .nr-search-bar:focus-within {
 
 .nr-progress-fill {
   height: 100%;
-  width: 0%;
+  width: 100%;
   background: var(--accent);
-  transition: width 0.08s linear;
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform 0.08s linear;
 }
 
 .nr-article {

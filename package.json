@@ -4,7 +4,7 @@
   "description": "Dhruv Barochiya's personal site: zero-framework static home, builds, writing, and about page",
   "license": "MIT",
   "engines": {
-    "node": ">=18"
+    "node": ">=20.9.0"
   },
   "scripts": {
     "dev": "node scripts/build.js && node scripts/serve.js 9999",
@@ -16,6 +16,6 @@
     "sync-substack": "node scripts/sync-substack.js"
   },
   "optionalDependencies": {
-    "sharp": "^0.29.3"
+    "sharp": "^0.35.6"
   }
 }

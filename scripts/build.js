@@ -227,6 +227,7 @@ function renderHead({ site, title, description, canonicalUrl, ogType = 'website'
   <meta name="theme-color" content="#090a0e" />
   ${noindex ? '<meta name="robots" content="noindex" />' : ''}
   ${canonicalUrl ? `<link rel="canonical" href="${escapeHtml(canonicalUrl)}" />` : ''}
+  <link rel="icon" href="/favicon.ico" sizes="48x48" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/manifest.webmanifest" />
@@ -337,34 +338,61 @@ async function optimizeImage(srcFile, outRelPath, maxWidth = 1200) {
   return { outRelPath, width: null, height: null, size: fs.statSync(fullOut).size };
 }
 
-async function generateGeometricIcon(outRelPath, size) {
-  if (!sharp) return false;
-  const fullOut = path.join(OUT_DIR, outRelPath);
-  ensureDir(path.dirname(fullOut));
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 1000 1000" fill="none">
-    <defs>
-      <radialGradient id="glow" cx="50%" cy="46%" r="54%">
-        <stop offset="0%" stop-color="#34d399" stop-opacity="0.22"/>
-        <stop offset="100%" stop-color="#090a0e" stop-opacity="0"/>
-      </radialGradient>
-    </defs>
-    <rect width="1000" height="1000" fill="#090a0e"/>
-    <rect width="1000" height="1000" fill="url(#glow)"/>
-    <circle cx="500" cy="500" r="392" fill="none" stroke="rgba(255,255,255,0.07)" stroke-width="4"/>
-    <path d="${FINE_SEGS[0]}" stroke="#34d399" stroke-opacity="0.34" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="${FINE_SEGS[1]}" stroke="#34d399" stroke-opacity="0.68" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="${FINE_SEGS[2]}" stroke="#34d399" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
-  </svg>`;
-  await sharp(Buffer.from(svg)).png({ compressionLevel: 9 }).toFile(fullOut);
-  return true;
+function buildIco(entries) {
+  // Multi-resolution PNG-in-ICO container (supported natively by Chrome, Firefox, Safari, Edge, Windows)
+  const header = Buffer.alloc(6);
+  header.writeUInt16LE(0, 0);
+  header.writeUInt16LE(1, 2);
+  header.writeUInt16LE(entries.length, 4);
+  const dirs = [];
+  const bodies = [];
+  let offset = 6 + entries.length * 16;
+  for (const { size, buf } of entries) {
+    const dir = Buffer.alloc(16);
+    dir.writeUInt8(size >= 256 ? 0 : size, 0);
+    dir.writeUInt8(size >= 256 ? 0 : size, 1);
+    dir.writeUInt8(0, 2);
+    dir.writeUInt8(0, 3);
+    dir.writeUInt16LE(1, 4);
+    dir.writeUInt16LE(32, 6);
+    dir.writeUInt32LE(buf.length, 8);
+    dir.writeUInt32LE(offset, 12);
+    dirs.push(dir);
+    bodies.push(buf);
+    offset += buf.length;
+  }
+  return Buffer.concat([header, ...dirs, ...bodies]);
+}
+
+function toFullBleedIconSvg(svg) {
+  return svg
+    .replace(/<rect x="1\.5" y="1\.5" width="61" height="61" rx="15" stroke="[^"]*" stroke-width="[^"]*"\/>/, '')
+    .replace(/<rect x="1\.5" y="1\.5" width="61" height="61" rx="15"/g, '<rect width="64" height="64"');
 }
 
 async function copyBrandAssets(site) {
   const srcFav = path.join(ASSETS_SRC, 'favicon.svg');
   if (fs.existsSync(srcFav)) {
-    fs.copyFileSync(srcFav, path.join(OUT_DIR, 'favicon.svg'));
+    const svgText = fs.readFileSync(srcFav, 'utf8');
+    fs.writeFileSync(path.join(OUT_DIR, 'favicon.svg'), svgText);
+
+    if (sharp) {
+      const squircleBuf = Buffer.from(svgText);
+      const fullBleedBuf = Buffer.from(toFullBleedIconSvg(svgText));
+      const [p16, p32, p48] = await Promise.all([
+        sharp(squircleBuf).resize(16, 16).png({ compressionLevel: 9 }).toBuffer(),
+        sharp(squircleBuf).resize(32, 32).png({ compressionLevel: 9 }).toBuffer(),
+        sharp(squircleBuf).resize(48, 48).png({ compressionLevel: 9 }).toBuffer(),
+        sharp(fullBleedBuf).resize(180, 180).png({ compressionLevel: 9 }).toFile(path.join(OUT_DIR, 'apple-touch-icon.png')),
+        sharp(fullBleedBuf).resize(192, 192).png({ compressionLevel: 9 }).toFile(path.join(OUT_DIR, 'icon-192.png')),
+        sharp(fullBleedBuf).resize(512, 512).png({ compressionLevel: 9 }).toFile(path.join(OUT_DIR, 'icon-512.png')),
+      ]);
+      fs.writeFileSync(
+        path.join(OUT_DIR, 'favicon.ico'),
+        buildIco([{ size: 16, buf: p16 }, { size: 32, buf: p32 }, { size: 48, buf: p48 }])
+      );
+    }
   }
-  await generateGeometricIcon('apple-touch-icon.png', 180);
   await generateOgCard('og-card.png', {
     eyebrow: site.eyebrow || site.role.toUpperCase(),
     title: site.name,
@@ -968,7 +996,8 @@ function renderManifest(site) {
     theme_color: '#090a0e',
     icons: [
       { src: '/favicon.svg', sizes: 'any', type: 'image/svg+xml' },
-      { src: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' },
+      { src: '/icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
+      { src: '/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any maskable' },
     ],
   }, null, 2);
 }
@@ -1010,7 +1039,6 @@ async function build() {
   writeOut('sitemap.xml', renderSitemap(site, posts));
   writeOut('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${site.siteUrl}/sitemap.xml\n`);
   writeOut('llms.txt', renderLlmsTxt(site, builds, writing, posts));
-  writeOut('.nojekyll', '');
 
   const outResolved = path.resolve(OUT_DIR);
   posts.forEach((post, idx) => {

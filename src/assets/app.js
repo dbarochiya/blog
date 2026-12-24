@@ -156,9 +156,8 @@
 
   /* ---------------- Interactive Complex-Number & Math Lab ----------------
    * Borderless, cohesive living canvas — zero text clutter, zero progress bar.
-   * Randomly shuffles 12 distinct complex-number & mathematical animations on
-   * every visit, auto-cycles smoothly, advances on click/tap, pauses when
-   * off-screen or hidden, and responds live to cursor/touch (x, y).
+   * Opens with the 3D RK4 Lorenz attractor, then shuffles 11 distinct
+   * complex-number & math animations, pauses off-screen/hidden, and reacts live.
    */
   const TWO_PI = Math.PI * 2;
 
@@ -205,17 +204,27 @@
     };
     let s = [0.1, 0, 0];
     for (let i = 0; i < 5600; i += 1) s = step(s);
-    const pts = [];
-    for (let i = 0; i < 1860; i += 1) {
+    const count = 620;
+    const xs = new Float32Array(count);
+    const ys = new Float32Array(count);
+    const zs = new Float32Array(count);
+    for (let i = 0; i < count * 3; i += 1) {
       s = step(s);
-      if (i % 3 === 0) pts.push([s[0], s[1], s[2] - 25]);
+      if (i % 3 === 0) {
+        const k = i / 3;
+        xs[k] = s[0];
+        ys[k] = s[1];
+        zs[k] = s[2] - 25;
+      }
     }
-    return pts;
+    return { xs, ys, zs, len: count };
   }
 
   function complexCharts() {
-    const lorenzPts = buildLorenz3d();
-    const lorenzLen = lorenzPts.length;
+    const lorenz = buildLorenz3d();
+    const lorenzLen = lorenz.len;
+    const projX = new Float32Array(lorenzLen);
+    const projY = new Float32Array(lorenzLen);
     return [
       // 0. Flagship Opening — Real-Time 3D Lorenz Strange Attractor (always plays first)
       (ctx, w, h, t, ptr, pal) => {
@@ -229,13 +238,14 @@
         const sp = Math.sin(pitch);
         const scale = Math.min(w * 0.0175, h * 0.0215);
 
-        const proj = new Array(lorenzLen);
+        const { xs, ys, zs } = lorenz;
         for (let i = 0; i < lorenzLen; i += 1) {
-          const p = lorenzPts[i];
-          const rx = p[0] * cyw - p[1] * syw;
-          const ry = p[0] * syw + p[1] * cyw;
-          const rz = p[2];
-          proj[i] = [cx + rx * scale, cy - (rz * cp - ry * sp) * scale];
+          const x = xs[i];
+          const y = ys[i];
+          const rx = x * cyw - y * syw;
+          const ry = x * syw + y * cyw;
+          projX[i] = cx + rx * scale;
+          projY[i] = cy - (zs[i] * cp - ry * sp) * scale;
         }
 
         // Subtle orbital framing ring
@@ -251,8 +261,8 @@
         ctx.lineJoin = 'round';
         ctx.lineCap = 'round';
         ctx.beginPath();
-        ctx.moveTo(proj[0][0], proj[0][1]);
-        for (let i = 1; i < lorenzLen; i += 1) ctx.lineTo(proj[i][0], proj[i][1]);
+        ctx.moveTo(projX[0], projY[0]);
+        for (let i = 1; i < lorenzLen; i += 1) ctx.lineTo(projX[i], projY[i]);
         ctx.stroke();
 
         // Luminous 3-band comet trail sweeping continuously through both wings
@@ -265,9 +275,8 @@
           let prevIdx = -1;
           for (let k = toBack; k >= fromBack; k -= 1) {
             const idx = (head - k + lorenzLen) % lorenzLen;
-            const pt = proj[idx];
-            if (prevIdx === -1 || idx < prevIdx) ctx.moveTo(pt[0], pt[1]);
-            else ctx.lineTo(pt[0], pt[1]);
+            if (prevIdx === -1 || idx < prevIdx) ctx.moveTo(projX[idx], projY[idx]);
+            else ctx.lineTo(projX[idx], projY[idx]);
             prevIdx = idx;
           }
           ctx.stroke();
@@ -277,14 +286,13 @@
         drawBand(0, Math.round(tailLen * 0.20), pal.line, 2.5);
 
         // Glowing phase head dot
-        const hp = proj[head];
         ctx.fillStyle = pal.ghost;
         ctx.beginPath();
-        ctx.arc(hp[0], hp[1], 7, 0, TWO_PI);
+        ctx.arc(projX[head], projY[head], 7, 0, TWO_PI);
         ctx.fill();
         ctx.fillStyle = pal.line;
         ctx.beginPath();
-        ctx.arc(hp[0], hp[1], 3.1, 0, TWO_PI);
+        ctx.arc(projX[head], projY[head], 3.1, 0, TWO_PI);
         ctx.fill();
       },
 
@@ -713,69 +721,7 @@
         ctx.fill();
       },
 
-      // 10. Lorenz Strange Attractor — 3D Rotatable Projection
-      (ctx, w, h, t, ptr, pal) => {
-        const cx = w / 2;
-        const cy = h / 2;
-        const scale = Math.min(w, h) * 0.02;
-        const yaw = ptr.inside ? (ptr.nx - 0.5) * 3.2 : t * 0.28;
-        const pitch = ptr.inside ? (ptr.ny - 0.5) * 1.4 : 0.45 + Math.sin(t * 0.22) * 0.18;
-        const cyw = Math.cos(yaw);
-        const syw = Math.sin(yaw);
-        const cp = Math.cos(pitch);
-        const sp = Math.sin(pitch);
-
-        let x = 0.1;
-        let y = 0;
-        let z = 0;
-        const dt = 0.008;
-        const sigma = 10;
-        const rho = 28;
-        const beta = 8 / 3;
-
-        // Warm-up onto attractor
-        for (let i = 0; i < 80; i += 1) {
-          const dx = sigma * (y - x);
-          const dy = x * (rho - z) - y;
-          const dz = x * y - beta * z;
-          x += dx * dt; y += dy * dt; z += dz * dt;
-        }
-
-        const total = 260;
-        ctx.lineWidth = 1.2;
-        let prevX = 0;
-        let prevY = 0;
-        for (let i = 0; i < total; i += 1) {
-          const dx = sigma * (y - x);
-          const dy = x * (rho - z) - y;
-          const dz = x * y - beta * z;
-          x += dx * dt; y += dy * dt; z += dz * dt;
-
-          const cz = z - 25;
-          const rx = x * cyw - cz * syw;
-          const rz = x * syw + cz * cyw;
-          const ry = y * cp - rz * sp;
-
-          const px = cx + rx * scale * 1.35;
-          const py = cy + ry * scale * 1.15;
-          if (i > 0) {
-            ctx.strokeStyle = i < 85 ? pal.ghost : (i < 175 ? pal.alt : pal.line);
-            ctx.beginPath();
-            ctx.moveTo(prevX, prevY);
-            ctx.lineTo(px, py);
-            ctx.stroke();
-          }
-          prevX = px;
-          prevY = py;
-        }
-
-        ctx.fillStyle = pal.warm;
-        ctx.beginPath();
-        ctx.arc(prevX, prevY, 2.8, 0, TWO_PI);
-        ctx.fill();
-      },
-
-      // 11. Conformal Complex Grid Warp — w = z + a·z²/(1 + |z|²)
+      // 10. Conformal Complex Grid Warp — w = z + a·z²/(1 + |z|²)
       (ctx, w, h, t, ptr, pal) => {
         const cx = w / 2;
         const cy = h / 2;
@@ -933,9 +879,13 @@
       }
     });
 
-    function sizeCanvas(canvas) {
+    const canvasCache = new Map();
+    function measureCanvas(canvas) {
       const rect = canvas.getBoundingClientRect();
-      if (rect.width < 12 || rect.height < 12) return null;
+      if (rect.width < 12 || rect.height < 12) {
+        canvasCache.delete(canvas);
+        return null;
+      }
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       const tw = Math.round(rect.width * dpr);
       const th = Math.round(rect.height * dpr);
@@ -945,7 +895,20 @@
       }
       const ctx = canvas.getContext('2d');
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      return { ctx, w: rect.width, h: rect.height };
+      const entry = { ctx, w: rect.width, h: rect.height };
+      canvasCache.set(canvas, entry);
+      return entry;
+    }
+
+    canvases.forEach((canvas) => {
+      measureCanvas(canvas);
+      if (typeof ResizeObserver !== 'undefined') {
+        new ResizeObserver(() => { measureCanvas(canvas); }).observe(canvas);
+      }
+    });
+
+    function sizeCanvas(canvas) {
+      return canvasCache.get(canvas) || measureCanvas(canvas);
     }
 
     function readPalette() {
@@ -1035,6 +998,7 @@
     });
 
     window.addEventListener('resize', () => {
+      canvases.forEach((c) => measureCanvas(c));
       if (reducedMotion) renderFrame(performance.now());
     }, { passive: true });
   }
@@ -1102,9 +1066,6 @@
     const rows = Array.from(stream.querySelectorAll('[data-entry]'));
     const siteName = document.body.dataset.siteName || 'Dhruv Barochiya';
     const siteRole = document.body.dataset.siteRole || 'Software Engineer';
-    let activeFilter = document.body.dataset.initialTab || 'all';
-    let query = '';
-
     // Respect optional URL param ?tab=builds|blog or /about/ path
     function tabFromLocation() {
       if (/^\/about\/?$/.test(window.location.pathname)) return 'about';
@@ -1112,11 +1073,10 @@
       const paramTab = params.get('tab');
       if (paramTab === 'builds' || paramTab === 'build') return 'build';
       if (paramTab === 'blog') return 'blog';
-      return document.body.dataset.initialTab === 'about' && /^\/about\/?$/.test(window.location.pathname)
-        ? 'about'
-        : 'all';
+      return 'all';
     }
-    activeFilter = tabFromLocation();
+    let activeFilter = tabFromLocation();
+    let query = '';
 
     function applyFilter() {
       const q = query.trim().toLowerCase();
@@ -1291,8 +1251,8 @@
       maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
     };
     const update = () => {
-      const pct = maxScroll > 0 ? Math.min(100, Math.max(0, (window.scrollY / maxScroll) * 100)) : 100;
-      bar.style.width = `${pct.toFixed(1)}%`;
+      const ratio = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 1;
+      bar.style.transform = `scaleX(${ratio.toFixed(4)})`;
       ticking = false;
     };
     measure();

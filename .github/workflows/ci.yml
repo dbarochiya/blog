@@ -5,9 +5,9 @@ on:
     branches: [main, master]
   pull_request:
   schedule:
-    # Trigger a Netlify rebuild every 6 hours to refresh Substack posts
-    # (requires NETLIFY_BUILD_HOOK repo secret in GitHub Settings)
-    - cron: '0 */6 * * *'
+    # Low-noise fallback (1st & 15th of each month at 03:00 UTC)
+    # Triggers Netlify only if Substack actually has a new post.
+    - cron: '0 3 1,15 * *'
   workflow_dispatch:
 
 jobs:
@@ -28,16 +28,32 @@ jobs:
       - name: Verify core outputs
         run: test -f public/index.html && test -f public/about/index.html && test -f public/llms.txt && test -f public/sitemap.xml
 
-  refresh-netlify:
+  refresh-netlify-if-changed:
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     steps:
-      - name: Trigger Netlify build hook (if configured)
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Check Substack archive for new posts
+        id: check
+        run: |
+          npm run sync-substack
+          if git diff --quiet data/writing.json; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "No new Substack posts — skipping Netlify rebuild."
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            echo "New Substack post detected — triggering Netlify rebuild."
+          fi
+      - name: Trigger Netlify build hook (only when changed)
+        if: steps.check.outputs.changed == 'true'
         env:
           HOOK: ${{ secrets.NETLIFY_BUILD_HOOK }}
         run: |
           if [ -n "$HOOK" ]; then
             curl -fsS -X POST -d '{}' "$HOOK"
           else
-            echo "NETLIFY_BUILD_HOOK secret not set — skipping scheduled rebuild trigger."
+            echo "NETLIFY_BUILD_HOOK secret not set — skipping trigger."
           fi

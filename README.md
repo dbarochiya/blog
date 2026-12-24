@@ -22,6 +22,6 @@ npm run clean   # Removes public/ and .cache/
   ```
   Edit `content/posts/<slug>/index.md`, set `published: true`, and run `npm run build`.
 * **Add or edit a tool / build:** Add an entry to [data/builds.json](data/builds.json).
-* **Substack posts (automatic in CI):** Run `npm run sync-substack` locally or let `.github/workflows/ci.yml` fetch `https://dbarochiya.substack.com/feed` automatically on every push and every 6 hours at build time (never in the visitor's browser). Falls back safely to existing [data/writing.json](data/writing.json) if offline.
+* **Substack posts (manual + bi-weekly fallback):** Click **Sync Substack RSS** inside Local Studio (or run `npm run sync-substack`) anytime you publish. As a fallback, `.github/workflows/ci.yml` checks `https://dbarochiya.substack.com/api/v1/archive` on the 1st and 15th of each month (or via manual `workflow_dispatch`) and triggers `NETLIFY_BUILD_HOOK` **only** when `data/writing.json` changes — zero wasted Netlify builds. Falls back safely to existing [data/writing.json](data/writing.json) if offline.
 * **Manual external links:** Add any non-Substack link directly to [data/writing.json](data/writing.json) with `when`, `badge`, `title`, `summary`, `url`, and `tags` (items without an `id` starting with `substack-` are preserved during sync).
 * **Update bio, background, focus, principles, stack, or social links:** Edit [data/site.json](data/site.json).

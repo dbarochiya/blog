@@ -367,22 +367,6 @@
 
         <div class="card">
           <div class="card-head">
-            <span class="card-title mono">Focus Items (About tab)</span>
-            <button class="btn btn-sm" id="add-focus">+ Focus</button>
-          </div>
-          ${(s.focus || []).map((f, i) => `
-            <div class="grid2" style="align-items:end;border-bottom:1px solid var(--rule-soft);padding-bottom:8px;">
-              <div class="field"><label>Title</label><input type="text" data-fc="title" data-i="${i}" value="${esc(f.title)}"/></div>
-              <div style="display:flex;gap:6px;align-items:end;">
-                <div class="field" style="flex:1;"><label>Detail</label><input type="text" data-fc="detail" data-i="${i}" value="${esc(f.detail)}"/></div>
-                <button class="btn btn-sm btn-danger" data-del-fc="${i}">×</button>
-              </div>
-            </div>
-          `).join('')}
-        </div>
-
-        <div class="card">
-          <div class="card-head">
             <span class="card-title mono">Principles</span>
             <button class="btn btn-sm" id="add-prin">+ Principle</button>
           </div>
@@ -436,7 +420,6 @@
       wrap.querySelectorAll('[data-sf]').forEach((el) => el.addEventListener('input', () => { state.site[el.dataset.sf] = el.value; markDirty(); }));
       wrap.querySelectorAll('[data-soc]').forEach((el) => el.addEventListener('input', () => { state.site.social[el.dataset.soc] = el.value; markDirty(); }));
       wrap.querySelectorAll('[data-ab]').forEach((el) => el.addEventListener('input', () => { state.site.about[Number(el.dataset.ab)] = el.value; markDirty(); }));
-      wrap.querySelectorAll('[data-fc]').forEach((el) => el.addEventListener('input', () => { state.site.focus[Number(el.dataset.i)][el.dataset.fc] = el.value; markDirty(); }));
       wrap.querySelectorAll('[data-pr]').forEach((el) => el.addEventListener('input', () => { state.site.principles[Number(el.dataset.pr)] = el.value; markDirty(); }));
       wrap.querySelectorAll('[data-ex]').forEach((el) => el.addEventListener('input', () => {
         const idx = Number(el.dataset.i);
@@ -452,8 +435,6 @@
       }));
       $('#add-about').onclick = () => { state.site.about = state.site.about || []; state.site.about.push(''); markDirty(); renderSite(); };
       wrap.querySelectorAll('[data-del-ab]').forEach((b) => b.onclick = () => { state.site.about.splice(Number(b.dataset.delAb), 1); markDirty(); renderSite(); });
-      $('#add-focus').onclick = () => { state.site.focus = state.site.focus || []; state.site.focus.push({ title: '', detail: '' }); markDirty(); renderSite(); };
-      wrap.querySelectorAll('[data-del-fc]').forEach((b) => b.onclick = () => { state.site.focus.splice(Number(b.dataset.delFc), 1); markDirty(); renderSite(); });
       $('#add-prin').onclick = () => { state.site.principles = state.site.principles || []; state.site.principles.push(''); markDirty(); renderSite(); };
       wrap.querySelectorAll('[data-del-pr]').forEach((b) => b.onclick = () => { state.site.principles.splice(Number(b.dataset.delPr), 1); markDirty(); renderSite(); });
       $('#add-exp').onclick = () => { state.site.experience = state.site.experience || []; state.site.experience.push({ role: '', company: '', period: '', location: '', highlights: [] }); markDirty(); renderSite(); };

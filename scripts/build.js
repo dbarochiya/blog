@@ -512,21 +512,6 @@ function renderLeftRail(site) {
 }
 
 function renderAboutPanel(site, hidden = true) {
-  const focusRows = (site.focus || []).map((f, i) => `<div class="nr-row nr-row-static">
-    <div class="nr-row-grid">
-      <div class="nr-row-top-mob">
-        <span class="nr-when nr-mono">0${i + 1}</span>
-        <span class="nr-badge nr-badge-build nr-mono">Focus</span>
-      </div>
-      <span class="nr-when nr-mono nr-row-desktop-only">0${i + 1}</span>
-      <div class="nr-row-main">
-        <div class="nr-title">${escapeHtml(f.title)}</div>
-        <div class="nr-sub">${escapeHtml(f.detail)}</div>
-      </div>
-      <span class="nr-badge nr-badge-build nr-mono nr-row-desktop-only">Focus</span>
-    </div>
-  </div>`).join('\n');
-
   const expRows = site.experience.map((job) => `<div class="nr-row nr-row-static">
     <div class="nr-row-grid">
       <div class="nr-row-top-mob">
@@ -569,9 +554,6 @@ function renderAboutPanel(site, hidden = true) {
       ${site.about.map((p) => `<p>${escapeHtml(p)}</p>`).join('\n')}
     </div>
 
-    <div class="nr-group-label nr-mono">Focus</div>
-    <div class="nr-stream">${focusRows}</div>
-
     ${principlesHtml}
 
     <div class="nr-group-label nr-mono">Background</div>
@@ -585,15 +567,16 @@ function renderAboutPanel(site, hidden = true) {
 function renderShellPage({ site, builds, writing, posts, inlineCss, jsHref, initialTab = 'all', title = '', description = '', canonicalUrl = '' }) {
   const isAbout = initialTab === 'about';
 
-  // Lead with shipped builds + external writing + published posts; list in-progress builds cleanly after
-  const shippedBuilds = builds.filter((b) => sanitizeUrl(b.repoUrl, { allowMailto: false }) || sanitizeUrl(b.demoUrl, { allowMailto: false }));
-  const upcomingBuilds = builds.filter((b) => !sanitizeUrl(b.repoUrl, { allowMailto: false }) && !sanitizeUrl(b.demoUrl, { allowMailto: false }));
+  // Preserve intentional order: recent 2026 builds (including PromptVault) -> Substack -> OSS -> archived posts
+  const recentBuilds = builds.filter((b) => String(b.when) === '2026');
+  const olderBuilds = builds.filter((b) => String(b.when) !== '2026');
   const feedItems = [];
-  if (shippedBuilds.length) feedItems.push({ kind: 'build', data: shippedBuilds[0] });
+  if (recentBuilds.length) feedItems.push({ kind: 'build', data: recentBuilds[0] });
+  if (recentBuilds.length > 1) feedItems.push({ kind: 'build', data: recentBuilds[1] });
+  if (recentBuilds.length > 2) recentBuilds.slice(2).forEach((b) => feedItems.push({ kind: 'build', data: b }));
   writing.forEach((w) => feedItems.push({ kind: 'external', data: w }));
-  shippedBuilds.slice(1).forEach((b) => feedItems.push({ kind: 'build', data: b }));
+  olderBuilds.forEach((b) => feedItems.push({ kind: 'build', data: b }));
   posts.forEach((p) => feedItems.push({ kind: 'post', data: p }));
-  upcomingBuilds.forEach((b) => feedItems.push({ kind: 'build', data: b }));
 
   const rowsHtml = feedItems.map((item) => {
     if (item.kind === 'build') {
@@ -909,6 +892,35 @@ ${body}
 </urlset>`;
 }
 
+function renderLlmsTxt(site, builds, writing, posts) {
+  const lines = [
+    `# ${site.name}`,
+    '',
+    `> ${site.description}`,
+    '',
+    `- Role: ${site.role} at Hewlett Packard Enterprise (HPE)`,
+    `- Location: ${site.location}`,
+    `- Website: ${site.siteUrl}/`,
+    `- About: ${site.siteUrl}/about/`,
+    `- RSS: ${site.siteUrl}/rss.xml`,
+    `- GitHub: ${site.social.github}`,
+    `- LinkedIn: ${site.social.linkedin}`,
+    `- X: ${site.social.x}`,
+    `- Substack: ${site.social.substack}`,
+    '',
+    '## Projects & Tools',
+    ...builds.map((b) => `- [${b.title}](${b.demoUrl || b.repoUrl || `${site.siteUrl}/?tab=builds`}): ${b.summary}`),
+    '',
+    '## External Writing (Substack)',
+    ...writing.map((w) => `- [${w.title}](${w.url}): ${w.summary}`),
+    '',
+    '## Articles',
+    ...posts.map((p) => `- [${p.title}](${site.siteUrl}${p.url}) (${p.fullDate}): ${p.subtitle || ''}`),
+    '',
+  ];
+  return lines.join('\n');
+}
+
 function renderManifest(site) {
   return JSON.stringify({
     name: site.name,
@@ -961,6 +973,7 @@ async function build() {
   writeOut('rss.xml', renderRss(site, posts));
   writeOut('sitemap.xml', renderSitemap(site, posts));
   writeOut('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${site.siteUrl}/sitemap.xml\n`);
+  writeOut('llms.txt', renderLlmsTxt(site, builds, writing, posts));
   writeOut('.nojekyll', '');
 
   const outResolved = path.resolve(OUT_DIR);

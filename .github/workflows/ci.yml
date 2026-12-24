@@ -20,13 +20,13 @@ jobs:
         with:
           node-version: '20'
       - name: Install optional sharp for WebP & OG card generation
-        run: npm install --no-save --no-audit --no-fund sharp || true
+        run: npm install --no-save --no-audit --no-fund sharp@^0.35.6 || true
       - name: Sync Substack archive
         run: npm run sync-substack
       - name: Build static site
         run: npm run build
       - name: Verify core outputs
-        run: test -f public/index.html && test -f public/about/index.html && test -f public/llms.txt && test -f public/sitemap.xml
+        run: test -f public/index.html && test -f public/about/index.html && test -f public/404.html && test -f public/rss.xml && test -f public/sitemap.xml && test -f public/llms.txt && test -f public/manifest.webmanifest && test -f public/favicon.ico && test -f public/og-card.png
 
   refresh-netlify-if-changed:
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'

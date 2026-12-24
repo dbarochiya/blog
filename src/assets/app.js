@@ -763,7 +763,7 @@
         }
       },
 
-      // 12. Phyllotaxis Golden-Angle Complex Spiral — r = √n · e^(i n φ)
+      // 11. Phyllotaxis Golden-Angle Complex Spiral — r = √n · e^(i n φ)
       (ctx, w, h, t, ptr, pal) => {
         const cx = w / 2;
         const cy = h / 2;
@@ -872,6 +872,13 @@
             if (ent.isIntersecting) visibleSet.add(canvas);
             else visibleSet.delete(canvas);
           });
+          if (visibleSet.size > 0 && !reducedMotion && !document.hidden && !rafId) {
+            lastFrameNow = performance.now();
+            rafId = requestAnimationFrame(renderFrame);
+          } else if (visibleSet.size === 0 && !reducedMotion && rafId) {
+            cancelAnimationFrame(rafId);
+            rafId = null;
+          }
         });
         io.observe(canvas);
       } else {
@@ -977,7 +984,7 @@
         }
       }
 
-      if (!reducedMotion && !document.hidden) {
+      if (!reducedMotion && !document.hidden && visibleSet.size > 0) {
         t += dtSec * 1.08;
         rafId = requestAnimationFrame(renderFrame);
       } else {
@@ -1278,7 +1285,7 @@
       const a = e.target && e.target.closest ? e.target.closest('a[href^="/"]') : null;
       if (!a) return;
       const href = a.getAttribute('href');
-      if (!href || seen.has(href) || href === window.location.pathname || href.endsWith('.xml')) return;
+      if (!href || href.startsWith('//') || seen.has(href) || href === window.location.pathname || href.endsWith('.xml')) return;
       seen.add(href);
       const link = document.createElement('link');
       link.rel = 'prefetch';

@@ -8,7 +8,7 @@ const path = require('path');
 const crypto = require('crypto');
 const { parseFrontmatter } = require('./lib/frontmatter');
 const { renderMarkdown, escapeHtml, estimateReadingMinutes, sanitizeUrl } = require('./lib/markdown');
-const { FINE_SEGS } = require('./lib/lorenz-path');
+const { OG_SILK_DEFS, OG_SILK_MARKUP } = require('./lib/lorenz-path');
 
 let sharp = null;
 try {
@@ -122,29 +122,34 @@ async function generateOgCard(outRelPath, { eyebrow, title, subtitle, italicTitl
   if (!sharp) return false;
   const fullOut = path.join(OUT_DIR, outRelPath);
   ensureDir(path.dirname(fullOut));
-  const titleLines = wrapLines(title, italicTitle ? 32 : 28, 3);
-  const subLines = wrapLines(subtitle, 54, 2);
-  const titleY = titleLines.length > 2 ? 242 : 262;
-  const subY = titleY + titleLines.length * 62 + 12;
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  const titleLines = wrapLines(title, italicTitle ? 28 : 24, 4);
+  const subLines = wrapLines(subtitle, 50, 2);
+  const isLong = titleLines.length > 2;
+  const titleSize = italicTitle ? 48 : (titleLines.length >= 4 ? 38 : (isLong ? 42 : 48));
+  const titleLh = titleLines.length >= 4 ? 46 : (isLong ? 50 : 58);
+  const titleY = titleLines.length >= 4 ? 218 : (isLong ? 232 : 264);
+  const subY = titleY + (titleLines.length - 1) * titleLh + (isLong ? 42 : 50);
+  const ruleY = Math.min(480, subY + Math.max(0, subLines.length - 1) * 30 + 22);
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
     <defs>
-      <radialGradient id="g" cx="88%" cy="18%" r="50%">
-        <stop offset="0%" stop-color="#34d399" stop-opacity="0.22"/>
-        <stop offset="100%" stop-color="#090a0e" stop-opacity="0"/>
+      <radialGradient id="g" cx="77%" cy="50%" r="44%">
+        <stop offset="0%" stop-color="#34d399" stop-opacity="0.16"/>
+        <stop offset="62%" stop-color="#059669" stop-opacity="0.045"/>
+        <stop offset="100%" stop-color="#050608" stop-opacity="0"/>
       </radialGradient>
+      ${OG_SILK_DEFS}
     </defs>
-    <rect width="1200" height="630" fill="#090a0e"/>
+    <rect width="1200" height="630" fill="#07090d"/>
     <rect width="1200" height="630" fill="url(#g)"/>
-    <g transform="translate(718, 92) scale(0.42)">
-      <path d="${FINE_SEGS[0]}" fill="none" stroke="#34d399" stroke-opacity="0.28" stroke-width="7.2" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="${FINE_SEGS[1]}" fill="none" stroke="#38bdf8" stroke-opacity="0.52" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="${FINE_SEGS[2]}" fill="none" stroke="#6ee7b7" stroke-opacity="0.92" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+    <g transform="translate(724, 118) scale(0.394)">
+      ${OG_SILK_MARKUP}
     </g>
-    <rect x="72" y="72" width="1056" height="486" rx="22" fill="none" stroke="rgba(255,255,255,0.10)" stroke-width="1.5"/>
-    <text x="116" y="150" fill="#34d399" font-family="ui-monospace, Menlo, monospace" font-size="22" letter-spacing="2.2">+ ${xmlEscape(eyebrow)}</text>
-    ${titleLines.map((ln, idx) => `<text x="116" y="${titleY + idx * 62}" fill="#f4f4f5" font-family="${italicTitle ? 'Georgia, serif' : 'Helvetica, Arial, sans-serif'}" font-style="${italicTitle ? 'italic' : 'normal'}" font-weight="${italicTitle ? '400' : '700'}" font-size="${italicTitle ? 54 : 50}">${xmlEscape(ln)}</text>`).join('')}
-    ${subLines.map((ln, idx) => `<text x="116" y="${subY + idx * 36}" fill="#a1a1aa" font-family="Helvetica, Arial, sans-serif" font-size="25">${xmlEscape(ln)}</text>`).join('')}
-    <text x="116" y="522" fill="#8b8b96" font-family="ui-monospace, Menlo, monospace" font-size="21">dhruvbarochiya.com</text>
+    <rect x="64" y="64" width="1072" height="502" rx="22" fill="none" stroke="#ffffff" stroke-opacity="0.095" stroke-width="1.5"/>
+    <text x="116" y="156" fill="#34d399" font-family="Menlo, ui-monospace, monospace" font-size="18" letter-spacing="2.6">+ ${xmlEscape(eyebrow)}</text>
+    ${titleLines.map((ln, idx) => `<text x="114" y="${titleY + idx * titleLh}" fill="#f4f4f5" font-family="${italicTitle ? 'Georgia, serif' : 'Helvetica Neue, Helvetica, Arial, sans-serif'}" font-style="${italicTitle ? 'italic' : 'normal'}" font-weight="${italicTitle ? '400' : '700'}" font-size="${titleSize}" letter-spacing="${italicTitle ? '0' : '-1.1'}">${xmlEscape(ln)}</text>`).join('')}
+    ${subLines.map((ln, idx) => `<text x="116" y="${subY + idx * 30}" fill="#a1a1aa" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="21.5">${xmlEscape(ln)}</text>`).join('')}
+    <line x1="116" y1="${ruleY}" x2="540" y2="${ruleY}" stroke="#ffffff" stroke-opacity="0.09" stroke-width="1"/>
+    <text x="116" y="518" fill="#8b8b96" font-family="Menlo, ui-monospace, monospace" font-size="19">dhruvbarochiya.com</text>
   </svg>`;
   await sharp(Buffer.from(svg)).png({ compressionLevel: 9 }).toFile(fullOut);
   return true;
@@ -227,7 +232,7 @@ function renderHead({ site, title, description, canonicalUrl, ogType = 'website'
   <meta name="theme-color" content="#090a0e" />
   ${noindex ? '<meta name="robots" content="noindex" />' : ''}
   ${canonicalUrl ? `<link rel="canonical" href="${escapeHtml(canonicalUrl)}" />` : ''}
-  <link rel="icon" href="/favicon.ico" sizes="48x48" />
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/manifest.webmanifest" />
@@ -365,6 +370,8 @@ function buildIco(entries) {
 }
 
 function toFullBleedIconSvg(svg) {
+  // Contract with src/assets/favicon.svg: keep the 3 squircle <rect> lines and
+  // start mark geometry directly with <path (no wrapper <g>) so safe-zone scale(0.82) applies.
   const full = svg
     .replace(/<rect x="1\.5" y="1\.5" width="61" height="61" rx="15" stroke="[^"]*" stroke-width="[^"]*"\/>/, '')
     .replace(/<rect x="1\.5" y="1\.5" width="61" height="61" rx="15"/g, '<rect width="64" height="64"');
@@ -867,14 +874,15 @@ function renderNotFoundPage({ site, inlineCss, jsHref }) {
 </html>`;
 }
 
-function renderRedirectPage(targetUrl) {
+function renderRedirectPage(site, targetUrl) {
+  const absUrl = /^https?:\/\//i.test(targetUrl) ? targetUrl : `${site.siteUrl}${targetUrl}`;
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8" />
   <title>Redirecting…</title>
   <meta http-equiv="refresh" content="0; url=${escapeHtml(targetUrl)}" />
-  <link rel="canonical" href="${escapeHtml(targetUrl)}" />
+  <link rel="canonical" href="${escapeHtml(absUrl)}" />
 </head>
 <body><p>Redirecting to <a href="${escapeHtml(targetUrl)}">${escapeHtml(targetUrl)}</a>…</p></body>
 </html>`;
@@ -942,8 +950,16 @@ ${items}
 </rss>`;
 }
 
-function renderSitemap(site, posts) {
-  const latestDay = posts[0]?.date ? new Date(posts[0].date).toISOString().slice(0, 10) : new Date().toISOString().slice(0, 10);
+function renderSitemap(site, posts, writing = []) {
+  const allDates = [
+    ...posts.map((p) => p.date),
+    ...writing.map((w) => w.pubDate),
+  ]
+    .map((d) => (d ? new Date(d).getTime() : NaN))
+    .filter((ts) => !Number.isNaN(ts));
+  const latestDay = allDates.length
+    ? new Date(Math.max(...allDates)).toISOString().slice(0, 10)
+    : new Date().toISOString().slice(0, 10);
   const entries = [
     { loc: '/', lastmod: latestDay },
     { loc: '/about/', lastmod: latestDay },
@@ -960,6 +976,10 @@ ${body}
 }
 
 function renderLlmsTxt(site, builds, writing, posts) {
+  const safeBuildUrl = (b) =>
+    sanitizeUrl(b.demoUrl, { allowMailto: false, allowRelative: false }) ||
+    sanitizeUrl(b.repoUrl, { allowMailto: false, allowRelative: false }) ||
+    `${site.siteUrl}/?tab=builds`;
   const lines = [
     `# ${site.name}`,
     '',
@@ -976,10 +996,13 @@ function renderLlmsTxt(site, builds, writing, posts) {
     `- Substack: ${site.social.substack}`,
     '',
     '## Projects & Tools',
-    ...builds.map((b) => `- [${b.title}](${b.demoUrl || b.repoUrl || `${site.siteUrl}/?tab=builds`}): ${b.summary}`),
+    ...builds.map((b) => `- [${b.title}](${safeBuildUrl(b)}): ${b.summary}`),
     '',
     '## External Writing (Substack)',
-    ...writing.map((w) => `- [${w.title}](${w.url}): ${w.summary}`),
+    ...writing.map((w) => {
+      const u = sanitizeUrl(w.url, { allowMailto: false, allowRelative: true }) || site.siteUrl;
+      return `- [${w.title}](${u}): ${w.summary}`;
+    }),
     '',
     '## Articles',
     ...posts.map((p) => `- [${p.title}](${site.siteUrl}${p.url}) (${p.fullDate}): ${p.subtitle || ''}`),
@@ -1039,7 +1062,7 @@ async function build() {
   writeOut('404.html', renderNotFoundPage({ site, inlineCss, jsHref }));
   writeOut('manifest.webmanifest', renderManifest(site));
   writeOut('rss.xml', renderRss(site, posts, writing));
-  writeOut('sitemap.xml', renderSitemap(site, posts));
+  writeOut('sitemap.xml', renderSitemap(site, posts, writing));
   writeOut('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${site.siteUrl}/sitemap.xml\n`);
   writeOut('llms.txt', renderLlmsTxt(site, builds, writing, posts));
 
@@ -1053,7 +1076,7 @@ async function build() {
       if (!clean || clean.includes('..') || clean.includes('\0')) return;
       const dest = path.resolve(outResolved, clean, 'index.html');
       if (!dest.startsWith(outResolved + path.sep)) return;
-      writeOut(`${clean}/index.html`, renderRedirectPage(post.url));
+      writeOut(`${clean}/index.html`, renderRedirectPage(site, post.url));
     });
   });
 

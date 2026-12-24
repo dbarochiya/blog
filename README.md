@@ -4,7 +4,7 @@ Pure Node.js zero-framework static site generating plain HTML, CSS, minimal vani
 
 ## Quick Start
 
-Requires Node.js >= 18. Zero required dependencies (`sharp` is optional for automatic WebP image resizing into `public/`).
+Requires Node.js >= 20.9. Zero required dependencies (`sharp` is optional for automatic WebP image resizing into `public/`).
 
 ```bash
 npm run build   # Builds static site into public/

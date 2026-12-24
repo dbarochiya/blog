@@ -1,25 +1,18 @@
-name: CI & Deploy Pages
+name: CI
 
 on:
   push:
     branches: [main, master]
   pull_request:
   schedule:
-    # Rebuild & redeploy Substack posts automatically every 6 hours
+    # Trigger a Netlify rebuild every 6 hours to refresh Substack posts
+    # (requires NETLIFY_BUILD_HOOK repo secret in GitHub Settings)
     - cron: '0 */6 * * *'
   workflow_dispatch:
 
-permissions:
-  contents: read
-  pages: write
-  id-token: write
-
-concurrency:
-  group: pages
-  cancel-in-progress: false
-
 jobs:
   build:
+    if: github.event_name != 'schedule'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -28,27 +21,23 @@ jobs:
           node-version: '20'
       - name: Install optional sharp for WebP & OG card generation
         run: npm install --no-save --no-audit --no-fund sharp || true
-      - name: Sync Substack RSS feed
+      - name: Sync Substack archive
         run: npm run sync-substack
       - name: Build static site
         run: npm run build
-      - name: Configure GitHub Pages
-        if: github.event_name != 'pull_request'
-        uses: actions/configure-pages@v5
-      - name: Upload Pages artifact
-        if: github.event_name != 'pull_request'
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: ./public
+      - name: Verify core outputs
+        run: test -f public/index.html && test -f public/about/index.html && test -f public/llms.txt && test -f public/sitemap.xml
 
-  deploy:
-    if: github.event_name != 'pull_request'
-    needs: build
+  refresh-netlify:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
+      - name: Trigger Netlify build hook (if configured)
+        env:
+          HOOK: ${{ secrets.NETLIFY_BUILD_HOOK }}
+        run: |
+          if [ -n "$HOOK" ]; then
+            curl -fsS -X POST -d '{}' "$HOOK"
+          else
+            echo "NETLIFY_BUILD_HOOK secret not set — skipping scheduled rebuild trigger."
+          fi

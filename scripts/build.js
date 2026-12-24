@@ -8,6 +8,7 @@ const path = require('path');
 const crypto = require('crypto');
 const { parseFrontmatter } = require('./lib/frontmatter');
 const { renderMarkdown, escapeHtml, estimateReadingMinutes, sanitizeUrl } = require('./lib/markdown');
+const { FINE_SEGS } = require('./lib/lorenz-path');
 
 let sharp = null;
 try {
@@ -134,9 +135,11 @@ async function generateOgCard(outRelPath, { eyebrow, title, subtitle, italicTitl
     </defs>
     <rect width="1200" height="630" fill="#090a0e"/>
     <rect width="1200" height="630" fill="url(#g)"/>
-    <circle cx="1075" cy="315" r="210" fill="none" stroke="rgba(52,211,153,0.12)" stroke-width="1.5"/>
-    <circle cx="1075" cy="315" r="130" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
-    <path d="M895 315 C945 185, 1020 185, 1075 315 C1130 445, 1185 445, 1230 315" fill="none" stroke="rgba(52,211,153,0.34)" stroke-width="2.5"/>
+    <g transform="translate(805, 80) scale(0.46)">
+      <path d="${FINE_SEGS[0]}" fill="none" stroke="#34d399" stroke-opacity="0.22" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="${FINE_SEGS[1]}" fill="none" stroke="#34d399" stroke-opacity="0.46" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="${FINE_SEGS[2]}" fill="none" stroke="#34d399" stroke-opacity="0.72" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
     <rect x="72" y="72" width="1056" height="486" rx="22" fill="none" stroke="rgba(255,255,255,0.10)" stroke-width="1.5"/>
     <text x="116" y="150" fill="#34d399" font-family="ui-monospace, Menlo, monospace" font-size="22" letter-spacing="2.2">+ ${xmlEscape(eyebrow)}</text>
     ${titleLines.map((ln, idx) => `<text x="116" y="${titleY + idx * 62}" fill="#f4f4f5" font-family="${italicTitle ? 'Georgia, serif' : 'Helvetica, Arial, sans-serif'}" font-style="${italicTitle ? 'italic' : 'normal'}" font-weight="${italicTitle ? '400' : '700'}" font-size="${italicTitle ? 54 : 50}">${xmlEscape(ln)}</text>`).join('')}
@@ -335,21 +338,19 @@ async function generateGeometricIcon(outRelPath, size) {
   if (!sharp) return false;
   const fullOut = path.join(OUT_DIR, outRelPath);
   ensureDir(path.dirname(fullOut));
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 256 256">
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 1000 1000" fill="none">
     <defs>
-      <radialGradient id="glow" cx="72%" cy="22%" r="68%">
-        <stop offset="0%" stop-color="#34d399" stop-opacity="0.28"/>
+      <radialGradient id="glow" cx="50%" cy="46%" r="54%">
+        <stop offset="0%" stop-color="#34d399" stop-opacity="0.22"/>
         <stop offset="100%" stop-color="#090a0e" stop-opacity="0"/>
       </radialGradient>
     </defs>
-    <rect width="256" height="256" fill="#090a0e"/>
-    <rect width="256" height="256" fill="url(#glow)"/>
-    <circle cx="128" cy="128" r="78" fill="none" stroke="rgba(52,211,153,0.26)" stroke-width="5"/>
-    <circle cx="128" cy="128" r="46" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="3"/>
-    <line x1="36" y1="128" x2="220" y2="128" stroke="rgba(255,255,255,0.12)" stroke-width="3"/>
-    <path d="M40 128 C64 60, 96 60, 128 128 C160 196, 192 196, 216 128" fill="none" stroke="#34d399" stroke-width="11" stroke-linecap="round"/>
-    <circle cx="88" cy="78" r="14" fill="#34d399"/>
-    <circle cx="88" cy="78" r="5" fill="#090a0e"/>
+    <rect width="1000" height="1000" fill="#090a0e"/>
+    <rect width="1000" height="1000" fill="url(#glow)"/>
+    <circle cx="500" cy="500" r="392" fill="none" stroke="rgba(255,255,255,0.07)" stroke-width="4"/>
+    <path d="${FINE_SEGS[0]}" stroke="#34d399" stroke-opacity="0.34" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="${FINE_SEGS[1]}" stroke="#34d399" stroke-opacity="0.68" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="${FINE_SEGS[2]}" stroke="#34d399" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
   </svg>`;
   await sharp(Buffer.from(svg)).png({ compressionLevel: 9 }).toFile(fullOut);
   return true;

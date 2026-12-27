@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="night">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="description" content="We already know how to match the scale of human brains with silicon. The hard part is doing it without burning hundreds of times more power." />
+  <meta name="color-scheme" content="dark light" />
+  <link rel="canonical" href="https://dhruvbarochiya.com/the-scale-of-ai-vs-humanity/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Dhruv Barochiya" />
+  <meta property="og:title" content="The Scale of AI vs. Humanity" />
+  <meta property="og:description" content="We already know how to match the scale of human brains with silicon. The hard part is doing it without burning hundreds of times more power." />
+  <meta property="og:url" content="https://dhruvbarochiya.com/the-scale-of-ai-vs-humanity/" />
+  <meta property="og:image" content="https://dhruvbarochiya.com/the-scale-of-ai-vs-humanity/og-card.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:creator" content="@dhruvbarochiya" />
+  <meta name="twitter:title" content="The Scale of AI vs. Humanity" />
+  <meta name="twitter:description" content="We already know how to match the scale of human brains with silicon. The hard part is doing it without burning hundreds of times more power." />
+  <meta name="twitter:image" content="https://dhruvbarochiya.com/the-scale-of-ai-vs-humanity/og-card.png" />
+  <title>The Scale of AI vs. Humanity — Dhruv Barochiya</title>
+  <script>
+    (function () {
+      try {
+        var s = localStorage.getItem('theme');
+        var t = (s === 'day' || s === 'night')
+          ? s
+          : (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'day' : 'night');
+        document.documentElement.dataset.theme = t;
+      } catch (e) {
+        document.documentElement.dataset.theme = 'night';
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="./design_tokens.css" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body id="top">
+  <a href="#main-content" class="skip-link sr-only">Skip to explainer</a>
+  <div class="nr-pointer-shade" aria-hidden="true"></div>
+
+  <div class="nr-shell">
+    <!-- Minimal Sticky Topbar + 16-Tick Ruler + Quiet Chapter Tabs + Theme Toggle -->
+    <header class="nr-topbar-sticky">
+      <div class="nr-topbar-inner">
+        <a href="/" class="nr-eyebrow" title="Back to dhruvbarochiya.com">
+          <span>← HOME</span>
+          <span class="nr-eyebrow-meta">· SCALE OF AI vs. HUMANITY</span>
+        </a>
+
+        <div class="nr-topbar-controls">
+          <div class="nr-ruler-nav-wrap">
+            <div class="nr-ticks" id="topbar-ticks" aria-hidden="true"></div>
+            <nav class="nr-tab-strip" id="tab-strip" aria-label="Explainer chapters">
+              <span class="nr-pill-glider" id="topbar-glider" aria-hidden="true"></span>
+              <a href="#sec-i" class="nr-tab is-active" data-section="sec-i" aria-current="true">I</a>
+              <a href="#sec-ii" class="nr-tab" data-section="sec-ii">II</a>
+              <a href="#sec-iii" class="nr-tab" data-section="sec-iii">III</a>
+              <a href="#sec-iv" class="nr-tab" data-section="sec-iv">IV</a>
+              <a href="#sec-appendix" class="nr-tab" data-section="sec-appendix">Lab</a>
+            </nav>
+          </div>
+
+          <button type="button" class="nr-theme-btn" id="theme-toggle" aria-label="Switch to Day mode" title="Toggle Night / Day theme">
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+            </svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="nr-progress-track" aria-hidden="true">
+        <div class="nr-progress-fill" id="progress-fill"></div>
+      </div>
+    </header>
+
+    <!-- Desktop Sticky 16-Tick Vertical Ruler Rail (>= 1220px) -->
+    <aside class="nr-rail no-print" id="ruler-rail" aria-label="Chapter ruler"></aside>
+
+    <main id="main-content" class="nr-main">
+      <!-- QUIET HERO -->
+      <section class="nr-essay-hero" id="sec-hero" data-section-id="sec-hero">
+        <div class="nr-essay-hero-inner">
+          <div class="nr-essay-dial-wrap" aria-label="Minimal breathing orbital dial">
+            <canvas id="hero-canvas" class="nr-canvas nr-essay-hero-canvas"></canvas>
+          </div>
+          <h1 class="nr-essay-title">The Scale of AI<br /><span class="nr-serif-em c-bio">vs.</span> Humanity</h1>
+          <p class="nr-essay-subtitle">We already know how to match the scale of human brains with silicon. The hard part is doing it without burning hundreds of times more power.</p>
+          <p class="nr-essay-byline">Late 2026 &nbsp;·&nbsp; Grounded in verified primary sources, Epoch AI estimates, and peer-reviewed biology<br /><a href="https://dbarochiya.substack.com/p/the-scale-of-ai-vs-humanity" target="_blank" rel="noopener noreferrer">Read on Substack (Technical Glitch) ↗</a></p>
+        </div>
+      </section>
+
+      <!-- MAIN EXPLAINER (EXPLAINER_V10.md VERBATIM) -->
+      <article class="nr-essay-body">
+        <div class="nr-essay-col">
+          <p>Most people assume giant AI data centers have already left the human brain in the dust. In sheer size, they have. Take one 100,000-chip Blackwell cluster built from 1,389 standard GB200 racks: it delivers roughly 40,000 human brains of real arithmetic and 18 petabytes of fast built-in RAM, over 200 times the memory of one human cortex. Yet computers are far less impressive once you read the power meter. That same cluster pulls 192 to 211 megawatts of electricity, roughly the power of 9.6 to 10.5 million human brains, leaving it 240 to 264 times less efficient per unit of math.</p>
+
+          <p>Contrast that with a child learning to catch a ball on a sunny afternoon. A few missed grabs, lunch, and an hour of play usually do the trick. Three pounds of tissue inside that skull handle gravity, wind, muscle timing, and depth on about 20 watts, dimmer than a bedroom bulb, while systems drawing city-scale power still stumble over ordinary physical common sense.</p>
+
+          <p>In late 2026, silicon already recalls facts far better than any person, writes software faster than anyone can read, and sends light across oceans near vacuum speed. Measuring the whole gap fairly means checking four simple areas one by one, looking at where AI already wins, where it falls behind, how long catching up might take, and what changes once power drops.</p>
+
+          <!-- CHAPTER I -->
+          <section class="nr-chapter" id="sec-i" data-section-id="sec-i">
+            <h2 class="nr-chapter-heading"><span class="nr-chapter-num">I</span>Two ground rules</h2>
+
+            <div class="nr-rule-block">
+              <p>First, count electricity at the wall plug. Chip makers love quoting peak speeds measured under ideal conditions. Every AI number here includes cooling pumps, power losses, and idle time spent waiting for data.</p>
+            </div>
+
+            <div class="nr-rule-block">
+              <p>Second, admit the brain speed is an estimate. Neuroscientists do not agree on one exact tally of operations per second inside a living brain; published estimates run from 1 quadrillion to 100 quadrillion. Throughout this piece, we steer by the middle number, 10 quadrillion operations per second, and show the low and high ends whenever timelines depend on it.</p>
+            </div>
+          </section>
+
+          <!-- CHAPTER II -->
+          <section class="nr-chapter" id="sec-ii" data-section-id="sec-ii">
+            <h2 class="nr-chapter-heading"><span class="nr-chapter-num">II</span>Four yardsticks</h2>
+
+            <p>Raw speed never tells the whole story about how a computing system survives in the real world. Four measurements carry the whole picture: efficiency and heat, memory and storage, communication and speed, and learning.</p>
+
+            <h3 class="nr-subchapter-heading">Efficiency and heat</h3>
+
+            <p>Efficiency is how much useful work you get per watt of electricity. Heat density is how tightly that power packs into physical space. On the AI side we use real wall power; on the human side we divide 20 watts across 1.4 liters of tissue.</p>
+
+            <p>Silicon wins easily on packing arithmetic into a tiny space. One flagship 2026 AI chip, NVIDIA’s Blackwell B200, crams nearly 79 times more operations per second into each cubic centimeter than mid-range brain tissue.</p>
+
+            <p>Serving dozens of users at once also splits one chip’s work across the crowd, putting the energy spent generating a single word-piece near a few joules, close to the energy a person spends speaking. Of course, those same 20 watts also keep the person breathing, seeing, and standing upright.</p>
+
+            <p>On full-workload power, the gap opens wide. Matching our middle brain estimate on a standalone B200 takes 3,750 watts at the wall, roughly two full-power hairdryers running continuously beside a dim 20-watt bulb. That is 187.5 times more electricity per unit of work (and 240 to 264 times more across full GB200 rack clusters). Squeezing all that draw into thumbnail-sized silicon dumps about 4,375 times more heat per cubic centimeter than brain tissue. Blood flow keeps a skull comfortable; a server rack needs pumps and chilled liquid plates.</p>
+          </section>
+        </div>
+
+        <!-- VISUAL 1: Efficiency and heat -->
+        <figure class="nr-essay-fig" aria-label="Efficiency and heat comparisons against one human brain">
+          <div class="nr-vis-panel-clean" id="vis01-eff-heat"></div>
+          <figcaption class="nr-essay-figcaption">Visual 1. Silicon packs arithmetic far more tightly than brain tissue, while burning 187.5 times more electricity per chip and releasing 4,375 times more heat per cubic centimeter.</figcaption>
+        </figure>
+
+        <div class="nr-essay-col">
+          <h3 class="nr-subchapter-heading">Memory and storage</h3>
+
+          <p>People often call three very different parts of a computer “memory,” so it helps to separate them before comparing silicon with a skull. Flash storage, like the drive in a phone or laptop, holds plenty of data slowly and keeps files when unplugged. A processor chip is the small silicon square that does the math. Built-in working RAM is tiny, ultra-fast memory welded millimeters beside the chip so math never waits on slow drives; one B200 carries 180 gigabytes of it (up to 192 gigabytes on some Blackwell versions). An AI model’s “weights” are simply the billions or trillions of learned numbers sitting inside that RAM.</p>
+
+          <p>With those pieces clear, one human cortex’s 86.1 terabytes of connections faces three different tests.</p>
+
+          <p>On long-term packing density, bare flash beats cortical synapses by roughly 910 to 1,040 times per cubic centimeter. An entire human cortex fits comfortably on one big enterprise flash drive.</p>
+
+          <p>On surviving unplugged, biology flips the result. Flash loses its charge in years unless powered and rewritten. Proven laboratory DNA fits those same 86.1 terabytes into 0.40 milligrams, smaller than a grain of salt, drawing zero watts for over a thousand years. Living cells stitch DNA with very little energy; factory chemical synthesis still wastes huge amounts of reagents and power.</p>
+
+          <p>On keeping weights live beside the math, AI hits a packaging bottleneck. Why compare 478 whole chips instead of flash or RAM alone? Flash is slow storage (about 0.70 of a 122.88-terabyte drive, roughly 74 cubic centimeters), not live working RAM. Count fast 36-gigabyte RAM cubes alone and 86.1 terabytes takes 2,391 cubes: just 208 cubic centimeters (smaller than a coffee mug, about 0.15 times a skull’s volume), yet drawing 7.16 kilowatts (358 times a 20-watt brain) just idling to refresh fading charges. Real servers force 478 whole B200 chips because that fast RAM is welded to each processor at 180 gigabytes per chip and cannot be plugged in like laptop sticks.</p>
+        </div>
+
+        <!-- VISUAL 2: Memory and storage -->
+        <figure class="nr-essay-fig" aria-label="Hardware explainer separating flash storage, processor chip, and built-in working RAM followed by three storage tests">
+          <div class="nr-vis-panel-clean" id="vis02-memory"></div>
+          <figcaption class="nr-essay-figcaption">Visual 2. Flash wins density and DNA wins unplugged lifespan, while fast working RAM needs 2,391 cubes (7.16 kW idling) welded across 478 chips to hold one cortex’s learned weights close.</figcaption>
+        </figure>
+
+        <div class="nr-essay-col">
+          <h3 class="nr-subchapter-heading">Communication and speed</h3>
+
+          <p>Moving a signal one millimeter inside a chip plays by different physics than sending it under an ocean, so communication splits by distance.</p>
+
+          <p><em class="nr-em-label">Short hops.</em> Inside a head or computer, biology is much leaner, though the exact margin depends on which silicon link you compare against and how you count biological overhead. One chemical release between neighboring brain cells takes roughly 18 times less energy than an ultra-short chip bridge and about 37 times less than a slightly longer standard package link. Include amortized spike and resting overhead and realistic margins sit around 10 to 37 times cheaper than short copper bridges, 120 to 410 times cheaper than newer co-packaged optics, and 600 to 1,400 times cheaper than older plug-in aisle fiber modules. Still, brain cells fire on chance (about one time in four at baseline) instead of delivering guaranteed digital bits, and one full unamortized nerve spike burns roughly as much energy as a plug-in fiber module.</p>
+
+          <p><em class="nr-em-label">Long haul.</em> Over long distances, glass fiber wins decisively. In May 2025, researchers in Japan pushed 1.02 petabits per second across 1,808 kilometers inside one hair-thin, 19-core glass fiber. Measured by bandwidth times distance, that single fiber beats the nerve bundle linking your brain’s two halves by roughly 9.22 trillion times under generous assumptions for the brain (200 million axons at 10 bits per second across 10 centimeters). Because typical cortical neurons fire more slowly, realistic literature ratios run from roughly 6 trillion all the way to 678 trillion times.</p>
+
+          <p><em class="nr-em-label">Why it is still apples to oranges.</em> The power trade-off tilts back toward biology on that route. Japan’s demonstration needed 21 active signal boosters along the 1,808-kilometer line plus rack-scale lasers and processors drawing undisclosed kilowatts, while the brain’s 10-centimeter bridge powers itself.</p>
+        </div>
+
+        <!-- VISUAL 3: Communication and speed -->
+        <figure class="nr-essay-fig" aria-label="Short-range wire and long-haul bandwidth times distance comparison">
+          <div class="nr-vis-panel-clean" id="vis03-comm"></div>
+          <figcaption class="nr-essay-figcaption">Visual 3. Biology leads short local hops by tens to hundreds of times, while boosted glass fiber dominates long-haul bandwidth times distance by trillions.</figcaption>
+        </figure>
+
+        <div class="nr-essay-col">
+          <h3 class="nr-subchapter-heading">Learning</h3>
+
+          <p>All-day audio recordings of real children put a teenager’s lifetime exposure at 100 million to 500 million words, including books and screens, far below the viral billion-word myth. Eighteen years of running a 20-watt brain adds up to just 3.16 megawatt-hours of electricity.</p>
+
+          <p>Across modern AI models (full 12-model breakdown in Visual 4 below), reading climbs to 15 trillion to 40 trillion tokens, roughly 30,000 to 400,000 times a child’s range. Lean open models like DeepSeek-V3 and V4-Flash span roughly 470 to 1,300 times an 18-year brain’s energy, while dense Llama 3.1 405B hit 14,329 times. At the top end, third-party Epoch AI estimates place closed giants like Grok 4 and GPT-4.5 around 70,000 to 143,000 times an 18-year brain.</p>
+
+          <p>Tracking those closed giants has grown harder since mid-2024 because major labs stopped publishing GPU-hours and power bills to guard unit economics, avoid incomplete pre-training snapshots as reinforcement learning grew past 10 percent of total compute, and omit teacher runs used to distill smaller models. EU rules also send large-model compute filings to regulators privately rather than to the public.</p>
+
+          <p>One common comparison needs a quick correction. Raw human senses stream roughly 1 billion bits every second (47.3 petabytes over 18 years) compared with 62.4 terabytes of text inside Llama 3.1, but raw video bytes carry far less density than written English. The real lesson is how aggressively a nervous system discards noise down to roughly 10 conscious bits per second while children learn physical cause and effect directly from the world.</p>
+        </div>
+
+        <!-- VISUAL 4: Learning (2024-2026 frontier models + 30k-400k tokens) -->
+        <figure class="nr-essay-fig" aria-label="Log-scale training energy across 2024 to 2026 frontier models split by disclosed bills, inferred range, and Epoch AI estimate">
+          <div class="nr-vis-panel-clean" id="vis04-learning"></div>
+          <figcaption class="nr-essay-figcaption">Visual 4. Recent frontier training runs roughly 500 to over 140,000 times an 18-year human brain’s electricity, using disclosed bills where available and third-party estimates for closed labs.</figcaption>
+        </figure>
+
+        <div class="nr-essay-col">
+          <p>Put all four yardsticks onto one horizontal line to see late-2026 AI in a single glance.</p>
+        </div>
+
+        <!-- VISUAL 5: Overall 4-yardstick scorecard -->
+        <figure class="nr-essay-fig" aria-label="Overall diverging horizontal scorecard centered on 1x Human Brain">
+          <div class="nr-div-chart" id="vis05-scorecard"></div>
+          <figcaption class="nr-essay-figcaption">Visual 5. Late-2026 AI leads raw density and boosted long-haul fiber, approaches parity on batched text output, and trails sharply on heat, short wiring, and training energy.</figcaption>
+        </figure>
+
+        <div class="nr-essay-col">
+          <!-- CHAPTER III (LEADS WITH VISUAL 6!) -->
+          <section class="nr-chapter" id="sec-iii" data-section-id="sec-iii">
+            <h2 class="nr-chapter-heading"><span class="nr-chapter-num">III</span>Thought experiment 1: matching one human brain</h2>
+
+            <p>Before reading another line, look at what it actually takes to build a single match for one 20-watt human brain with late-2026 hardware.</p>
+          </section>
+        </div>
+
+        <!-- VISUAL 6: Leads Ch III -->
+        <figure class="nr-essay-fig" aria-label="Side-by-side recipe diagram matching one human brain on late-2026 silicon">
+          <div class="nr-recipe" id="vis06-recipe"></div>
+          <figcaption class="nr-essay-figcaption">Visual 6. One human brain translated into late-2026 silicon across speed, wall power, cooling, live RAM, and training energy.</figcaption>
+        </figure>
+
+        <div class="nr-essay-col">
+          <p>That picture captures our main thesis in one glance. Matching raw speed is almost easy: fewer than three flagship chips do the math. Efficiency and memory are the trap. Wall power jumps 187.5 times higher, cooling demands chilled water plates, keeping learned weights close in built-in RAM balloons three chips to 478, and teaching the model takes hundreds to over a hundred thousand times an 18-year brain’s electricity. Even after buying and cooling all of that, raw speed still would not reproduce a child’s common sense or ability to learn new skills without erasing old ones.</p>
+
+          <h3 class="nr-subchapter-heading">How many years behind?</h3>
+
+          <p>Two different clocks decide when we close that 187.5-fold power gap.</p>
+
+          <p>The faster clock combines steady chip tweaks with clever software, which has been halving the computing needed for a fixed task roughly every eight months. Together, they push task-level efficiency across the 187.5-fold gap around 2030, give or take a couple of years. Still, software cuts the number of steps taken rather than the heat of each transistor flip, rounding hits a dead end at 1 bit, and lab breakthroughs usually wait five to fifteen years before replacing deployed data centers.</p>
+
+          <p>The slower clock tracks raw hardware alone once one-time precision shrinking runs out. Over the long haul, post-Dennard silicon improves energy efficiency roughly 25 to 40 percent a year. On that steady slope, crossing our middle 10-quadrillion-op/s brain estimate lands between 2042 and 2050. Assume the lower brain estimate and parity arrives around 2035 to 2039; assume the high estimate and it slips past 2060.</p>
+        </div>
+
+        <!-- VISUAL 7: Two-clock timeline -->
+        <figure class="nr-essay-fig" aria-label="2026 to 2060 two-clock efficiency timeline">
+          <canvas id="vis07-clocks" class="nr-essay-fig-canvas nr-vis10-canvas"></canvas>
+          <figcaption class="nr-essay-figcaption">Visual 7. Software bends task efficiency near 2030, while raw hardware climbs steadily toward human-brain parity in the 2040s.</figcaption>
+        </figure>
+
+        <div class="nr-essay-col">
+          <h3 class="nr-subchapter-heading">Seven technologies closing the gap</h3>
+
+          <p>No single invention covers 187.5 times. Seven engineering bets are running in parallel, each far along a different part of the road from lab bench to shipping rack.</p>
+
+          <p>Right now, only lower-precision math and sparse routing are shipping broadly. Rounding weights to 4-bit or 3-value steps and waking only a few specialist pathways per question saves huge energy today, though precision halving stops flat at 1 bit by the late 2020s.</p>
+
+          <p>In early deployment, optical links are moving right onto chip edges so laser light replaces power-hungry copper wires between packages, ramping through the 2030s as laser efficiency and packaging yields improve. Close behind, 3D memory stacking and compute-in-memory aim straight at the 478-chip RAM bottleneck by stacking memory atop logic or multiplying weights inside memory cells. The snag is converting analog electrical currents back into digital numbers, which still eats 50 to 70 percent of the savings isolated lab demos celebrate, putting broad rollout roughly between 2028 and 2042.</p>
+
+          <p>In pilot and early research, event-driven neuromorphic chips like Intel’s Hala Point stay dark until inputs change instead of ticking every transistor constantly. They shine on sparse sensing and robotics, though mapping mainstream language models onto them remains hard. For cold archives, etched quartz glass (rated past 10,000 years unpowered) and enzyme-based DNA writers aim to retire humming drives, but write speeds and cost per gigabyte still sit far above commercial targets.</p>
+
+          <p>Deep in lab research sit laser-beam math cores and probabilistic thermal circuits, narrow tools that still pay laser overhead. One hyped contender fails at the wall plug outright: superconducting chips cooled to 4 kelvin look 20 times better than biology inside the freezer, until refrigeration burns 300 to 1,000 wall watts per watt removed, leaving them well behind a warm skull. Farthest out sits sample-efficient continual learning, finding how to generalize from sparse lived experience without wiping out old skills. There is no honest calendar date for that one.</p>
+        </div>
+
+        <!-- VISUAL 8: 7-technology readiness ladder -->
+        <figure class="nr-essay-fig" aria-label="Seven-technology production readiness ladder from Shipping Now down to Far">
+          <div class="nr-vis-panel-clean" id="vis08-ladder"></div>
+          <figcaption class="nr-essay-figcaption">Visual 8. Only reduced precision and sparse routing ship broadly today; the deepest efficiency and learning prizes sit years to decades away.</figcaption>
+        </figure>
+
+        <div class="nr-essay-col">
+          <h3 class="nr-subchapter-heading">What one 20-watt mind unlocks</h3>
+
+          <p><em class="nr-em-label">Offline pocket AI (1 to 5 watts).</em> Removes cloud fees, lag, and data uploads, placing a private assistant inside an affordable phone or glasses so a rural student with spotty service gets a free local tutor.</p>
+
+          <p><em class="nr-em-label">All-day battery robots (20 watts).</em> Drops power tethers and hot cooling backpacks, letting practical helpers run full shifts in clinics, farms, workshops, and aging parents’ homes on ordinary batteries.</p>
+
+          <p><em class="nr-em-label">Heat-safe brain implants.</em> Runs comfortably well below healthy tissue’s normal 14-milliwatt-per-cubic-centimeter metabolic baseline, allowing thin medical devices to restore speech, movement, or sight continuously without warming delicate cells.</p>
+
+          <p><em class="nr-em-label">Zero-power millennial archives (0 watts, 10,000+ years).</em> Etched quartz glass and dried DNA vials retire humming backup drives and periodic migrations, preserving family history, civic records, and science archives on an unpowered shelf.</p>
+
+          <!-- CHAPTER IV (LEADS WITH VISUAL 9!) -->
+          <section class="nr-chapter" id="sec-iv" data-section-id="sec-iv">
+            <h2 class="nr-chapter-heading"><span class="nr-chapter-num">IV</span>Thought experiment 2: matching all 8.2 billion humans</h2>
+
+            <p>Now widen the frame to every person alive on Earth. Look at the ladder below first, before reading a word of explanation.</p>
+          </section>
+        </div>
+
+        <!-- VISUAL 9: Leads Ch IV -->
+        <figure class="nr-essay-fig" aria-label="Logarithmic multiplier ladder for all 8.2 billion humans relative to GB200 NVL72 rack and Vera Rubin racks">
+          <div class="nr-vis-panel-clean" id="vis09-multiplier"></div>
+          <figcaption class="nr-essay-figcaption">Visual 9. Matching all 8.2 billion minds steps from 10.8 Earth grids today down to all global data centers at 629×, one 1-gigawatt building at 39,290×, and one server rack at physics’ floor.</figcaption>
+        </figure>
+
+        <div class="nr-essay-col">
+          <p>Think back to that 100,000-chip Blackwell cluster from the opening: 40,000 brains of math and 18 petabytes of fast built-in RAM, pulling 192 to 211 megawatts (roughly 9.6 to 10.5 million brains of power, or 240 to 264 times worse per unit of math). Scale that exact hardware up to all 8.2 billion humans and reality pushes back fast.</p>
+
+          <h3 class="nr-subchapter-heading">Limits we hit right away</h3>
+
+          <p>First, humanity is nowhere near one connected mind. Conscious human output averages about 10 bits per second per person. All 8.2 billion of us acting at once coordinate at just 82 gigabits per second, barely 0.0036 percent of today’s ocean-cable bandwidth (about 27,500 times smaller than the global internet). One hair-thin fiber from Japan clears an entire year of what humanity consciously puts into words in 42.3 minutes. Wiring 8.2 billion brains together directly at internal speed would need a network millions of times larger than today’s internet.</p>
+
+          <p>Even ignoring that wiring problem, hardware parity still does not hand us human adaptability. Keeping humanity’s combined 705.7 zettabytes of cortical weights (54 times all persistent digital storage installed on Earth) live in fast built-in RAM would idle 3.92 trillion B200 chips just refreshing fading charges, burning more power than the thinking itself. Real power grids and cooling water draw hard limits, and closed-lab secrecy still keeps frontier training bills hidden from public checks.</p>
+
+          <h3 class="nr-subchapter-heading">Reading the ladder</h3>
+
+          <p>Put those limits aside just long enough to read the rungs. Running all 8.2 billion brains in GB200 NVL72 racks today takes 39.29 terawatts (21.24 terawatts on Vera Rubin training racks), while living humanity runs on 164 gigawatts. Every rung measures how much more efficient computing must become to fit inside a real budget.</p>
+
+          <p>A 10.8× improvement (5.9× from Rubin) fits inside Earth’s entire 3.63-terawatt electricity grid. Reaching 240× (130× from Rubin) hits human-brain efficiency at 164 gigawatts, just 4.5 percent of Earth’s grid. Reaching 629× (340× from Rubin) packs all 8.2 billion minds inside roughly 62.5 gigawatts, all data centers running worldwide in 2026, making silicon 2.6 times more efficient than biology.</p>
+
+          <p class="nr-landauer-inline">Keep going and the scale gets wild. At 39,290× (21,240× from Rubin), every living mind on Earth fits inside one single 1-gigawatt building, 164 times past biology yet still 4,248 times above physics’ floor. That floor is Landauer’s limit: irreversibly erasing a single yes-or-no bit always sheds a tiny minimum puff of heat. Running all 8.2 billion minds right on that room-temperature floor at 167 million× efficiency (90 million× from Rubin) would pull just 235.4 kilowatts, roughly one single Vera Rubin server rack today.</p>
+
+          <p>Memory follows a similar collapse. Those 705.7 zettabytes shrink from 3.92 trillion idling chips down to 3.28 metric tons in proven lab DNA, about the weight of one pickup truck. At the theoretical dry single-strand limit, they weigh 1.55 kilograms in 0.91 liters, fitting inside a 1-liter water bottle. (As a quiet footnote for land area, generating 39.29 terawatts solely from realistic solar farms at 7 watts per square meter would cover 61 percent of the Sahara, Rubin would cover 33 percent, and 164 gigawatts would cover just 0.25 percent.)</p>
+
+          <h3 class="nr-subchapter-heading">How far past biology unlocks new worlds</h3>
+
+          <p><em class="nr-em-label">At today’s global data-center power (629×).</em> Reaching 62.5 gigawatts for 8.2 billion minds lets existing data centers run humanity-scale reasoning continuously without adding a watt to the grid.</p>
+
+          <p><em class="nr-em-label">Inside one 1-gigawatt building (240× to 39,290×).</em> Even at human-brain efficiency (240×), one large power station hosts 50 million human-equivalent minds, or 50,000 thinking a thousand times faster than flesh to finish a year of virtual biology or battery chemistry in a single workday. At 39,290×, an entire hospital network, university, or national lab fits humanity-scale compute in one building, keeping medicine, climate, grids, materials, and math active together without squeezing insights through 10-bit speech.</p>
+
+          <p><em class="nr-em-label">At 20 watts beyond Earth’s cables.</em> Deep-space probes past Mars (beyond Earth’s 20-minute radio lag) and deep-ocean vessels out of radio reach can spot icy canyons, trace thermal plumes, and adapt around faults independently.</p>
+        </div>
+
+        <!-- VISUAL 10: Dual-scale impact -->
+        <figure class="nr-essay-fig" aria-label="Dual-scale impact comparing one 1-GW building against all global data centers and 20 W autonomous probes">
+          <div class="nr-vis-panel-clean" id="vis10-dual-unlock"></div>
+          <figcaption class="nr-essay-figcaption">Visual 10. Reaching 240× efficiency turns one power station into 50 million researchers; 629× puts humanity-scale compute inside today’s global data-center footprint.</figcaption>
+        </figure>
+
+        <div class="nr-essay-col">
+          <p><em class="nr-em-label">What stays hard.</em> Cheaper compute usually draws heavier usage, so grids, cooling water, and local substations still feel the squeeze. Physical experiments keep their own clocks: simulated drugs await human trials, and simulated crops wait a growing season. Safety, verification, and learning without forgetting remain hard engineering problems. Physics only tells us how little energy computing can spend; choosing which questions to ask and what evidence to trust remains human judgment.</p>
+        </div>
+      </article>
+
+      <!-- SINGLE COLLAPSED TECHNICAL APPENDIX (ALL Deep Dives, 129-153 ly, ATP/DNA/Photon Math, Tables, Fixes & 44 Sources) -->
+      <section class="nr-appendix-shell" id="sec-appendix" data-section-id="sec-appendix">
+        <details class="nr-appendix" id="appendix-details">
+          <summary>
+            <span>
+              <span class="nr-appendix-title">Appendix · Interactive Lab, Deep Dives &amp; Sources</span>
+              <span class="nr-appendix-sub">129–153 ly wiring, Landauer math, 2025–2026 frontier models, networking audit, simulators, 14 fixes &amp; 44+ sources</span>
+            </span>
+          </summary>
+
+          <div class="nr-appendix-content">
+            <!-- A0: White-Matter Wiring & Animated Fiber Flow -->
+            <div class="nr-app-block">
+              <h3 class="nr-app-h">A0 · White-Matter Wiring &amp; Fiber Flow (129–153 Light-Years)</h3>
+              <p class="nr-app-note">Unspool the insulated white-matter fibers inside 8.2 billion young adult brains (age 20: 149,000–176,000 km per brain, Marner et al. 2003) and humanity’s internal wiring stretches <strong>129–153 light-years</strong> (over 30× the distance to Proxima Centauri; shrinking roughly 45% by age 80 to 82,000–97,200 km per brain). Yet conscious output narrows to just 10 bits/s per person (82 Gbps total), letting one 0.125 mm NICT 2025 glass fiber carry an entire year of conscious human output in 42.3 minutes.</p>
+              <figure class="nr-essay-fig" style="margin: 18px 0 6px;" aria-label="Animated tapering flow showing 129 to 153 light-years of internal wiring narrowing to 82 Gbps and clearing one year in 42.3 minutes">
+                <canvas id="appendix-fiber-canvas" class="nr-essay-fig-canvas nr-fig3-canvas"></canvas>
+                <figcaption class="nr-essay-figcaption">Tapering white-matter wiring inside 8.2 billion brains (age 20) narrowing to 82 Gbps conscious output (0.00363% of 2,259 Tbps ocean cables) down one 1.02 Pbps fiber.</figcaption>
+              </figure>
+            </div>
+
+            <!-- A1: Landauer Explorer & Formula -->
+            <div class="nr-app-block">
+              <h3 class="nr-app-h">A1 · Landauer ATP, DNA &amp; Photon Explorer</h3>
+              <div class="nr-lab" id="landauer-lab" style="margin: 12px 0 18px; border-top: 0;">
+                <div class="nr-lab-head">
+                  <div>
+                    <p class="nr-lab-kicker">Interactive Scale · Click or Drag</p>
+                    <h4 class="nr-lab-title">Nature's Minimum Energy Fee per Erased Bit</h4>
+                  </div>
+                  <span class="nr-badge nr-badge-phys" id="landauer-badge">DERIVED EXACT</span>
+                </div>
+                <div class="nr-slider-wrap">
+                  <label for="landauer-slider" class="sr-only">Select energy stop on Landauer log scale</label>
+                  <input type="range" id="landauer-slider" class="nr-range" min="0" max="6" step="1" value="0" aria-describedby="landauer-desc" />
+                  <div class="nr-stops-grid" id="landauer-stops" role="group" aria-label="Energy stops"></div>
+                </div>
+                <div class="nr-stop-readout">
+                  <div>
+                    <div class="nr-readout-stats">
+                      <div><div class="nr-stat-k">Above Floor</div><div class="nr-stat-v c-physics" id="landauer-mult">1.0×</div></div>
+                      <div><div class="nr-stat-k">Energy per Step</div><div class="nr-stat-v" id="landauer-energy">2.87 zJ</div></div>
+                      <div><div class="nr-stat-k">Steps/s per W</div><div class="nr-stat-v" id="landauer-ops-w">3.48×10²⁰</div></div>
+                      <div><div class="nr-stat-k">Inside 20 W</div><div class="nr-stat-v" id="landauer-20w">—</div></div>
+                    </div>
+                    <p class="nr-readout-desc" id="landauer-desc"></p>
+                  </div>
+                  <div class="nr-canvas-stage" aria-label="Thermal noise barrier visualization">
+                    <canvas id="landauer-canvas" class="nr-canvas nr-landauer-canvas"></canvas>
+                  </div>
+                </div>
+              </div>
+
+              <div class="nr-code-block" role="region" aria-label="Landauer limit equation" style="margin: 10px 0 0;">
+                <div class="nr-code-head">
+                  <span>THERMODYNAMICS · MINIMUM ERASURE ENERGY</span>
+                  <span class="nr-badge nr-badge-phys">DERIVED EXACT</span>
+                </div>
+                <pre class="nr-code-body"><span class="tk-k">E_min</span> = k_B · T · ln(2)
+<span class="tk-p">300.00 K:</span> <span class="tk-n" id="eq-landauer-300">2.871 zJ/bit</span>  <span class="tk-c">→ 3.48×10²⁰ erasures/s per watt</span>
+<span class="tk-p">310.15 K:</span> <span class="tk-n" id="eq-landauer-310">2.968 zJ/bit</span>  <span class="tk-c">→ 6.74×10²¹ erasures/s in 20 W</span>
+<span class="tk-p">Single-brain floor:</span> <span class="tk-s">28.7 µW (5.96 yr on 1 AAA battery)</span>
+<span class="tk-p">ATP (50 kJ/mol):</span> <span class="tk-s">83.03 zJ (28× @ 310 K)</span> · <span class="tk-p">DNA copy:</span> <span class="tk-s">0.104 aJ (35×)</span> · <span class="tk-p">1550 nm photon:</span> <span class="tk-s">128.2 zJ (45×)</span></pre>
+              </div>
+            </div>
+
+            <!-- A2: Words vs Raw Senses -->
+            <div class="nr-app-block">
+              <h3 class="nr-app-h">A2 · 18-Year Learning Budget (Words vs. Raw Senses)</h3>
+              <div class="nr-lab" id="inversion-lab" style="margin: 10px 0 0; border-top: 0;">
+                <div class="nr-lab-head">
+                  <div><p class="nr-lab-kicker">Log Scale</p><h4 class="nr-lab-title">Language Tokens vs. Physical Reality</h4></div>
+                  <div class="nr-seg-wrap">
+                    <div class="nr-seg" id="seg-inversion-mode" role="group" aria-label="Comparison axis">
+                      <span class="nr-pill-glider" aria-hidden="true"></span>
+                      <button type="button" class="nr-seg-btn" data-value="tokens" aria-pressed="true">Words Read</button>
+                      <button type="button" class="nr-seg-btn" data-value="bytes" aria-pressed="false">Total Raw Data</button>
+                      <button type="button" class="nr-seg-btn" data-value="energy" aria-pressed="false">18-Yr Energy</button>
+                    </div>
+                  </div>
+                </div>
+                <div class="nr-bar-rows" id="inversion-bars"></div>
+                <div class="nr-agentic-strip" id="agentic-strip"></div>
+              </div>
+            </div>
+
+            <!-- A3: Unified Side-by-Side Simulator (8.2B/8.3B x Low/Mid/High) -->
+            <div class="nr-app-block">
+              <h3 class="nr-app-h">A3 · Interactive One-Brain vs. Oracle Simulator</h3>
+              <div class="nr-lab" id="humanity-lab" style="margin: 10px 0 0; border-top: 0;">
+                <div class="nr-lab-head">
+                  <div><p class="nr-lab-kicker">Live Scaling Controls</p><h4 class="nr-lab-title">Experiment 1 (1 Brain) vs. Experiment 2 (All Humanity)</h4></div>
+                  <div class="nr-lab-controls">
+                    <div class="nr-ctrl-group">
+                      <span class="nr-ctrl-label">Population</span>
+                      <div class="nr-seg" id="seg-pop" role="group" aria-label="World population baseline">
+                        <span class="nr-pill-glider" aria-hidden="true"></span>
+                        <button type="button" class="nr-seg-btn" data-value="8.2" aria-pressed="true">8.2B Base</button>
+                        <button type="button" class="nr-seg-btn" data-value="8.3" aria-pressed="false">8.3B Mid-2026</button>
+                      </div>
+                    </div>
+                    <div class="nr-ctrl-group">
+                      <span class="nr-ctrl-label">Brain Estimate</span>
+                      <div class="nr-seg" id="seg-glob-band" role="group" aria-label="Brain compute tier">
+                        <span class="nr-pill-glider" aria-hidden="true"></span>
+                        <button type="button" class="nr-seg-btn" data-value="low" aria-pressed="false">Low 10¹⁵</button>
+                        <button type="button" class="nr-seg-btn" data-value="mid" aria-pressed="true">Mid 10¹⁶</button>
+                        <button type="button" class="nr-seg-btn" data-value="high" aria-pressed="false">High 10¹⁷</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="nr-sbs-grid" id="sbs-matrix" aria-label="Side-by-side comparison"></div>
+
+                <div style="margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--rule-soft);">
+                  <div class="nr-lab-head" style="margin-bottom: 12px;">
+                    <span class="nr-vis-label">Experiment 1 · Hardware Target</span>
+                    <div class="nr-seg-wrap">
+                      <div class="nr-seg" id="seg-human-tech" role="group" aria-label="Hardware target">
+                        <span class="nr-pill-glider" aria-hidden="true"></span>
+                        <button type="button" class="nr-seg-btn" data-value="b200" aria-pressed="true">B200</button>
+                        <button type="button" class="nr-seg-btn" data-value="rubin" aria-pressed="false">Rubin</button>
+                        <button type="button" class="nr-seg-btn" data-value="bio" aria-pressed="false">Bio-Eff</button>
+                        <button type="button" class="nr-seg-btn" data-value="landauer" aria-pressed="false">Landauer</button>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="nr-comp-visual">
+                    <div class="nr-vis-panel">
+                      <div class="nr-vis-head"><span class="nr-vis-label">Compute &amp; Power</span><span class="nr-vis-metric" id="h-power-metric">—</span></div>
+                      <svg id="svg-human-compute" class="nr-svg-stage" viewBox="0 0 460 156" role="img" aria-label="One brain versus AI hardware power"></svg>
+                      <p class="nr-vis-caption" id="h-compute-caption"></p>
+                    </div>
+                    <div class="nr-vis-panel">
+                      <div class="nr-vis-head"><span class="nr-vis-label">HBM Memory Wall</span><span class="nr-vis-metric" id="h-mem-metric">—</span></div>
+                      <svg id="svg-human-memory" class="nr-svg-stage" viewBox="0 0 420 156" role="img" aria-label="GPUs for compute versus HBM capacity"></svg>
+                      <p class="nr-vis-caption" id="h-mem-caption"></p>
+                    </div>
+                  </div>
+                  <div class="nr-storage-strip" id="human-storage-strip"></div>
+                  <div class="nr-callout nr-callout-phys" id="human-analogy-bar" style="margin: 16px 0 0;"></div>
+                </div>
+
+                <div style="margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--rule-soft);">
+                  <div class="nr-tower-grid">
+                    <div class="nr-vis-panel" style="border-top: 0; padding-top: 0;">
+                      <div class="nr-vis-head"><span class="nr-vis-label">Power Tower (Log Scale)</span><span class="nr-vis-metric c-humanity" id="g-oracle-ratio">—</span></div>
+                      <div class="nr-bar-rows" id="power-tower-bars"></div>
+                    </div>
+                    <div class="nr-scale-readouts" id="global-anchor-readouts"></div>
+                  </div>
+                  <div style="margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--rule-soft);">
+                    <div class="nr-vis-head"><span class="nr-vis-label">Physical Storage Cubes</span><span class="nr-vis-metric" id="g-storage-headline">705.7 ZB Neocortex</span></div>
+                    <div class="nr-canvas-stage"><canvas id="cubes-canvas" class="nr-canvas nr-cubes-canvas"></canvas></div>
+                    <p class="nr-vis-caption" id="g-cubes-caption"></p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- A4: Multi-Layer Convergence Chart -->
+            <div class="nr-app-block">
+              <h3 class="nr-app-h">A4 · Multi-Layer Projections (2026–2060)</h3>
+              <div class="nr-lab" id="timeline-lab" style="margin: 10px 0 0; border-top: 0;">
+                <div class="nr-lab-head">
+                  <div><p class="nr-lab-kicker">Interactive Chart · Hover to Scrub</p><h4 class="nr-lab-title" id="timeline-title">Compute Energy Efficiency (Operations per Joule)</h4></div>
+                  <div class="nr-seg" id="seg-scenario" role="group" aria-label="Projection scenario">
+                    <span class="nr-pill-glider" aria-hidden="true"></span>
+                    <button type="button" class="nr-seg-btn" data-value="hw" aria-pressed="true">HW Only</button>
+                    <button type="button" class="nr-seg-btn" data-value="stacked" aria-pressed="false">HW + Software</button>
+                    <button type="button" class="nr-seg-btn" data-value="cons" aria-pressed="false">Conservative</button>
+                  </div>
+                </div>
+                <div class="nr-seg-wrap" style="margin-bottom: 12px;">
+                  <div class="nr-seg" id="seg-layer" role="group" aria-label="Technology layer">
+                    <span class="nr-pill-glider" aria-hidden="true"></span>
+                    <button type="button" class="nr-seg-btn" data-value="compute" aria-pressed="true">Compute OP/J</button>
+                    <button type="button" class="nr-seg-btn" data-value="net" aria-pressed="false">Short-Range Net</button>
+                    <button type="button" class="nr-seg-btn" data-value="sample" aria-pressed="false">Sample Eff.</button>
+                    <button type="button" class="nr-seg-btn" data-value="dna_arch" aria-pressed="false">Archival DNA</button>
+                    <button type="button" class="nr-seg-btn" data-value="dna_write" aria-pressed="false">DNA Write Energy</button>
+                  </div>
+                </div>
+                <div class="nr-chart-wrap">
+                  <canvas id="timeline-canvas" class="nr-canvas nr-timeline-canvas"></canvas>
+                  <div class="nr-chart-tooltip" id="timeline-tooltip" aria-hidden="true"></div>
+                </div>
+                <div class="nr-chart-summary" id="timeline-summary"></div>
+              </div>
+            </div>
+
+            <!-- A5: Technical Tables, Roadmap, Methodology, Audit & 44 Sources -->
+            <div class="nr-app-block">
+              <h3 class="nr-app-h">A5 · Technical Tables, Roadmap, Audit &amp; Primary Sources</h3>
+              <div class="nr-details-group" style="margin-top: 12px;">
+                <details class="nr-details">
+                  <summary>
+                    <span>2026 AI Chip Benchmark Table (MFU 40%, 1.35× sys / PUE 1.15)</span>
+                    <span class="nr-summary-right"><span class="nr-mono">H100 · B200 · Rubin</span><span class="nr-summary-sign" aria-hidden="true"></span></span>
+                  </summary>
+                  <div class="nr-details-body">
+                    <div class="nr-table-wrap" style="margin:4px 0 0;">
+                      <table class="nr-table" id="human-comp-table">
+                        <thead>
+                          <tr><th>System / Layer</th><th class="num">Effective Efficiency</th><th class="num">1-Human Power</th><th class="num">Heat Flux (W/cm³)</th><th class="num">EDP (10¹⁸ ops)</th><th>Provenance</th></tr>
+                        </thead>
+                        <tbody></tbody>
+                      </table>
+                    </div>
+                    <p class="nr-table-scroll-hint" aria-hidden="true">Swipe table →</p>
+                  </div>
+                </details>
+
+                <details class="nr-details">
+                  <summary>
+                    <span>Global Comparison Table (8.2B / 8.3B · Earth Anchors)</span>
+                    <span class="nr-summary-right"><span class="nr-mono">TW · ZB · ly</span><span class="nr-summary-sign" aria-hidden="true"></span></span>
+                  </summary>
+                  <div class="nr-details-body">
+                    <div class="nr-table-wrap" id="global-comp-table-wrap" style="margin:4px 0 0;">
+                      <table class="nr-table" id="global-comp-table">
+                        <thead>
+                          <tr><th>Metric / Domain</th><th class="num">All Humanity (<span id="tbl-pop-label">8.2B</span>)</th><th class="num">2026 AI / Tech Equivalent</th><th class="num">Earth / Physics Anchor</th><th>Note</th></tr>
+                        </thead>
+                        <tbody></tbody>
+                      </table>
+                    </div>
+                    <p class="nr-table-caption">IDC created DataSphere (~274 ZB/yr) vs. persistent installed StorageSphere (~13 ZB). Biosphere DNA mass is 57 billion metric tons. Conscious output (82 Gbps) = 0.00363% of 2,259 Tbps international bandwidth (8.3B: 0.00367%).</p>
+                  </div>
+                </details>
+
+                <details class="nr-details">
+                  <summary>
+                    <span>2026–2050 Frontier Roadmap (10 Technologies &amp; Catches)</span>
+                    <span class="nr-summary-right"><span class="nr-mono">10 frontiers</span><span class="nr-summary-sign" aria-hidden="true"></span></span>
+                  </summary>
+                  <div class="nr-details-body">
+                    <div class="nr-roadmap" id="frontier-roadmap" style="margin:4px 0 0;"></div>
+                  </div>
+                </details>
+
+                <details class="nr-details">
+                  <summary>
+                    <span>Confidence Legend, Quantum Bounds &amp; Extra Biology Notes</span>
+                    <span class="nr-summary-right"><span class="nr-mono">5 tags</span><span class="nr-summary-sign" aria-hidden="true"></span></span>
+                  </summary>
+                  <div class="nr-details-body" id="methodology-body"></div>
+                </details>
+
+                <details class="nr-details" id="audit-details">
+                  <summary>
+                    <span>Audit Corrections Made (Draft → Verified Master)</span>
+                    <span class="nr-summary-right"><span class="nr-mono" id="audit-count">14 fixes</span><span class="nr-summary-sign" aria-hidden="true"></span></span>
+                  </summary>
+                  <div class="nr-details-body">
+                    <div class="nr-audit-list" id="audit-list"></div>
+                  </div>
+                </details>
+
+                <details class="nr-details" id="uncertainties-details">
+                  <summary>
+                    <span>Open Uncertainties &amp; Undisclosed Specs</span>
+                    <span class="nr-summary-right"><span class="nr-mono" id="uncert-count">9 items</span><span class="nr-summary-sign" aria-hidden="true"></span></span>
+                  </summary>
+                  <div class="nr-details-body">
+                    <ul id="uncertainties-list" style="margin: 0; padding-left: 18px;"></ul>
+                  </div>
+                </details>
+
+                <details class="nr-details" id="sources-details">
+                  <summary>
+                    <span>Primary Sources Ledger</span>
+                    <span class="nr-summary-right"><span class="nr-mono" id="sources-count">44 sources</span><span class="nr-summary-sign" aria-hidden="true"></span></span>
+                  </summary>
+                  <div class="nr-details-body">
+                    <ol class="nr-source-list" id="sources-list"></ol>
+                  </div>
+                </details>
+              </div>
+            </div>
+
+            <!-- A6: 2025-2026 Frontier Models Addendum (window.FRONTIER_2026) -->
+            <div class="nr-app-block" id="app-frontier-block">
+              <h3 class="nr-app-h">A6 · 2025–2026 Frontier Models (Disclosed vs. Estimated)</h3>
+              <p class="nr-app-note" id="frontier-disclosure-note"></p>
+              <div class="nr-table-wrap" style="margin: 14px 0 12px;">
+                <table class="nr-table" id="frontier-models-table">
+                  <thead>
+                    <tr>
+                      <th>Model (Release)</th>
+                      <th>Params (Tot / Act)</th>
+                      <th class="num">Tokens</th>
+                      <th class="num">FLOPs</th>
+                      <th class="num">DC Energy (GWh)</th>
+                      <th class="num">× 18-yr Brain</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+              <p class="nr-table-scroll-hint" aria-hidden="true">Swipe table →</p>
+              <details class="nr-details" style="margin-top: 8px;">
+                <summary>
+                  <span>Why closed labs stopped disclosing GPU-hours &amp; energy</span>
+                  <span class="nr-summary-right"><span class="nr-mono">4 reasons</span><span class="nr-summary-sign" aria-hidden="true"></span></span>
+                </summary>
+                <div class="nr-details-body">
+                  <ul id="frontier-reasons-list" style="margin: 0; padding-left: 18px;"></ul>
+                </div>
+              </details>
+            </div>
+
+            <!-- A7: Challenged Networking Claims Sensitivity Audit (window.CLAIMS_AUDIT_2026) -->
+            <div class="nr-app-block" id="app-claims-block">
+              <h3 class="nr-app-h">A7 · Challenged Networking Sensitivity Audit</h3>
+              <p class="nr-app-note" id="claims-synapse-verdict"></p>
+              <div class="nr-table-wrap" style="margin: 12px 0 16px;">
+                <table class="nr-table" id="claims-synapse-table">
+                  <thead>
+                    <tr>
+                      <th>Silicon / Optical Link</th>
+                      <th class="num">Link Energy</th>
+                      <th class="num">vs. Bare Vesicle (13.6 fJ)</th>
+                      <th class="num">vs. Housekeeping (18 fJ)</th>
+                      <th class="num">vs. AP+Vesicle (26.4 fJ)</th>
+                    </tr>
+                  </thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+              <p class="nr-app-note" id="claims-fiber-verdict" style="margin-top: 14px;"></p>
+              <div class="nr-table-wrap" style="margin: 12px 0 0;">
+                <table class="nr-table" id="claims-fiber-table">
+                  <thead>
+                    <tr>
+                      <th>Corpus Callosum Scenario</th>
+                      <th class="num">Aggregate BW</th>
+                      <th class="num">BW × Dist (bit·m/s)</th>
+                      <th class="num">NICT 1.02 Pbps ÷ CC</th>
+                    </tr>
+                  </thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </details>
+      </section>
+    </main>
+
+    <footer class="nr-foot">
+      <div>
+        <span class="nr-signoff-name">The Scale of AI vs. Humanity</span>
+        <span class="nr-foot-meta"> · Dataset v<span id="foot-ver">1.0.0</span> · Baseline <span id="foot-date">2026-12</span> · <a href="https://dbarochiya.substack.com/p/the-scale-of-ai-vs-humanity" target="_blank" rel="noopener noreferrer">Substack ↗</a> · <a href="/">Home</a></span>
+      </div>
+      <a href="#top" class="nr-top-link">Top ↑</a>
+    </footer>
+  </div>
+
+  <!-- Zero-CORS deferred scripts; HTML guarantees strict execution order -->
+  <script defer src="./data/article_data.js"></script>
+  <script defer src="./app.js"></script>
+</body>
+</html>

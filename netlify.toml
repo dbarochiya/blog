@@ -53,3 +53,33 @@
   for = "/icon-*.png"
   [headers.values]
     Cache-Control = "public, max-age=604800"
+
+[[headers]]
+  for = "/the-scale-of-ai-vs-humanity/"
+  [headers.values]
+    Cache-Control = "public, max-age=300, must-revalidate"
+
+[[headers]]
+  for = "/the-scale-of-ai-vs-humanity/index.html"
+  [headers.values]
+    Cache-Control = "public, max-age=300, must-revalidate"
+
+[[headers]]
+  for = "/the-scale-of-ai-vs-humanity/*.css"
+  [headers.values]
+    Cache-Control = "public, max-age=86400, stale-while-revalidate=604800"
+
+[[headers]]
+  for = "/the-scale-of-ai-vs-humanity/*.js"
+  [headers.values]
+    Cache-Control = "public, max-age=86400, stale-while-revalidate=604800"
+
+[[headers]]
+  for = "/the-scale-of-ai-vs-humanity/data/article_data.js"
+  [headers.values]
+    Cache-Control = "public, max-age=86400, stale-while-revalidate=604800"
+
+[[headers]]
+  for = "/the-scale-of-ai-vs-humanity/og-card.png"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"

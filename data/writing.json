@@ -1,5 +1,20 @@
 [
   {
+    "id": "interactive-scale-of-ai-vs-humanity-2026",
+    "when": "Dec 2026",
+    "badge": "Interactive",
+    "title": "The Scale of AI vs. Humanity",
+    "summary": "We already know how to match the scale of human brains with silicon. The hard part is doing it without burning hundreds of times more power.",
+    "url": "/the-scale-of-ai-vs-humanity/",
+    "meta": "dhruvbarochiya.com",
+    "tags": [
+      "ai",
+      "systems",
+      "interactive",
+      "compute"
+    ]
+  },
+  {
     "id": "substack-join-my-chat",
     "when": "2023",
     "badge": "Substack",

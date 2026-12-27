@@ -1080,6 +1080,12 @@ async function build() {
     });
   });
 
+  // Preserve standalone zero-framework interactive routes under public/
+  const interactiveSrc = path.join(ROOT, 'src', 'interactive');
+  if (fs.existsSync(interactiveSrc)) {
+    fs.cpSync(interactiveSrc, OUT_DIR, { recursive: true });
+  }
+
   const elapsed = Date.now() - t0;
   console.log(
     `Built ${posts.length} posts, ${builds.length} builds, About, RSS & sitemap into public/ in ${elapsed}ms` +

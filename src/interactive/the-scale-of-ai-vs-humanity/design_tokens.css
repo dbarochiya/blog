@@ -1,0 +1,183 @@
+/* ==========================================================================
+ * Nocturne Ruler — Canonical Design Tokens
+ * Extracted verbatim from:
+ *   /Users/dhruvbarochiya/.gemini/antigravity/worktrees/blog/audit_project_codebase/src/assets/styles.css
+ * (Production state aligned to design_language.md, commit 77e8172)
+ *
+ * Themes:
+ *   - Default: Night (deep obsidian canvas, emerald accent)
+ *   - Alternate: Day (warm architectural stone, deep emerald accent)
+ * Zero external webfonts required; system stacks + tabular-nums mono.
+ * ========================================================================== */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+/* --------------------------------------------------------------------------
+ * Night Mode — Default (html[data-theme="night"], color-scheme: dark)
+ * -------------------------------------------------------------------------- */
+:root,
+html[data-theme="night"] {
+  /* Surfaces & Elevation */
+  --bg: #090a0e;                          /* Deep obsidian (never pure #000) */
+  --surface: rgba(255, 255, 255, 0.032);  /* Quiet control fills, callouts */
+  --surface-hover: rgba(255, 255, 255, 0.042);
+  --control-shadow: none;                 /* Flat elevation in Night mode */
+  --bar-bg: rgba(9, 10, 14, 0.86);        /* Sticky topbar glass fill */
+
+  /* Typography Ink Hierarchy (WCAG 2.1 on #090a0e) */
+  --text: #ffffff;                        /* 19.79:1 — Primary titles */
+  --text-soft: #f4f4f5;                   /* 18.00:1 — Sub-headers, wordmarks */
+  --body: #d4d4d8;                        /* 13.39:1 — Long-form prose */
+  --muted: #a1a1aa;                       /*  7.72:1 — Summaries, secondary nav */
+  --faint: #8b8b96;                       /*  5.87:1 — Dates, metadata, AA pass */
+
+  /* Hairline Rules */
+  --rule: rgba(255, 255, 255, 0.11);      /* Section dividers, control borders */
+  --rule-soft: rgba(255, 255, 255, 0.075);/* Stream / table row hairlines */
+
+  /* Primary Accent (Emerald) */
+  --accent: #34d399;                      /* 10.29:1 on #090a0e */
+  --accent-text: #34d399;                 /* 10.29:1 on #090a0e */
+  --accent-ink: #090a0e;                  /* 10.29:1 on #34d399 (AAA) */
+  --accent-glow: rgba(52, 211, 153, 0.34);
+
+  /* Ruler Ticks */
+  --tick-base: rgba(255, 255, 255, 0.20);
+  --tick-near: rgba(52, 211, 153, 0.52);
+
+  /* Secondary / Warning / External Accent (Amber) */
+  --amber: #fbbf24;                       /* 11.85:1 on #090a0e */
+
+  /* Ambient Pointer Radial Lighting */
+  --shade-a: rgba(52, 211, 153, 0.095);
+  --shade-b: rgba(56, 189, 248, 0.045);
+
+  /* Code & Snippet Islands */
+  --code-bg: #07090d;
+  --code-head: rgba(255, 255, 255, 0.04);
+  --code-text: #e5e7eb;                   /* 16.09:1 on #07090d */
+  --snip-text: #a7f3d0;                   /* 15.54:1 on #07090d */
+
+  /* Data / Canvas Plot Series */
+  --plot-ghost: rgba(52, 211, 153, 0.24);
+  --plot-line: rgba(52, 211, 153, 0.94);  /* Primary series: emerald */
+  --plot-alt: rgba(56, 189, 248, 0.72);   /* Secondary series: sky-cyan (#38bdf8, 9.24:1 solid) */
+  --plot-warm: rgba(251, 191, 36, 0.70);  /* Tertiary series: amber (#fbbf24, 11.85:1 solid) */
+  --plot-axis: rgba(255, 255, 255, 0.11);
+  --plot-ring: rgba(255, 255, 255, 0.08);
+
+  /* Focus States */
+  --focus-ring: rgba(52, 211, 153, 0.55);
+  --focus-halo: rgba(52, 211, 153, 0.14);
+
+  /* Syntax Highlighting (always on dark --code-bg) */
+  --tk-c: #7c8594;                        /* Comment (italic), 5.35:1 on #07090d */
+  --tk-s: #6ee7b7;                        /* String, 13.07:1 */
+  --tk-k: #7dd3fc;                        /* Keyword/flag, 11.95:1 */
+  --tk-p: #fbbf24;                        /* Prompt/property, 11.94:1 */
+  --tk-n: #c4b5fd;                        /* Number/var, 10.79:1 */
+
+  /* Solid Chart Series Aliases (derived strictly from Nocturne Ruler hues) */
+  --series-bio: #34d399;                  /* Primary emerald (matches --accent) */
+  --series-ai: #38bdf8;                   /* Sky-cyan (matches --plot-alt solid) */
+  --series-humanity: #fbbf24;             /* Amber (matches --amber / --plot-warm solid) */
+  --series-physics: #c4b5fd;              /* Violet (matches --tk-n) */
+
+  /* Typography Stacks */
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+  --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, monospace;
+
+  /* Layout Metrics */
+  --container-max: 980px;
+  --article-max: 720px;
+  --rail-width: 256px;
+  --rail-gap: 44px;
+
+  /* Radii */
+  --radius-sm: 5px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+  --radius-pill: 999px;
+
+  /* Motion Curves */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring-pill: cubic-bezier(0.34, 1.32, 0.64, 1);
+  --ease-spring-pop: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  color-scheme: dark;
+}
+
+/* --------------------------------------------------------------------------
+ * Day Mode — High-Contrast Architectural Stone (html[data-theme="day"])
+ * -------------------------------------------------------------------------- */
+html[data-theme="day"] {
+  --bg: #f6f6f2;                          /* Warm stone (never blinding #fff) */
+  --surface: #ffffff;
+  --surface-hover: rgba(9, 10, 14, 0.04);
+  --control-shadow: 0 1px 3px rgba(9, 10, 14, 0.065), 0 1px 1px rgba(9, 10, 14, 0.04);
+  --bar-bg: rgba(246, 246, 242, 0.90);
+
+  --text: #090a0e;                        /* 18.26:1 on #f6f6f2 */
+  --text-soft: #111317;                   /* 17.16:1 on #f6f6f2 */
+  --body: #27272a;                        /* 13.75:1 on #f6f6f2 */
+  --muted: #52525b;                       /*  7.13:1 on #f6f6f2 */
+  --faint: #686872;                       /*  5.09:1 on #f6f6f2 (AA pass) */
+
+  --rule: rgba(9, 10, 14, 0.14);
+  --rule-soft: rgba(9, 10, 14, 0.09);
+
+  --accent: #047857;                      /*  5.06:1 on #f6f6f2 */
+  --accent-text: #047857;                 /*  5.06:1 on #f6f6f2 */
+  --accent-ink: #ffffff;                  /*  5.48:1 on #047857 (AA pass) */
+  --accent-glow: rgba(4, 120, 87, 0.30);
+
+  --tick-base: rgba(9, 10, 14, 0.22);
+  --tick-near: rgba(5, 150, 105, 0.58);
+
+  --amber: #c2410c;                       /*  4.78:1 on #f6f6f2 (AA pass) */
+
+  --shade-a: rgba(16, 185, 129, 0.105);
+  --shade-b: rgba(255, 255, 255, 0.80);
+
+  /* Dark code island stays dark in Day mode */
+  --code-bg: #11141a;
+  --code-head: rgba(255, 255, 255, 0.06);
+  --code-text: #f3f4f6;                   /* 16.76:1 on #11141a */
+  --snip-text: #6ee7b7;                   /* 12.10:1 on #11141a */
+
+  --plot-ghost: rgba(5, 150, 105, 0.24);
+  --plot-line: #047857;                   /*  5.06:1 on #f6f6f2 */
+  --plot-alt: rgba(2, 132, 199, 0.72);    /* Solid #0284c7 (3.78:1 non-text AA UI pass) */
+  --plot-warm: rgba(194, 65, 12, 0.68);   /* Solid #c2410c (4.78:1) */
+  --plot-axis: rgba(9, 10, 14, 0.13);
+  --plot-ring: rgba(9, 10, 14, 0.09);
+
+  --focus-ring: rgba(5, 150, 105, 0.5);
+  --focus-halo: rgba(5, 150, 105, 0.14);
+
+  /* Derived Day-safe chart series hues */
+  --series-bio: #047857;
+  --series-ai: #0284c7;
+  --series-humanity: #c2410c;
+  --series-physics: #6d28d9;              /* Darker violet for light-stone legibility */
+
+  color-scheme: light;
+}
+
+/* Note: To preserve Day/Night parity, apply data-theme before first paint:
+ *   var s = localStorage.getItem('theme');
+ *   var t = (s==='day'||s==='night') ? s
+ *     : (matchMedia('(prefers-color-scheme: light)').matches ? 'day' : 'night');
+ *   document.documentElement.dataset.theme = t;
+ */
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .pulse-dot { animation: none; }
+  .nr-row, .nr-pill-glider, .nr-tick, .nr-acc, .nr-arrow {
+    transition: none !important;
+  }
+}

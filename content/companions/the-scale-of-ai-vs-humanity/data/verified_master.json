@@ -1,0 +1,3174 @@
+{
+  "metadata": {
+    "schema_version": "1.0.0",
+    "title": "Silicon vs. Biology vs. Physics — Verified Master Quantitative Dataset (Late 2026)",
+    "generated_by": "verifier (master_verify.py)",
+    "baseline_date": "2026-12",
+    "population_baseline_note": "Primary humanity scaling uses 8.2B (prompt baseline, ~2025); UN WPP 2024 mid-2026 is 8.30B (+1.22%) and included in full sensitivity block.",
+    "source_files_read_only": [
+      "/Users/dhruvbarochiya/.gemini/antigravity/scratch/ai-vs-bio-article/data/compute_verified.json",
+      "/Users/dhruvbarochiya/.gemini/antigravity/scratch/ai-vs-bio-article/data/storage_net_verified.json"
+    ],
+    "assertions_passed": true,
+    "confidence_legend": {
+      "official": "Manufacturer datasheet, standards body (JEDEC, UCIe), IEA/UN/IDC/EI/Ember/TeleGeography/NICT official release",
+      "peer-reviewed": "Published in peer-reviewed scientific journal (Nature, Science, PNAS, Neuron, Neural Computation, eLife, PLOS Biology, J Comp Neurol)",
+      "derived-exact": "Deterministic math from CODATA exact SI constants or verified raw inputs",
+      "third-party-est": "Analyst, academic teardown, or engineering estimate where vendor omits parameter",
+      "projected-range": "Industry/academic roadmap forecast for 2026-2050"
+    }
+  },
+  "physical_constants_and_limits": {
+    "kB_J_K": 1.380649e-23,
+    "h_J_s": 6.62607015e-34,
+    "hbar_J_s": 1.0545718176461565e-34,
+    "c_m_s": 299792458.0,
+    "NA_mol": 6.02214076e+23,
+    "T_room_K": 300.0,
+    "T_body_K": 310.15,
+    "Landauer_300K_J_bit": 2.870978885078724e-21,
+    "Landauer_300K_zJ": 2.871,
+    "Landauer_300K_ops_s_W": 3.4831325482652566e+20,
+    "Landauer_310K_J_bit": 2.9681136706905537e-21,
+    "Landauer_310K_zJ": 2.968,
+    "Landauer_310K_ops_s_20W": 6.738e+21,
+    "ATP_50kJ_mol_J": 8.302695335869234e-20,
+    "ATP_zJ": 83.03,
+    "ATP_x_Landauer_310K": 27.97,
+    "photon_1550nm_J": 1.2815779723541474e-19,
+    "photon_1550nm_aJ": 0.1282,
+    "photon_1550nm_x_Landauer_300K": 44.64,
+    "photon_1p6Tbps_1ph_bit_uW": 0.2051,
+    "bremermann_classic_c2_h_bits_s_kg": 1.356e+50,
+    "bremermann_shannon_c2_h_ln2_bits_s_kg": 1.957e+50,
+    "bremermann_1p4kg_classic_bits_s": 1.899e+50,
+    "bremermann_1p4kg_shannon_bits_s": 2.74e+50,
+    "margolus_levitin_ops_s_J": 6.037e+33,
+    "margolus_levitin_20J_ops_s": 1.207e+35,
+    "bekenstein_1p4kg_7cm_bits": 2.525e+42,
+    "quantum_comms_theorems": {
+      "holevo_bound": "Unentangled 1 qubit carries <=1 classical bit (accessible info <= S(rho) - sum p_i S(rho_i)).",
+      "superdense_coding": "With pre-shared entanglement, 1 transmitted qubit carries 2 classical bits (2x Holevo); still bounded by c because the physical qubit must traverse space.",
+      "no_communication_theorem": "Entanglement alone permits zero faster-than-light classical signaling; local reduced density matrices are invariant under distant unitary/measurement operations.",
+      "confidence": "peer-reviewed"
+    }
+  },
+  "global_civilization_anchors": {
+    "world_pop_un_wpp_2024": {
+      "un_wpp_2024_mid_2024_B": 8.16,
+      "un_wpp_2024_mid_2025_B": 8.23,
+      "un_wpp_2024_mid_2026_B": 8.3,
+      "prompt_baseline_B": 8.2,
+      "note": "Use 8.2B (late 2024/2025) or 8.3B (mid/late 2026); only 1.2% difference. Flag explicitly in master_verify.py so all 8.2B/8.3B scaling stays internally consistent.",
+      "source": "UN World Population Prospects 2024 Revision",
+      "source_url": "https://population.un.org/wpp/",
+      "confidence": "official"
+    },
+    "electricity_2025_gen_TWh_Ember": 31779.0,
+    "electricity_2025_gen_TW_avg": 3.628,
+    "electricity_2025_dem_TWh_IEA": 28400.0,
+    "electricity_2025_dem_TW_avg": 3.242,
+    "electricity_2026_proj_dem_TWh_IEA": [
+      29300,
+      30700
+    ],
+    "primary_energy_EI_2025_EJ_approx": 602.0,
+    "primary_energy_EI_2025_TW_8760h": 19.09,
+    "primary_energy_EI_2025_TW_julian": 19.076,
+    "primary_energy_IEA_TES_EJ": 650,
+    "primary_energy_IEA_TES_TW": 20.61,
+    "data_centers_IEA": {
+      "2024_TWh": 415,
+      "2024_avg_GW": 47.4,
+      "2024_share_pct": 1.5,
+      "2025_TWh": 485,
+      "2025_avg_GW": 55.4,
+      "2026_est_TWh": [
+        530,
+        565
+      ],
+      "2026_est_avg_GW": [
+        60.5,
+        64.5
+      ],
+      "2026_nameplate_GW_note": "~132 GW peak/provisioned capacity (~2× avg continuous draw)",
+      "2030_base_TWh": 945,
+      "2030_base_avg_GW": 107.9
+    },
+    "macro_100k_b200_cluster": {
+      "gb200_nvl72_120_132kw_it_MW": [
+        166.7,
+        183.3
+      ],
+      "dc_MW_pue115": [
+        191.7,
+        210.8
+      ],
+      "human_brains_equiv_M": [
+        9.58,
+        10.54
+      ]
+    },
+    "earth_sunlight_and_solar": {
+      "toa_sunlight_TW": 173549.0,
+      "surface_sunlight_TW": 120000.0,
+      "utility_solar_nameplate_W_m2": [
+        24.7,
+        49.4
+      ],
+      "utility_solar_cf_avg_W_m2": {
+        "low": 4.9,
+        "mid": 7.0,
+        "high": 12.4
+      }
+    },
+    "earth_biosphere_dna_landenmark_2015": {
+      "total_bp": 5.3e+37,
+      "total_ZB": 1.325e+16,
+      "mass_metric_tonnes_dsdna": 57200000000.0,
+      "mass_warning": "57 BILLION metric tons (NOT million!)"
+    },
+    "idc_datasphere_vs_storagesphere": {
+      "created_2025_ZB": 218.4,
+      "created_2026_ZB": 274.4,
+      "created_2030_forecast_ZB": 718.5,
+      "installed_persistent_storagesphere_mid2020s_ZB": 13.0,
+      "installed_2030_forecast_ZB": 26.0,
+      "audit_note": "CRITICAL DISTINCTION: Created DataSphere (~274 ZB/yr in 2026, mostly ephemeral) is ~21x larger than persistent installed StorageSphere (~13 ZB). Never confuse created data with stored data!",
+      "source": "IDC Global DataSphere & StorageSphere Forecasts (2025-2026)",
+      "source_url": "https://www.idc.com/",
+      "confidence": "official"
+    },
+    "internet_bandwidth_and_traffic": {
+      "telegeography_intl_bandwidth_Tbps": 2259,
+      "telegeography_cagr_pct": 23,
+      "itu_fixed_broadband_traffic_ZB_per_yr": 7.3,
+      "source": "TeleGeography Global Internet Geography (2026); ITU Facts and Figures",
+      "source_url": "https://blog.telegeography.com/",
+      "confidence": "official"
+    },
+    "reference_areas_km2": {
+      "vatican_city": 0.49,
+      "monaco": 2.02,
+      "manhattan": 59.1,
+      "singapore": 735.0,
+      "nyc": 783.8,
+      "hong_kong": 1114.0,
+      "luxembourg": 2586.0,
+      "rhode_island": 4001.0,
+      "switzerland": 41285.0,
+      "uk": 242495.0,
+      "california": 423970.0,
+      "france_metro": 551695.0,
+      "sahara_desert": 9200000.0,
+      "earth_land_excl_antarctica": 135000000.0
+    },
+    "olympic_pool_m3": 2500.0,
+    "light_year_km": 9460730472580.8
+  },
+  "chip_compute_matrix_2026": [
+    {
+      "peak_ops_s": 989400000000000.0,
+      "power_W": 700,
+      "vol_cm3": 8.0,
+      "peak_TOP_per_J": 1.413,
+      "peak_fJ_per_op": 707.5,
+      "peak_x_Landauer_300K": 246400000.0,
+      "eff_TOP_per_J": 0.419,
+      "eff_fJ_per_op": 2387.81,
+      "eff_x_Landauer_300K": 831700000.0,
+      "compute_density_OP_s_cm3": 123700000000000.0,
+      "power_density_W_cm3": 87.5,
+      "gap_eff_vs_brain_1e15": 119.39,
+      "gap_eff_vs_brain_1e16": 1193.91,
+      "gap_eff_vs_brain_1e17": 11939.05,
+      "name": "H100 SXM5 (BF16 dense)",
+      "mfu": 0.4,
+      "sys_overhead_mult": 1.35,
+      "confidence": "official",
+      "note": "deployed 2022"
+    },
+    {
+      "peak_ops_s": 1978900000000000.0,
+      "power_W": 700,
+      "vol_cm3": 8.0,
+      "peak_TOP_per_J": 2.827,
+      "peak_fJ_per_op": 353.73,
+      "peak_x_Landauer_300K": 123200000.0,
+      "eff_TOP_per_J": 0.838,
+      "eff_fJ_per_op": 1193.85,
+      "eff_x_Landauer_300K": 415800000.0,
+      "compute_density_OP_s_cm3": 247400000000000.0,
+      "power_density_W_cm3": 87.5,
+      "gap_eff_vs_brain_1e15": 59.69,
+      "gap_eff_vs_brain_1e16": 596.92,
+      "gap_eff_vs_brain_1e17": 5969.23,
+      "name": "H100 SXM5 (FP8 dense)",
+      "mfu": 0.4,
+      "sys_overhead_mult": 1.35,
+      "confidence": "official",
+      "note": "deployed 2022"
+    },
+    {
+      "peak_ops_s": 2250000000000000.0,
+      "power_W": 1000,
+      "vol_cm3": 16.0,
+      "peak_TOP_per_J": 2.25,
+      "peak_fJ_per_op": 444.44,
+      "peak_x_Landauer_300K": 154800000.0,
+      "eff_TOP_per_J": 0.667,
+      "eff_fJ_per_op": 1500.0,
+      "eff_x_Landauer_300K": 522500000.0,
+      "compute_density_OP_s_cm3": 140600000000000.0,
+      "power_density_W_cm3": 62.5,
+      "gap_eff_vs_brain_1e15": 75.0,
+      "gap_eff_vs_brain_1e16": 750.0,
+      "gap_eff_vs_brain_1e17": 7500.0,
+      "name": "B200 SXM (BF16 dense)",
+      "mfu": 0.4,
+      "sys_overhead_mult": 1.35,
+      "confidence": "official",
+      "note": "deployed 2024/25"
+    },
+    {
+      "peak_ops_s": 4500000000000000.0,
+      "power_W": 1000,
+      "vol_cm3": 16.0,
+      "peak_TOP_per_J": 4.5,
+      "peak_fJ_per_op": 222.22,
+      "peak_x_Landauer_300K": 77400000.0,
+      "eff_TOP_per_J": 1.333,
+      "eff_fJ_per_op": 750.0,
+      "eff_x_Landauer_300K": 261200000.0,
+      "compute_density_OP_s_cm3": 281200000000000.0,
+      "power_density_W_cm3": 62.5,
+      "gap_eff_vs_brain_1e15": 37.5,
+      "gap_eff_vs_brain_1e16": 375.0,
+      "gap_eff_vs_brain_1e17": 3750.0,
+      "name": "B200 SXM (FP8 dense)",
+      "mfu": 0.4,
+      "sys_overhead_mult": 1.35,
+      "confidence": "official",
+      "note": "deployed 2024/25"
+    },
+    {
+      "peak_ops_s": 9000000000000000.0,
+      "power_W": 1000,
+      "vol_cm3": 16.0,
+      "peak_TOP_per_J": 9.0,
+      "peak_fJ_per_op": 111.11,
+      "peak_x_Landauer_300K": 38700000.0,
+      "eff_TOP_per_J": 2.667,
+      "eff_fJ_per_op": 375.0,
+      "eff_x_Landauer_300K": 130600000.0,
+      "compute_density_OP_s_cm3": 562500000000000.0,
+      "power_density_W_cm3": 62.5,
+      "gap_eff_vs_brain_1e15": 18.75,
+      "gap_eff_vs_brain_1e16": 187.5,
+      "gap_eff_vs_brain_1e17": 1875.0,
+      "name": "B200 SXM (FP4 dense)",
+      "mfu": 0.4,
+      "sys_overhead_mult": 1.35,
+      "confidence": "official",
+      "note": "deployed 2024/25"
+    },
+    {
+      "peak_ops_s": 7.2e+17,
+      "power_W": 120000,
+      "vol_cm3": 1433000.0,
+      "peak_TOP_per_J": 6.0,
+      "peak_fJ_per_op": 166.67,
+      "peak_x_Landauer_300K": 58050000.0,
+      "eff_TOP_per_J": 2.087,
+      "eff_fJ_per_op": 479.17,
+      "eff_x_Landauer_300K": 166900000.0,
+      "compute_density_OP_s_cm3": 502400000000.0,
+      "power_density_W_cm3": 0.084,
+      "gap_eff_vs_brain_1e15": 23.96,
+      "gap_eff_vs_brain_1e16": 239.58,
+      "gap_eff_vs_brain_1e17": 2395.83,
+      "name": "GB200 NVL72 rack (FP4 dense, 120 kW)",
+      "mfu": 0.4,
+      "sys_overhead_mult": 1.15,
+      "confidence": "official",
+      "note": "PUE 1.15 on rack power"
+    },
+    {
+      "peak_ops_s": 7.2e+17,
+      "power_W": 132000,
+      "vol_cm3": 1433000.0,
+      "peak_TOP_per_J": 5.455,
+      "peak_fJ_per_op": 183.33,
+      "peak_x_Landauer_300K": 63860000.0,
+      "eff_TOP_per_J": 1.897,
+      "eff_fJ_per_op": 527.08,
+      "eff_x_Landauer_300K": 183600000.0,
+      "compute_density_OP_s_cm3": 502400000000.0,
+      "power_density_W_cm3": 0.092,
+      "gap_eff_vs_brain_1e15": 26.35,
+      "gap_eff_vs_brain_1e16": 263.54,
+      "gap_eff_vs_brain_1e17": 2635.42,
+      "name": "GB200 NVL72 rack (FP4 dense, 132 kW)",
+      "mfu": 0.4,
+      "sys_overhead_mult": 1.15,
+      "confidence": "official",
+      "note": "PUE 1.15 Max-P OEM"
+    },
+    {
+      "peak_ops_s": 918000000000000.0,
+      "power_W": 350,
+      "vol_cm3": 6.0,
+      "peak_TOP_per_J": 2.623,
+      "peak_fJ_per_op": 381.26,
+      "peak_x_Landauer_300K": 132800000.0,
+      "eff_TOP_per_J": 0.777,
+      "eff_fJ_per_op": 1286.76,
+      "eff_x_Landauer_300K": 448200000.0,
+      "compute_density_OP_s_cm3": 153000000000000.0,
+      "power_density_W_cm3": 58.333,
+      "gap_eff_vs_brain_1e15": 64.34,
+      "gap_eff_vs_brain_1e16": 643.38,
+      "gap_eff_vs_brain_1e17": 6433.82,
+      "name": "TPU v6e Trillium (BF16 dense, ~350 W est.)",
+      "mfu": 0.4,
+      "sys_overhead_mult": 1.35,
+      "confidence": "third-party-est",
+      "note": "TDP est."
+    },
+    {
+      "peak_ops_s": 2307000000000000.0,
+      "power_W": 800,
+      "vol_cm3": 10.0,
+      "peak_TOP_per_J": 2.884,
+      "peak_fJ_per_op": 346.77,
+      "peak_x_Landauer_300K": 120800000.0,
+      "eff_TOP_per_J": 0.854,
+      "eff_fJ_per_op": 1170.35,
+      "eff_x_Landauer_300K": 407600000.0,
+      "compute_density_OP_s_cm3": 230700000000000.0,
+      "power_density_W_cm3": 80.0,
+      "gap_eff_vs_brain_1e15": 58.52,
+      "gap_eff_vs_brain_1e16": 585.18,
+      "gap_eff_vs_brain_1e17": 5851.76,
+      "name": "TPU v7 Ironwood (BF16 dense, 600–960 W est.)",
+      "mfu": 0.4,
+      "sys_overhead_mult": 1.35,
+      "confidence": "third-party-est",
+      "note": "official FLOPs; TDP est."
+    },
+    {
+      "peak_ops_s": 4614000000000000.0,
+      "power_W": 600,
+      "vol_cm3": 10.0,
+      "peak_TOP_per_J": 7.69,
+      "peak_fJ_per_op": 130.04,
+      "peak_x_Landauer_300K": 45290000.0,
+      "eff_TOP_per_J": 2.279,
+      "eff_fJ_per_op": 438.88,
+      "eff_x_Landauer_300K": 152900000.0,
+      "compute_density_OP_s_cm3": 461400000000000.0,
+      "power_density_W_cm3": 60.0,
+      "gap_eff_vs_brain_1e15": 21.94,
+      "gap_eff_vs_brain_1e16": 219.44,
+      "gap_eff_vs_brain_1e17": 2194.41,
+      "name": "TPU v7 Ironwood (FP8 dense, 600 W low TDP)",
+      "mfu": 0.4,
+      "sys_overhead_mult": 1.35,
+      "confidence": "third-party-est",
+      "note": "official FLOPs; low TDP est."
+    },
+    {
+      "peak_ops_s": 4614000000000000.0,
+      "power_W": 800,
+      "vol_cm3": 10.0,
+      "peak_TOP_per_J": 5.768,
+      "peak_fJ_per_op": 173.39,
+      "peak_x_Landauer_300K": 60390000.0,
+      "eff_TOP_per_J": 1.709,
+      "eff_fJ_per_op": 585.18,
+      "eff_x_Landauer_300K": 203800000.0,
+      "compute_density_OP_s_cm3": 461400000000000.0,
+      "power_density_W_cm3": 80.0,
+      "gap_eff_vs_brain_1e15": 29.26,
+      "gap_eff_vs_brain_1e16": 292.59,
+      "gap_eff_vs_brain_1e17": 2925.88,
+      "name": "TPU v7 Ironwood (FP8 dense, 800 W mid TDP)",
+      "mfu": 0.4,
+      "sys_overhead_mult": 1.35,
+      "confidence": "third-party-est",
+      "note": "official FLOPs; mid TDP est."
+    },
+    {
+      "peak_ops_s": 4614000000000000.0,
+      "power_W": 960,
+      "vol_cm3": 10.0,
+      "peak_TOP_per_J": 4.806,
+      "peak_fJ_per_op": 208.06,
+      "peak_x_Landauer_300K": 72470000.0,
+      "eff_TOP_per_J": 1.424,
+      "eff_fJ_per_op": 702.21,
+      "eff_x_Landauer_300K": 244600000.0,
+      "compute_density_OP_s_cm3": 461400000000000.0,
+      "power_density_W_cm3": 96.0,
+      "gap_eff_vs_brain_1e15": 35.11,
+      "gap_eff_vs_brain_1e16": 351.11,
+      "gap_eff_vs_brain_1e17": 3511.05,
+      "name": "TPU v7 Ironwood (FP8 dense, 960 W high TDP)",
+      "mfu": 0.4,
+      "sys_overhead_mult": 1.35,
+      "confidence": "third-party-est",
+      "note": "official FLOPs; high TDP est."
+    },
+    {
+      "peak_ops_s": 4614000000000000.0,
+      "power_W": 1085.07,
+      "vol_cm3": 10.0,
+      "peak_TOP_per_J": 4.252,
+      "peak_fJ_per_op": 235.17,
+      "peak_x_Landauer_300K": 81910000.0,
+      "eff_TOP_per_J": 1.479,
+      "eff_fJ_per_op": 676.11,
+      "eff_x_Landauer_300K": 235500000.0,
+      "compute_density_OP_s_cm3": 461400000000000.0,
+      "power_density_W_cm3": 108.507,
+      "gap_eff_vs_brain_1e15": 33.81,
+      "gap_eff_vs_brain_1e16": 338.06,
+      "gap_eff_vs_brain_1e17": 3380.56,
+      "name": "TPU v7 Superpod (FP8, 1,085 W/chip sys)",
+      "mfu": 0.4,
+      "sys_overhead_mult": 1.15,
+      "confidence": "third-party-est",
+      "note": "9,216 chips ~10 MW IT + PUE 1.15"
+    },
+    {
+      "peak_ops_s": 5033200000000000.0,
+      "power_W": 1400,
+      "vol_cm3": 16.0,
+      "peak_TOP_per_J": 3.595,
+      "peak_fJ_per_op": 278.15,
+      "peak_x_Landauer_300K": 96880000.0,
+      "eff_TOP_per_J": 1.065,
+      "eff_fJ_per_op": 938.77,
+      "eff_x_Landauer_300K": 327000000.0,
+      "compute_density_OP_s_cm3": 314600000000000.0,
+      "power_density_W_cm3": 87.5,
+      "gap_eff_vs_brain_1e15": 46.94,
+      "gap_eff_vs_brain_1e16": 469.38,
+      "gap_eff_vs_brain_1e17": 4693.83,
+      "name": "AMD MI355X (FP8 dense)",
+      "mfu": 0.4,
+      "sys_overhead_mult": 1.35,
+      "confidence": "official",
+      "note": "CDNA 4 official"
+    },
+    {
+      "peak_ops_s": 1.00663e+16,
+      "power_W": 1400,
+      "vol_cm3": 16.0,
+      "peak_TOP_per_J": 7.19,
+      "peak_fJ_per_op": 139.08,
+      "peak_x_Landauer_300K": 48440000.0,
+      "eff_TOP_per_J": 2.13,
+      "eff_fJ_per_op": 469.39,
+      "eff_x_Landauer_300K": 163500000.0,
+      "compute_density_OP_s_cm3": 629100000000000.0,
+      "power_density_W_cm3": 87.5,
+      "gap_eff_vs_brain_1e15": 23.47,
+      "gap_eff_vs_brain_1e16": 234.69,
+      "gap_eff_vs_brain_1e17": 2346.94,
+      "name": "AMD MI355X (MXFP4 dense)",
+      "mfu": 0.4,
+      "sys_overhead_mult": 1.35,
+      "confidence": "official",
+      "note": "CDNA 4 official"
+    },
+    {
+      "peak_ops_s": 4.03e+16,
+      "power_W": 2500,
+      "vol_cm3": 24.0,
+      "peak_TOP_per_J": 16.12,
+      "peak_fJ_per_op": 62.03,
+      "peak_x_Landauer_300K": 21610000.0,
+      "eff_TOP_per_J": 4.776,
+      "eff_fJ_per_op": 209.37,
+      "eff_x_Landauer_300K": 72930000.0,
+      "compute_density_OP_s_cm3": 1679000000000000.0,
+      "power_density_W_cm3": 104.167,
+      "gap_eff_vs_brain_1e15": 10.47,
+      "gap_eff_vs_brain_1e16": 104.68,
+      "gap_eff_vs_brain_1e17": 1046.84,
+      "name": "AMD MI455X (MXFP4 dense)",
+      "mfu": 0.4,
+      "sys_overhead_mult": 1.35,
+      "confidence": "official",
+      "note": "CDNA 5, 432 GB HBM4"
+    },
+    {
+      "peak_ops_s": 2.9016e+18,
+      "power_W": 256000,
+      "vol_cm3": null,
+      "peak_TOP_per_J": 11.334,
+      "peak_fJ_per_op": 88.23,
+      "peak_x_Landauer_300K": 30730000.0,
+      "eff_TOP_per_J": 3.942,
+      "eff_fJ_per_op": 253.65,
+      "eff_x_Landauer_300K": 88350000.0,
+      "compute_density_OP_s_cm3": null,
+      "power_density_W_cm3": null,
+      "gap_eff_vs_brain_1e15": 12.68,
+      "gap_eff_vs_brain_1e16": 126.83,
+      "gap_eff_vs_brain_1e17": 1268.27,
+      "name": "AMD Helios rack (FP4, 256 kW AC)",
+      "mfu": 0.4,
+      "sys_overhead_mult": 1.15,
+      "confidence": "official",
+      "note": "72x MI455X, PUE 1.15"
+    },
+    {
+      "peak_ops_s": 1.75e+16,
+      "power_W": 2050,
+      "vol_cm3": 20.0,
+      "peak_TOP_per_J": 8.537,
+      "peak_fJ_per_op": 117.14,
+      "peak_x_Landauer_300K": 40800000.0,
+      "eff_TOP_per_J": 2.529,
+      "eff_fJ_per_op": 395.36,
+      "eff_x_Landauer_300K": 137700000.0,
+      "compute_density_OP_s_cm3": 875000000000000.0,
+      "power_density_W_cm3": 102.5,
+      "gap_eff_vs_brain_1e15": 19.77,
+      "gap_eff_vs_brain_1e16": 197.68,
+      "gap_eff_vs_brain_1e17": 1976.79,
+      "name": "Rubin R100 (FP8 train, 2,050 W mid est.)",
+      "mfu": 0.4,
+      "sys_overhead_mult": 1.35,
+      "confidence": "third-party-est",
+      "note": "official FLOPs; TDP est."
+    },
+    {
+      "peak_ops_s": 3.5e+16,
+      "power_W": 1800,
+      "vol_cm3": 20.0,
+      "peak_TOP_per_J": 19.444,
+      "peak_fJ_per_op": 51.43,
+      "peak_x_Landauer_300K": 17910000.0,
+      "eff_TOP_per_J": 5.761,
+      "eff_fJ_per_op": 173.57,
+      "eff_x_Landauer_300K": 60460000.0,
+      "compute_density_OP_s_cm3": 1750000000000000.0,
+      "power_density_W_cm3": 90.0,
+      "gap_eff_vs_brain_1e15": 8.68,
+      "gap_eff_vs_brain_1e16": 86.79,
+      "gap_eff_vs_brain_1e17": 867.86,
+      "name": "Rubin R100 (NVFP4 train, 1,800 W Max-Q est.)",
+      "mfu": 0.4,
+      "sys_overhead_mult": 1.35,
+      "confidence": "third-party-est",
+      "note": "2x FP8 dense"
+    },
+    {
+      "peak_ops_s": 3.5e+16,
+      "power_W": 2300,
+      "vol_cm3": 20.0,
+      "peak_TOP_per_J": 15.217,
+      "peak_fJ_per_op": 65.71,
+      "peak_x_Landauer_300K": 22890000.0,
+      "eff_TOP_per_J": 4.509,
+      "eff_fJ_per_op": 221.79,
+      "eff_x_Landauer_300K": 77250000.0,
+      "compute_density_OP_s_cm3": 1750000000000000.0,
+      "power_density_W_cm3": 115.0,
+      "gap_eff_vs_brain_1e15": 11.09,
+      "gap_eff_vs_brain_1e16": 110.89,
+      "gap_eff_vs_brain_1e17": 1108.93,
+      "name": "Rubin R100 (NVFP4 train, 2,300 W Max-P est.)",
+      "mfu": 0.4,
+      "sys_overhead_mult": 1.35,
+      "confidence": "third-party-est",
+      "note": "2x FP8 dense"
+    },
+    {
+      "peak_ops_s": 5e+16,
+      "power_W": 1800,
+      "vol_cm3": 20.0,
+      "peak_TOP_per_J": 27.778,
+      "peak_fJ_per_op": 36.0,
+      "peak_x_Landauer_300K": 12540000.0,
+      "eff_TOP_per_J": 8.23,
+      "eff_fJ_per_op": 121.5,
+      "eff_x_Landauer_300K": 42320000.0,
+      "compute_density_OP_s_cm3": 2500000000000000.0,
+      "power_density_W_cm3": 90.0,
+      "gap_eff_vs_brain_1e15": 6.08,
+      "gap_eff_vs_brain_1e16": 60.75,
+      "gap_eff_vs_brain_1e17": 607.5,
+      "name": "Rubin R100 (NVFP4 inf, 1,800 W Max-Q est.)",
+      "mfu": 0.4,
+      "sys_overhead_mult": 1.35,
+      "confidence": "third-party-est",
+      "note": "1.43x train; sparsity footnote dispute"
+    },
+    {
+      "peak_ops_s": 2.52e+18,
+      "power_W": 227000,
+      "vol_cm3": null,
+      "peak_TOP_per_J": 11.101,
+      "peak_fJ_per_op": 90.08,
+      "peak_x_Landauer_300K": 31380000.0,
+      "eff_TOP_per_J": 3.861,
+      "eff_fJ_per_op": 258.98,
+      "eff_x_Landauer_300K": 90210000.0,
+      "compute_density_OP_s_cm3": null,
+      "power_density_W_cm3": null,
+      "gap_eff_vs_brain_1e15": 12.95,
+      "gap_eff_vs_brain_1e16": 129.49,
+      "gap_eff_vs_brain_1e17": 1294.89,
+      "name": "Vera Rubin NVL72 rack (NVFP4 train, 227 kW)",
+      "mfu": 0.4,
+      "sys_overhead_mult": 1.15,
+      "confidence": "official",
+      "note": "72x R100, PUE 1.15"
+    },
+    {
+      "peak_ops_s": 3.6e+18,
+      "power_W": 190000,
+      "vol_cm3": null,
+      "peak_TOP_per_J": 18.947,
+      "peak_fJ_per_op": 52.78,
+      "peak_x_Landauer_300K": 18380000.0,
+      "eff_TOP_per_J": 6.59,
+      "eff_fJ_per_op": 151.74,
+      "eff_x_Landauer_300K": 52850000.0,
+      "compute_density_OP_s_cm3": null,
+      "power_density_W_cm3": null,
+      "gap_eff_vs_brain_1e15": 7.59,
+      "gap_eff_vs_brain_1e16": 75.87,
+      "gap_eff_vs_brain_1e17": 758.68,
+      "name": "Vera Rubin NVL72 rack (NVFP4 inf, 190 kW)",
+      "mfu": 0.4,
+      "sys_overhead_mult": 1.15,
+      "confidence": "official",
+      "note": "Max-Q rack, PUE 1.15"
+    },
+    {
+      "peak_ops_s": 6.25e+16,
+      "power_W": 23000,
+      "vol_cm3": 70000,
+      "peak_TOP_per_J": 2.717,
+      "peak_fJ_per_op": 368.0,
+      "peak_x_Landauer_300K": 128200000.0,
+      "eff_TOP_per_J": 0.945,
+      "eff_fJ_per_op": 1058.0,
+      "eff_x_Landauer_300K": 368500000.0,
+      "compute_density_OP_s_cm3": 892900000000.0,
+      "power_density_W_cm3": 0.329,
+      "gap_eff_vs_brain_1e15": 52.9,
+      "gap_eff_vs_brain_1e16": 529.0,
+      "gap_eff_vs_brain_1e17": 5290.0,
+      "name": "Cerebras WSE-3 / CS-3 (FP16 dense est.)",
+      "mfu": 0.4,
+      "sys_overhead_mult": 1.15,
+      "confidence": "third-party-est",
+      "note": "15U chassis; 21 PB/s SRAM"
+    },
+    {
+      "peak_ops_s": 1.25e+17,
+      "power_W": 23000,
+      "vol_cm3": 70000,
+      "peak_TOP_per_J": 5.435,
+      "peak_fJ_per_op": 184.0,
+      "peak_x_Landauer_300K": 64090000.0,
+      "eff_TOP_per_J": 1.89,
+      "eff_fJ_per_op": 529.0,
+      "eff_x_Landauer_300K": 184300000.0,
+      "compute_density_OP_s_cm3": 1786000000000.0,
+      "power_density_W_cm3": 0.329,
+      "gap_eff_vs_brain_1e15": 26.45,
+      "gap_eff_vs_brain_1e16": 264.5,
+      "gap_eff_vs_brain_1e17": 2645.0,
+      "name": "Cerebras WSE-3 / CS-3 (FP16 sparse)",
+      "mfu": 0.4,
+      "sys_overhead_mult": 1.15,
+      "confidence": "official",
+      "note": "sparse peak; 15U chassis"
+    },
+    {
+      "peak_ops_s": 2e+16,
+      "power_W": 2600,
+      "vol_cm3": 100000,
+      "peak_TOP_per_J": 7.692,
+      "peak_fJ_per_op": 130.0,
+      "peak_x_Landauer_300K": 45280000.0,
+      "eff_TOP_per_J": 7.692,
+      "eff_fJ_per_op": 130.0,
+      "eff_x_Landauer_300K": 45280000.0,
+      "compute_density_OP_s_cm3": 200000000000.0,
+      "power_density_W_cm3": 0.026,
+      "gap_eff_vs_brain_1e15": 6.5,
+      "gap_eff_vs_brain_1e16": 65.0,
+      "gap_eff_vs_brain_1e17": 650.0,
+      "name": "Intel Hala Point (peak 20 POp/s sys)",
+      "mfu": 1.0,
+      "sys_overhead_mult": 1.0,
+      "confidence": "official",
+      "note": "6U chassis; >15 TOPS/W DNN at lower W"
+    },
+    {
+      "peak_ops_s": 1299000000000000.0,
+      "power_W": 500,
+      "vol_cm3": 10.0,
+      "peak_TOP_per_J": 2.598,
+      "peak_fJ_per_op": 384.91,
+      "peak_x_Landauer_300K": 134100000.0,
+      "eff_TOP_per_J": 0.77,
+      "eff_fJ_per_op": 1299.08,
+      "eff_x_Landauer_300K": 452500000.0,
+      "compute_density_OP_s_cm3": 129900000000000.0,
+      "power_density_W_cm3": 50.0,
+      "gap_eff_vs_brain_1e15": 64.95,
+      "gap_eff_vs_brain_1e16": 649.54,
+      "gap_eff_vs_brain_1e17": 6495.38,
+      "name": "AWS Trainium2 (FP8 dense, ~500 W est.)",
+      "mfu": 0.4,
+      "sys_overhead_mult": 1.35,
+      "confidence": "third-party-est",
+      "note": "TDP est."
+    },
+    {
+      "peak_ops_s": 2517000000000000.0,
+      "power_W": 700,
+      "vol_cm3": 12.0,
+      "peak_TOP_per_J": 3.596,
+      "peak_fJ_per_op": 278.11,
+      "peak_x_Landauer_300K": 96870000.0,
+      "eff_TOP_per_J": 1.065,
+      "eff_fJ_per_op": 938.62,
+      "eff_x_Landauer_300K": 326900000.0,
+      "compute_density_OP_s_cm3": 209800000000000.0,
+      "power_density_W_cm3": 58.333,
+      "gap_eff_vs_brain_1e15": 46.93,
+      "gap_eff_vs_brain_1e16": 469.31,
+      "gap_eff_vs_brain_1e17": 4693.09,
+      "name": "AWS Trainium3 (FP8/MXFP4 dense, ~700 W est.)",
+      "mfu": 0.4,
+      "sys_overhead_mult": 1.35,
+      "confidence": "third-party-est",
+      "note": "TDP est."
+    }
+  ],
+  "inference_and_agentic_efficiency": {
+    "models": [
+      {
+        "label": "Llama 3.1 405B (BF16)",
+        "total_params_b": 405.0,
+        "active_params_b": 405.0,
+        "bytes_per_param": 2.0,
+        "weight_footprint_gb": 810.0,
+        "min_b200_180gb_gpus": 5,
+        "mem_only_b1_j_tok_25pj": 162.0,
+        "mem_only_b1_j_tok_20_35pj_range": [
+          129.6,
+          226.8
+        ],
+        "compute_2n_j_tok_1pj": 0.81,
+        "wall_1b200_eq_b1_j_tok": 136.69,
+        "wall_min_gpu_realistic_60pct_bw_j_tok": 227.81,
+        "practical_batched_j_tok_range": [
+          5.0,
+          30.0
+        ]
+      },
+      {
+        "label": "Llama 3.1 405B (FP8)",
+        "total_params_b": 405.0,
+        "active_params_b": 405.0,
+        "bytes_per_param": 1.0,
+        "weight_footprint_gb": 405.0,
+        "min_b200_180gb_gpus": 3,
+        "mem_only_b1_j_tok_25pj": 81.0,
+        "mem_only_b1_j_tok_20_35pj_range": [
+          64.8,
+          113.4
+        ],
+        "compute_2n_j_tok_1pj": 0.81,
+        "wall_1b200_eq_b1_j_tok": 68.34,
+        "wall_min_gpu_realistic_60pct_bw_j_tok": 113.91,
+        "practical_batched_j_tok_range": [
+          3.0,
+          15.0
+        ]
+      },
+      {
+        "label": "DeepSeek-V3 (FP8 MoE)",
+        "total_params_b": 671.0,
+        "active_params_b": 37.0,
+        "bytes_per_param": 1.0,
+        "weight_footprint_gb": 671.0,
+        "min_b200_180gb_gpus": 4,
+        "mem_only_b1_j_tok_25pj": 7.4,
+        "mem_only_b1_j_tok_20_35pj_range": [
+          5.92,
+          10.36
+        ],
+        "compute_2n_j_tok_1pj": 0.074,
+        "wall_1b200_eq_b1_j_tok": 6.24,
+        "wall_min_gpu_realistic_60pct_bw_j_tok": 10.41,
+        "practical_batched_j_tok_range": [
+          0.3,
+          3.0
+        ]
+      },
+      {
+        "label": "DeepSeek-V3 (FP4 MoE)",
+        "total_params_b": 671.0,
+        "active_params_b": 37.0,
+        "bytes_per_param": 0.5,
+        "weight_footprint_gb": 335.5,
+        "min_b200_180gb_gpus": 2,
+        "mem_only_b1_j_tok_25pj": 3.7,
+        "mem_only_b1_j_tok_20_35pj_range": [
+          2.96,
+          5.18
+        ],
+        "compute_2n_j_tok_1pj": 0.074,
+        "wall_1b200_eq_b1_j_tok": 3.12,
+        "wall_min_gpu_realistic_60pct_bw_j_tok": 5.2,
+        "practical_batched_j_tok_range": [
+          0.1,
+          1.0
+        ]
+      },
+      {
+        "label": "Llama 3.1 8B (FP8)",
+        "total_params_b": 8.0,
+        "active_params_b": 8.0,
+        "bytes_per_param": 1.0,
+        "weight_footprint_gb": 8.0,
+        "min_b200_180gb_gpus": 1,
+        "mem_only_b1_j_tok_25pj": 1.6,
+        "mem_only_b1_j_tok_20_35pj_range": [
+          1.28,
+          2.24
+        ],
+        "compute_2n_j_tok_1pj": 0.016,
+        "wall_1b200_eq_b1_j_tok": 1.35,
+        "wall_min_gpu_realistic_60pct_bw_j_tok": 2.25,
+        "practical_batched_j_tok_range": [
+          0.05,
+          0.3
+        ]
+      }
+    ],
+    "human_speaking_reading_3_5_tok_s": {
+      "power_w": 20,
+      "tok_s_range": [
+        3,
+        5
+      ],
+      "j_per_tok_range": [
+        4.0,
+        6.67
+      ]
+    },
+    "human_conscious_thought_10_bps": {
+      "power_w": 20,
+      "bits_s": 10,
+      "j_per_bit": 2.0
+    },
+    "ml_energy_v3_empirical_summary": {
+      "gpu_only_range_j_tok": [
+        0.05,
+        20.0
+      ],
+      "note": "Across ML.ENERGY Leaderboard v3.0 / TokenPowerBench, GPU-only energy spans ~0.05 J/tok (small/batched) to >20 J/tok (large dense/reasoning low-batch). FP8 cuts 405B J/tok by ~30% vs BF16; B200 cuts median J/tok ~35-39% vs H100. Exact model-by-model numbers depend strongly on batch size & ITL SLA.",
+      "confidence": "peer-reviewed",
+      "sources": [
+        {
+          "label": "ML.ENERGY Leaderboard v3.0",
+          "url": "https://ml.energy/",
+          "confidence": "peer-reviewed"
+        },
+        {
+          "label": "TokenPowerBench (arXiv)",
+          "url": "https://arxiv.org/",
+          "confidence": "peer-reviewed"
+        }
+      ]
+    },
+    "agentic_reasoning_multiplier": {
+      "tokens_per_hard_query": [
+        10000,
+        50000
+      ],
+      "energy_at_0_3_to_3_j_tok_kj": [
+        3.0,
+        150.0
+      ],
+      "energy_wh": [
+        0.83,
+        41.67
+      ],
+      "equiv_human_brain_minutes_at_20w": [
+        2.5,
+        125.0
+      ]
+    }
+  },
+  "storage_comparison_matrix": [
+    {
+      "name": "SRAM (N3 macro, 50 µm die)",
+      "rho_V_b_cm3": 636000000000.0,
+      "rho_m_b_g": 273000000000.0,
+      "E_write_J": 2e-12,
+      "E_read_J": 1e-12,
+      "P_ret_W_b": 1e-10,
+      "life": "0 s (volatile)",
+      "ber": "~1e-15",
+      "fom_10yr_bits2_s_cm3_J": 6.36e+21,
+      "fom_1000yr_no_refresh": null
+    },
+    {
+      "name": "HBM3e (12-Hi 36 GB cube)",
+      "rho_V_b_cm3": 3310000000000.0,
+      "rho_m_b_g": 1000000000000.0,
+      "E_write_J": 2.5e-11,
+      "E_read_J": 2e-11,
+      "P_ret_W_b": 1.04e-11,
+      "life": "0 s (volatile)",
+      "ber": "~1e-15",
+      "fom_10yr_bits2_s_cm3_J": 3.18e+23,
+      "fom_1000yr_no_refresh": null
+    },
+    {
+      "name": "HBM4 (16-Hi 64 GB cube, est.)",
+      "rho_V_b_cm3": 5460000000000.0,
+      "rho_m_b_g": 1600000000000.0,
+      "E_write_J": 1.8e-11,
+      "E_read_J": 1.4e-11,
+      "P_ret_W_b": 8e-12,
+      "life": "0 s (volatile)",
+      "ber": "~1e-15",
+      "fom_10yr_bits2_s_cm3_J": 6.82e+23,
+      "fom_1000yr_no_refresh": null
+    },
+    {
+      "name": "DDR5 (32 Gb 50 µm die est.)",
+      "rho_V_b_cm3": 8310000000000.0,
+      "rho_m_b_g": 3570000000000.0,
+      "E_write_J": 1e-10,
+      "E_read_J": 1e-10,
+      "P_ret_W_b": 1.5e-11,
+      "life": "0 s (volatile)",
+      "ber": "~1e-15",
+      "fom_10yr_bits2_s_cm3_J": 5.54e+23,
+      "fom_1000yr_no_refresh": null
+    },
+    {
+      "name": "3D NAND BiCS8 2Tb QLC (bare die, 50 µm)",
+      "rho_V_b_cm3": 458000000000000.0,
+      "rho_m_b_g": 197000000000000.0,
+      "E_write_J": 5e-09,
+      "E_read_J": 2.5e-11,
+      "P_ret_W_b": 0.0,
+      "life": "JEDEC >=3 mo max-T; ~1–3 yr cycled QLC cool; ~5–10 yr fresh",
+      "ber": "1e-15–1e-17 UBER",
+      "fom_10yr_bits2_s_cm3_J": 2.89e+31,
+      "fom_1000yr_no_refresh": null
+    },
+    {
+      "name": "Enterprise SSD U.2 122.88 TB (D5-P5336)",
+      "rho_V_b_cm3": 9340000000000.0,
+      "rho_m_b_g": 6100000000000.0,
+      "E_write_J": 5e-09,
+      "E_read_J": 3e-11,
+      "P_ret_W_b": 5.09e-15,
+      "life": "~1–10 yr (cold) / powered",
+      "ber": "1e-17 UBER",
+      "fom_10yr_bits2_s_cm3_J": 1.83e+27,
+      "fom_1000yr_no_refresh": null
+    },
+    {
+      "name": "Enterprise SSD E3.L 245.76 TB (LC9)",
+      "rho_V_b_cm3": 10800000000000.0,
+      "rho_m_b_g": null,
+      "E_write_J": 5e-09,
+      "E_read_J": 3e-11,
+      "P_ret_W_b": 2.54e-15,
+      "life": "~1–10 yr",
+      "ber": "1e-17 UBER",
+      "fom_10yr_bits2_s_cm3_J": 4.24e+27,
+      "fom_1000yr_no_refresh": null
+    },
+    {
+      "name": "HDD 40 TB HAMR (Mozaic 4+, seq. write)",
+      "rho_V_b_cm3": 819000000000.0,
+      "rho_m_b_g": 460000000000.0,
+      "E_write_J": 3.94e-09,
+      "E_read_J": 3.94e-09,
+      "P_ret_W_b": 1.56e-14,
+      "life": "~5–10 yr",
+      "ber": "~1e-15",
+      "fom_10yr_bits2_s_cm3_J": 5.25e+25,
+      "fom_1000yr_no_refresh": null,
+      "note": "Random 4KB write is ~3.24 µJ/bit (~820x worse than sequential!)"
+    },
+    {
+      "name": "Project Silica (Fused Silica, active/gross)",
+      "rho_V_b_cm3": 1590000000000.0,
+      "rho_V_gross_b_cm3": 1340000000000.0,
+      "rho_m_b_g": 611000000000.0,
+      "E_write_J": 1.01e-08,
+      "E_read_J": 1e-09,
+      "P_ret_W_b": 0.0,
+      "life": ">10,000 yr (Arrhenius)",
+      "ber": "<1e-15",
+      "fom_10yr_bits2_s_cm3_J": 4.96e+28,
+      "fom_1000yr_no_refresh": 4.96e+30,
+      "fom_10000yr_native": 4.96e+31
+    },
+    {
+      "name": "Project Silica (Borosilicate, gross)",
+      "rho_V_b_cm3": 561000000000.0,
+      "rho_m_b_g": 252000000000.0,
+      "E_write_J": 8.85e-09,
+      "E_read_J": 1e-09,
+      "P_ret_W_b": 0.0,
+      "life": ">10,000 yr (Arrhenius)",
+      "ber": "<1e-15",
+      "fom_10yr_bits2_s_cm3_J": 2e+28,
+      "fom_1000yr_no_refresh": 2e+30
+    },
+    {
+      "name": "Human Synapses (neocortex 1.5e14 × 4.59 b)",
+      "rho_V_b_cm3": 492000000000.0,
+      "rho_m_b_g": 492000000000.0,
+      "E_write_J": 1e-13,
+      "E_read_J": 1e-14,
+      "P_ret_W_b": 1e-14,
+      "life": "~80 yr (living)",
+      "ber": "analog/plastic",
+      "fom_10yr_bits2_s_cm3_J": 4.92e+25,
+      "fom_1000yr_no_refresh": null
+    },
+    {
+      "name": "DNA Fountain (215 PB/g, chem. synth.)",
+      "rho_V_b_cm3": 2.92e+18,
+      "rho_m_b_g": 1.72e+18,
+      "E_write_J": 0.001,
+      "E_read_J": 1e-06,
+      "P_ret_W_b": 0.0,
+      "life": "1,000+ yr (dry/cold)",
+      "ber": "~1e-2 raw -> lossless ECC",
+      "fom_10yr_bits2_s_cm3_J": 9.22e+29,
+      "fom_1000yr_no_refresh": 9.22e+31
+    },
+    {
+      "name": "Cell Nucleus DNA (in vivo, 6 µm, 1.25 ATP/b)",
+      "rho_V_b_cm3": 1.13e+20,
+      "rho_m_b_g": 1.85e+21,
+      "E_write_J": 1.04e-19,
+      "E_read_J": 1e-18,
+      "P_ret_W_b": 0.0,
+      "life": "centuries (+ active repair)",
+      "ber": "1e-9–1e-11/bp",
+      "fom_10yr_bits2_s_cm3_J": 3.44e+47,
+      "fom_1000yr_no_refresh": 3.44e+49
+    },
+    {
+      "name": "Dry ssDNA Theoretical (Church 2012, 456 EB/g)",
+      "rho_V_b_cm3": 6.2e+21,
+      "rho_m_b_g": 3.65e+21,
+      "E_write_J": 1.04e-19,
+      "E_read_J": 1e-18,
+      "P_ret_W_b": 0.0,
+      "life": "millennia (dry/cold)",
+      "ber": "theoretical limit",
+      "fom_10yr_bits2_s_cm3_J": 1.89e+49,
+      "fom_1000yr_no_refresh": 1.89e+51
+    }
+  ],
+  "dna_replication_atp_regimes": {
+    "audit_subtlety": "Draft cited 2.5 ATP/bp = 0.104 aJ/bit = 35x Landauer@310K. We separate 4 distinct thermodynamic accounting boundaries so there is zero ambiguity between copying vs building nucleotides from glucose:",
+    "regimes_at_50kJ_mol_dG_ATP": [
+      {
+        "regime": "Polymerization bond cleavage only (dNTP->dNMP+PPi->2Pi)",
+        "ATP_per_nt_new_strand": 2.0,
+        "ATP_per_bit": 1.0,
+        "aJ_per_bit": 0.083,
+        "multiple_of_Landauer_310K": 28.0
+      },
+      {
+        "regime": "Draft baseline: polymerization + helicase/proofreading share",
+        "ATP_per_copied_2bits": 2.5,
+        "ATP_per_bit": 1.25,
+        "aJ_per_bit": 0.104,
+        "multiple_of_Landauer_310K": 35.0
+      },
+      {
+        "regime": "Polymerization + full helicase share (~3 ATP/nt)",
+        "ATP_per_nt_new_strand": 3.0,
+        "ATP_per_bit": 1.5,
+        "aJ_per_bit": 0.125,
+        "multiple_of_Landauer_310K": 42.0
+      },
+      {
+        "regime": "Full fork incl. chromatin remodeling/ligation estimate (~11 ATP/bp)",
+        "ATP_per_copied_2bits": 11.0,
+        "ATP_per_bit": 5.5,
+        "aJ_per_bit": 0.457,
+        "multiple_of_Landauer_310K": 153.9
+      },
+      {
+        "regime": "Full de novo dNTP biosynthesis from glucose (Lynch & Marinov 2015)",
+        "ATP_per_nt": 50.0,
+        "ATP_per_bit": 25.0,
+        "aJ_per_bit": 2.076,
+        "multiple_of_Landauer_310K": 699.3
+      }
+    ],
+    "error_rate_post_proofread_and_mmr": "1e-9 to 1e-11 per bp",
+    "citation_de_novo": "Lynch & Marinov (2015), 'The bioenergetic costs of a gene', PNAS 112:15690-15695 (polymerization bond cost is already embedded inside dNTP supply; ~50 ATP/nt is dominant de novo cost)",
+    "doi_de_novo": "10.1073/pnas.1514974112",
+    "confidence": "peer-reviewed"
+  },
+  "networking_and_interconnects": {
+    "ucie": {
+      "ucie_1_2_3_max_GT_per_s": {
+        "1.0_1.1": 32,
+        "2.0": "32 (adds UCIe-3D hybrid bonding & DFx)",
+        "3.0": 64
+      },
+      "advanced_package_ucie_a_target_pJ_per_bit": 0.25,
+      "standard_package_ucie_s_target_pJ_per_bit": 0.5,
+      "reach_mm": {
+        "ucie_a": 2,
+        "ucie_s": 25
+      },
+      "velocity_v_over_c": 0.5,
+      "typical_bw_density_Tbps_per_mm": 1.0,
+      "source": "UCIe Consortium Specifications 1.0-3.0",
+      "source_url": "https://www.uciexpress.org/",
+      "confidence": "official"
+    },
+    "hbm4_io_interposer": {
+      "bw_per_gpu_TB_per_s_rubin_era": 22.0,
+      "bw_per_gpu_Tbps_at_20TBs": 160.0,
+      "bw_per_gpu_Tbps_at_22TBs": 176.0,
+      "reach_mm": 5,
+      "velocity_v_over_c": 0.5,
+      "io_energy_pJ_per_bit_range": [
+        3.0,
+        10.0
+      ],
+      "confidence": "official"
+    },
+    "nvlink_5_and_6": {
+      "nvlink_5_blackwell": {
+        "bw_per_gpu_bidir_TB_per_s": 1.8,
+        "bw_per_gpu_bidir_Tbps": 14.4,
+        "lane_rate_Gbps": 200,
+        "rack_nvl72_gpus": 72,
+        "rack_agg_TB_per_s": 129.6,
+        "rack_agg_Pbps": 1.037,
+        "reach_m": 1.0,
+        "velocity_v_over_c": 0.67,
+        "energy_pJ_per_bit_range": [
+          4.0,
+          10.0
+        ],
+        "note": "SerDes electrical copper twinax ~4 pJ/bit lane-side; full end-to-end w/ switch/retimers up to ~6-10 pJ/bit"
+      },
+      "nvlink_6_vera_rubin": {
+        "bw_per_gpu_bidir_TB_per_s": 3.6,
+        "bw_per_gpu_bidir_Tbps": 28.8,
+        "lane_rate_Gbps": 400,
+        "rack_nvl72_gpus": 72,
+        "rack_agg_TB_per_s": 259.2,
+        "rack_agg_Pbps": 2.074,
+        "reach_m": 1.0,
+        "velocity_v_over_c": 0.67,
+        "status": "ADDITION: Missing in draft report; introduced with Vera Rubin VR200 NVL72 (2x NVLink 5)."
+      },
+      "source": "NVIDIA Blackwell GB200 NVL72 & Vera Rubin VR200 NVL72 disclosures",
+      "source_url": "https://www.nvidia.com/en-us/data-center/technologies/nvlink/",
+      "confidence": "official"
+    },
+    "optics_pluggable_lpo_cpo": {
+      "pluggable_1p6T_osfp_dsp": {
+        "bw_Tbps": 1.6,
+        "power_W_range": [
+          25.0,
+          30.0
+        ],
+        "energy_pJ_per_bit_range": [
+          15.62,
+          18.75
+        ],
+        "mid_pJ_per_bit": 17.0,
+        "reach_m_typical": 100.0,
+        "velocity_v_over_c": 0.68,
+        "multiple_of_1_photon_1550nm": 133000000.0
+      },
+      "lpo_1p6T_linear_pluggable": {
+        "bw_Tbps": 1.6,
+        "power_W_range": [
+          12.0,
+          16.0
+        ],
+        "energy_pJ_per_bit_range": [
+          7.5,
+          10.0
+        ],
+        "note": "ADDITION: Removes DSP from module, shifting equalization to host SerDes (~30-50% power cut vs DSP pluggable)"
+      },
+      "cpo_nvidia_photonics": {
+        "platforms": "Quantum-X Photonics (InfiniBand, up to 144x800G = 115.2 Tbps or 1.6T-class ports) & Spectrum-X Photonics (Ethernet)",
+        "power_efficiency_claim_vs_pluggable": "3.5x (GTC press release) to ~5x (port-level ~5W vs 25-30W pluggable)",
+        "power_W_per_1p6T_equiv_range": [
+          5.0,
+          9.0
+        ],
+        "energy_pJ_per_bit_range": [
+          3.12,
+          5.62
+        ],
+        "draft_cpo_pJ_per_bit": 6.0,
+        "multiple_of_1_photon_1550nm_at_6pJ": 46800000.0,
+        "tsmc_coupe_roadmap_Tbps_per_engine": {
+          "2026_production": 3.2,
+          "2027": 6.4,
+          "2030_target": 51.2
+        },
+        "source_url": "https://nvidianews.nvidia.com/news/nvidia-announces-spectrum-x-photonics-co-packaged-optics-networking-switches-to-scale-ai-factories-to-millions-of-gpus",
+        "confidence": "official"
+      }
+    },
+    "fiber_records": {
+      "nict_2023_capacity_record": {
+        "bw_Pbps": 22.9,
+        "fiber_type": "38-core, 3-mode SDM + S/C/L-band WDM",
+        "distance_km": 13,
+        "energy_pJ_per_bit_est": 100.0,
+        "energy_confidence": "third-party-est (lab EDFA/DSP system power not reported)",
+        "source_url": "https://www.nict.go.jp/en/press/2023/12/04-1.html",
+        "confidence": "official"
+      },
+      "nict_2025_long_haul_record": {
+        "bw_Pbps": 1.02,
+        "distance_km": 1808,
+        "fiber_type": "19-core standard cladding (0.125 mm) MCF w/ Sumitomo Electric",
+        "bw_dist_product_bit_m_per_s": 1.844e+21,
+        "nict_reported_Ebps_km": 1.86,
+        "note_rounding": "1.02 x 1808 = 1.844 Ebps-km; NICT's 1.86 Ebps-km reflects unrounded capacity (~1.028 Pbps).",
+        "ratio_vs_corpus_callosum_bw_dist": 9220000000000.0,
+        "energy_pJ_per_bit_est_range": [
+          50,
+          200
+        ],
+        "energy_confidence": "third-party-est (EDFA amplification relays not metered in press release)",
+        "no_2026_superseded_record_found": "NICT OFC 2026 papers reported multi-band/field trials rather than breaking the 1.02 Pbps x 1,808 km standard-cladding record.",
+        "source_url": "https://www.nict.go.jp/en/press/2025/05/29-1.html",
+        "confidence": "official"
+      },
+      "hollow_core_fiber_azure_2025_2026": {
+        "architecture": "DNANF (Double Nested Antiresonant Nodeless Fiber, ex-Lumenisity / Southampton)",
+        "velocity_v_over_c": 0.997,
+        "silica_v_over_c": 0.68,
+        "latency_reduction_pct": [
+          30,
+          33
+        ],
+        "latency_saved_us_per_km": 1.5,
+        "record_attenuation_dB_per_km": 0.091,
+        "silica_attenuation_floor_dB_per_km": 0.14,
+        "azure_deployed_km_2025_2026": 15000,
+        "manufacturing_partners": [
+          "Corning",
+          "Heraeus Covantics"
+        ],
+        "nyc_london_latency_audit": {
+          "draft_claim": "24.5 ms -> 16.7 ms",
+          "draft_distance_used_km": 5000,
+          "real_great_circle_km_5570_one_way_ms": {
+            "silica": 27.32,
+            "hollow": 18.64
+          },
+          "real_subsea_cable_6000km_one_way_ms": {
+            "silica": 29.43,
+            "hollow": 20.07
+          },
+          "audit_fix": "Draft's 24.5 -> 16.7 ms used a 5,000 km reference span (one-way). Actual NYC-London great-circle is 5,570 km (~6,000-6,300 km routed cable)."
+        },
+        "source": "Microsoft Azure Fiber Nature Photonics (2025) & Azure deployment announcements",
+        "source_url": "https://azure.microsoft.com/en-us/blog/",
+        "confidence": "peer-reviewed"
+      }
+    },
+    "biological_wiring_and_signaling": {
+      "white_matter_myelinated_length_marner_2003": {
+        "citation": "Marner, Nyengaard, Tang & Pakkenberg (2003), J Comp Neurol 462:144-152",
+        "doi": "10.1002/cne.10714",
+        "age_20_male_km": 176000,
+        "age_20_female_km": 149000,
+        "age_80_male_km": 97200,
+        "age_80_female_km": 82000,
+        "decline_per_decade_pct": 10,
+        "draft_range_km": [
+          150000,
+          180000
+        ],
+        "white_matter_volume_cm3_range": [
+          500,
+          600
+        ],
+        "wiring_density_km_per_cm3_at_550cm3": [
+          271,
+          320
+        ],
+        "wiring_density_km_per_cm3_at_600cm3": [
+          248,
+          293
+        ],
+        "confidence": "peer-reviewed"
+      },
+      "corpus_callosum": {
+        "axons": 200000000.0,
+        "range_axons": [
+          200000000.0,
+          250000000.0
+        ],
+        "citation": "Aboitiz et al. (1992), Brain Research 598:143-153",
+        "est_aggregate_bw_Gbps": 2.0,
+        "reach_m": 0.1,
+        "bw_dist_product_bit_m_per_s": 200000000.0,
+        "confidence": "peer-reviewed"
+      },
+      "optic_nerve_both_eyes": {
+        "axons_per_eye": [
+          1000000.0,
+          1200000.0
+        ],
+        "total_both_eyes_axons": [
+          2000000.0,
+          2400000.0
+        ],
+        "est_aggregate_bw_Mbps": [
+          20,
+          24
+        ],
+        "citations": "Balazsi / Repka / Jonas histological counts",
+        "confidence": "peer-reviewed"
+      },
+      "signaling_atp_energetics": {
+        "synaptic_vesicle_release_ATP": 164000.0,
+        "synaptic_vesicle_energy_fJ": 13.62,
+        "citation_vesicle": "Attwell & Laughlin (2001), J Cereb Blood Flow Metab 21:1133-1145",
+        "action_potential_rodent_attwell_2001_ATP": 384000000.0,
+        "action_potential_rodent_attwell_2001_pJ": 31.88,
+        "action_potential_alle_2009_1p3x_overlap_ATP": 120000000.0,
+        "action_potential_alle_2009_pJ": 9.96,
+        "audit_note": "Draft cited 1.2e8 ATP/AP (~10 pJ) without mentioning Attwell & Laughlin's original 3.84e8 ATP (4x Na+/K+ overlap) vs Alle et al. (2009, Science) / Sengupta et al. (2010) refined ~1.3x overlap factor. Also note human pyramidal neurons are physically larger (~3x rodent spike cost) while myelinated white matter axons cost far less per unit length (Harris & Attwell 2012, J Neurosci).",
+        "brain_aggregate_local_signaling_W": [
+          10,
+          15
+        ],
+        "brain_aggregate_syn_events_per_s": 1000000000000000.0,
+        "implied_fJ_per_event_at_15W": 15.0,
+        "confidence": "peer-reviewed"
+      },
+      "human_sensory_and_conscious_bandwidth": {
+        "citation": "Zheng & Meister (2025, preprint 2024), 'The unbearable slowness of being: Why do we live at 10 bits/s?', Neuron 113:192-204",
+        "doi": "10.1016/j.neuron.2024.11.008",
+        "raw_peripheral_sensory_bps": 1000000000.0,
+        "conscious_output_bps": 10.0,
+        "energy_per_conscious_bit_at_20W_J": 2.0,
+        "audit_update": "Published in Neuron Jan 2025 (draft cited preprint year 2024).",
+        "confidence": "peer-reviewed"
+      }
+    }
+  },
+  "single_human_vs_2026": {
+    "compute_tiers": {
+      "low": {
+        "ops_s": 1000000000000000.0,
+        "power_W": 20.0,
+        "vol_cm3": 1400.0,
+        "mass_kg": 1.4,
+        "TOP_per_J": 50.0,
+        "fJ_per_op": 20.0,
+        "x_Landauer_300K": 6966000.0,
+        "x_Landauer_310K": 6738000.0,
+        "compute_density_OP_s_cm3": 714300000000.0,
+        "power_density_W_cm3": 0.01429,
+        "description": "Carlsmith (2020) >50% median functional anchor",
+        "confidence": "third-party-est"
+      },
+      "mid": {
+        "ops_s": 1e+16,
+        "power_W": 20.0,
+        "vol_cm3": 1400.0,
+        "mass_kg": 1.4,
+        "TOP_per_J": 500.0,
+        "fJ_per_op": 2.0,
+        "x_Landauer_300K": 696600.0,
+        "x_Landauer_310K": 673800.0,
+        "compute_density_OP_s_cm3": 7143000000000.0,
+        "power_density_W_cm3": 0.01429,
+        "description": "Synaptic + analog dendritic/receptor nonlinearity (~10–100 equiv ops/event)",
+        "confidence": "third-party-est"
+      },
+      "high": {
+        "ops_s": 1e+17,
+        "power_W": 20.0,
+        "vol_cm3": 1400.0,
+        "mass_kg": 1.4,
+        "TOP_per_J": 5000.0,
+        "fJ_per_op": 0.19999999999999998,
+        "x_Landauer_300K": 69660.0,
+        "x_Landauer_310K": 67380.0,
+        "compute_density_OP_s_cm3": 71430000000000.0,
+        "power_density_W_cm3": 0.01429,
+        "description": "Upper biophysical operational estimate (pre-molecular simulation)",
+        "confidence": "third-party-est"
+      }
+    },
+    "silicon_equivalence_2026": {
+      "low_1e15": {
+        "b200_fp4_sys": {
+          "units_exact": 0.2778,
+          "power_W": 375.0,
+          "unit_label": "B200 SXM GPU",
+          "die_pkg_vol_cm3": 4.444
+        },
+        "gb200_nvl72_fp4_rack": {
+          "units_exact": 0.003472,
+          "power_W": 479.2,
+          "unit_label": "GB200 NVL72 rack (120 kW × PUE 1.15)",
+          "rack_tile_m2": 0.002225,
+          "dc_floor_m2_3p5x": 0.007787,
+          "rack_vol_m3": 0.004976
+        },
+        "vera_rubin_nvl72_train_rack": {
+          "units_exact": 0.0009921,
+          "power_W": 259.0,
+          "unit_label": "Vera Rubin NVL72 rack (NVFP4 train, 227 kW × PUE 1.15)",
+          "rack_tile_m2": 0.0006357,
+          "dc_floor_m2_3p5x": 0.002225,
+          "rack_vol_m3": 0.001422
+        },
+        "vera_rubin_nvl72_inf_rack": {
+          "units_exact": 0.0006944,
+          "power_W": 151.7,
+          "unit_label": "Vera Rubin NVL72 rack (NVFP4 inf, 190 kW × PUE 1.15)",
+          "rack_tile_m2": 0.000445,
+          "dc_floor_m2_3p5x": 0.001558,
+          "rack_vol_m3": 0.0009951
+        }
+      },
+      "mid_1e16": {
+        "b200_fp4_sys": {
+          "units_exact": 2.778,
+          "power_W": 3750.0,
+          "unit_label": "B200 SXM GPU",
+          "die_pkg_vol_cm3": 44.44
+        },
+        "gb200_nvl72_fp4_rack": {
+          "units_exact": 0.03472,
+          "power_W": 4792.0,
+          "unit_label": "GB200 NVL72 rack (120 kW × PUE 1.15)",
+          "rack_tile_m2": 0.02225,
+          "dc_floor_m2_3p5x": 0.07787,
+          "rack_vol_m3": 0.04976
+        },
+        "vera_rubin_nvl72_train_rack": {
+          "units_exact": 0.009921,
+          "power_W": 2590.0,
+          "unit_label": "Vera Rubin NVL72 rack (NVFP4 train, 227 kW × PUE 1.15)",
+          "rack_tile_m2": 0.006357,
+          "dc_floor_m2_3p5x": 0.02225,
+          "rack_vol_m3": 0.01422
+        },
+        "vera_rubin_nvl72_inf_rack": {
+          "units_exact": 0.006944,
+          "power_W": 1517.0,
+          "unit_label": "Vera Rubin NVL72 rack (NVFP4 inf, 190 kW × PUE 1.15)",
+          "rack_tile_m2": 0.00445,
+          "dc_floor_m2_3p5x": 0.01557,
+          "rack_vol_m3": 0.009951
+        }
+      },
+      "high_1e17": {
+        "b200_fp4_sys": {
+          "units_exact": 27.78,
+          "power_W": 37500.0,
+          "unit_label": "B200 SXM GPU",
+          "die_pkg_vol_cm3": 444.4
+        },
+        "gb200_nvl72_fp4_rack": {
+          "units_exact": 0.3472,
+          "power_W": 47920.0,
+          "unit_label": "GB200 NVL72 rack (120 kW × PUE 1.15)",
+          "rack_tile_m2": 0.2225,
+          "dc_floor_m2_3p5x": 0.7787,
+          "rack_vol_m3": 0.4976
+        },
+        "vera_rubin_nvl72_train_rack": {
+          "units_exact": 0.09921,
+          "power_W": 25900.0,
+          "unit_label": "Vera Rubin NVL72 rack (NVFP4 train, 227 kW × PUE 1.15)",
+          "rack_tile_m2": 0.06357,
+          "dc_floor_m2_3p5x": 0.2225,
+          "rack_vol_m3": 0.1422
+        },
+        "vera_rubin_nvl72_inf_rack": {
+          "units_exact": 0.06944,
+          "power_W": 15170.0,
+          "unit_label": "Vera Rubin NVL72 rack (NVFP4 inf, 190 kW × PUE 1.15)",
+          "rack_tile_m2": 0.0445,
+          "dc_floor_m2_3p5x": 0.1557,
+          "rack_vol_m3": 0.09951
+        }
+      }
+    },
+    "storage_equivalence": {
+      "basis_neocortex_mid_TB": 86.06,
+      "basis_range_TB": [
+        76.88,
+        88.12
+      ],
+      "whole_brain_upper_TB": 573.75,
+      "for_86p1_TB": {
+        "u2_61TB_ssds": 1.401,
+        "u2_122TB_ssds": 0.7,
+        "e3l_245TB_ssds": 0.35,
+        "bare_bics8_nand_cm3": 1.503,
+        "hbm3e_36GB_cubes": 2390.6,
+        "hbm3e_b200_180GB_gpus": 478.1,
+        "hbm4_64GB_cubes": 1344.7,
+        "hbm4_rubin_288GB_gpus": 298.8,
+        "silica_fused_4p84TB_plates": 17.78,
+        "silica_fused_vol_cm3": 512.1,
+        "dna_fountain_mg": 0.4003,
+        "dna_fountain_ug": 400.29,
+        "dna_fountain_vol_mm3": 0.23547,
+        "dry_ssdna_ng": 188.64,
+        "dry_ssdna_vol_nL": 0.111
+      },
+      "human_body_dna_context": {
+        "unique_diploid_genome_GB": 1.6,
+        "diploid_mass_pg": 6.91,
+        "nucleated_cells_T_range": [
+          3.5,
+          5.0
+        ],
+        "total_nuclear_dna_g_range": [
+          24.2,
+          34.5
+        ],
+        "total_redundant_ZB_range": [
+          5.6,
+          8.0
+        ]
+      }
+    },
+    "wiring_and_comms": {
+      "white_matter_age20_km": {
+        "female": 149000,
+        "male": 176000,
+        "earth_equator_multiples": [
+          3.72,
+          4.39
+        ]
+      },
+      "white_matter_age80_km": {
+        "female": 82000,
+        "male": 97200
+      },
+      "white_matter_vol_cm3": [
+        500,
+        600
+      ],
+      "wiring_density_km_cm3": [
+        248,
+        320
+      ],
+      "corpus_callosum_Gbps": 2.0,
+      "corpus_callosum_bw_dist_bit_m_s": 200000000.0,
+      "nict_2025_bw_dist_bit_m_s": 1.844e+21,
+      "nict_2025_over_corpus_callosum": 9220000000000.0,
+      "synaptic_vesicle_fJ": 13.62,
+      "ucie_a_pJ_bit": 0.25,
+      "ucie_s_pJ_bit": 0.5,
+      "nvlink_5_pJ_bit_range": [
+        4.0,
+        10.0
+      ],
+      "cpo_pJ_bit_range": [
+        3.12,
+        5.62
+      ],
+      "lpo_pJ_bit_range": [
+        7.5,
+        10.0
+      ],
+      "pluggable_1p6T_pJ_bit_range": [
+        15.62,
+        18.75
+      ],
+      "photon_1550nm_aJ": 0.1282,
+      "photon_1550nm_x_Landauer_300K": 44.64,
+      "pluggable_17pJ_x_1photon": 133000000.0,
+      "cpo_6pJ_x_1photon": 46800000.0,
+      "synapse_vs_ucie_s_ratio": 36.7,
+      "synapse_vs_pluggable_17pJ_ratio": 1248.0
+    },
+    "output_bandwidth": {
+      "raw_sensory_bps": 1000000000.0,
+      "conscious_output_bps": 10.0,
+      "compression_ratio": 100000000.0,
+      "energy_per_conscious_bit_J": 2.0,
+      "speech_reading_tok_s": [
+        3,
+        5
+      ],
+      "speech_reading_J_per_tok": [
+        4.0,
+        6.67
+      ]
+    },
+    "training_18yr_vs_llms": {
+      "human_brain_18yr_J": 11360000000.0,
+      "human_brain_18yr_MWh": 3.156,
+      "human_body_18yr_MWh": 15.78,
+      "human_18yr_ops_band": {
+        "low": 5.68e+23,
+        "mid": 5.68e+24,
+        "high": 5.68e+25
+      },
+      "human_linguistic_tokens_LENA_spoken": [
+        102562200,
+        136749600
+      ],
+      "human_linguistic_tokens_realistic_incl_media": [
+        100000000,
+        500000000
+      ],
+      "human_linguistic_tokens_draft_ceiling": 1230746400,
+      "human_raw_sensory_bits": 3.787e+17,
+      "human_raw_sensory_PB_decimal": 47.34,
+      "human_raw_sensory_PiB_binary": 42.04,
+      "llama_3_1_405b": {
+        "flops_reported": 3.8e+25,
+        "gpu_hours": 30840000.0,
+        "energy_chip_GWh": 20.05,
+        "energy_dc_GWh_pue115": 45.22,
+        "dc_pJ_per_FLOP": 4.28,
+        "ratio_energy_vs_brain_chip": 6352,
+        "ratio_energy_vs_brain_dc": 14329,
+        "ratio_energy_vs_body_dc": 2866,
+        "tokens_T": 15.6,
+        "text_TB_decimal_at_4B_tok": 62.4,
+        "ratio_tokens_vs_LENA_120M": 130000,
+        "ratio_tokens_vs_realistic_100M_500M": [
+          31200,
+          156000
+        ],
+        "ratio_tokens_vs_draft_1p23B_ceiling": 12675,
+        "ratio_sensory_human_over_ai_text": 759
+      },
+      "deepseek_v3": {
+        "flops_6nd_active": 3.286e+24,
+        "pretrain_gpu_hours": 2664000.0,
+        "total_gpu_hours": 2788000.0,
+        "pretrain_energy_chip_GWh": 1.73,
+        "pretrain_energy_dc_GWh_pue115": 3.91,
+        "pretrain_dc_pJ_per_FLOP_6nd": 4.28,
+        "total_energy_chip_GWh": 1.81,
+        "total_energy_dc_GWh_pue115": 4.09,
+        "ratio_pretrain_dc_vs_brain": 1238,
+        "ratio_total_dc_vs_brain": 1295,
+        "ratio_total_dc_vs_body": 259,
+        "ratio_vs_llama31_energy_total": 11.06,
+        "ratio_vs_llama31_energy_pretrain": 11.58,
+        "tokens_T": 14.8,
+        "text_TB_decimal_at_4B_tok": 59.2,
+        "ratio_tokens_vs_realistic_100M_500M": [
+          29600,
+          148000
+        ]
+      },
+      "llama_4_models_2025": {
+        "scout_109B_17B_act_40T_tok": {
+          "h100_hr": 5000000.0,
+          "energy_dc_GWh": 7.33,
+          "flops_6nd": 4.08e+24
+        },
+        "maverick_400B_17B_act_22T_tok": {
+          "h100_hr": 2380000.0,
+          "energy_dc_GWh": 3.49,
+          "flops_6nd": 2.244e+24
+        }
+      }
+    },
+    "edp_fixed_1e18_ops": [
+      {
+        "label": "H100 FP8 eff. (MFU 40%, 1.35×)",
+        "time_s": 1263.33,
+        "energy_J": 1193845.1,
+        "edp_J_s": 1508000000.0,
+        "OP2_per_W": 6.63e+26
+      },
+      {
+        "label": "TPU v7 FP8 eff. (800 W mid est.)",
+        "time_s": 541.83,
+        "energy_J": 585175.6,
+        "edp_J_s": 317100000.0,
+        "OP2_per_W": 3.154e+27
+      },
+      {
+        "label": "B200 FP4 eff. (MFU 40%, 1.35×)",
+        "time_s": 277.78,
+        "energy_J": 375000.0,
+        "edp_J_s": 104200000.0,
+        "OP2_per_W": 9.6e+27
+      },
+      {
+        "label": "AMD MI455X FP4 eff. (2,500 W)",
+        "time_s": 62.03,
+        "energy_J": 209367.2,
+        "edp_J_s": 12990000.0,
+        "OP2_per_W": 7.699e+28
+      },
+      {
+        "label": "Rubin R100 NVFP4 train eff. (2,300 W Max-P)",
+        "time_s": 71.43,
+        "energy_J": 221785.7,
+        "edp_J_s": 15840000.0,
+        "OP2_per_W": 6.312e+28
+      },
+      {
+        "label": "Rubin R100 NVFP4 train eff. (1,800 W Max-Q)",
+        "time_s": 71.43,
+        "energy_J": 173571.4,
+        "edp_J_s": 12400000.0,
+        "OP2_per_W": 8.066e+28
+      },
+      {
+        "label": "Rubin R100 NVFP4 inf eff. (2,300 W Max-P)",
+        "time_s": 50.0,
+        "energy_J": 155250.0,
+        "edp_J_s": 7762000.0,
+        "OP2_per_W": 1.288e+29
+      },
+      {
+        "label": "Human Brain (1e15 OP/s)",
+        "time_s": 1000.0,
+        "energy_J": 20000.0,
+        "edp_J_s": 20000000.0,
+        "OP2_per_W": 5e+28
+      },
+      {
+        "label": "Human Brain (1e16 OP/s)",
+        "time_s": 100.0,
+        "energy_J": 2000.0,
+        "edp_J_s": 200000.0,
+        "OP2_per_W": 5e+30
+      },
+      {
+        "label": "Human Brain (1e17 OP/s)",
+        "time_s": 10.0,
+        "energy_J": 200.0,
+        "edp_J_s": 2000.0,
+        "OP2_per_W": 5e+32
+      }
+    ]
+  },
+  "single_human_oracles": {
+    "bio_efficient_500_TOP_J": {
+      "low_1e15_W": 2.0,
+      "mid_1e16_W": 20.0,
+      "high_1e17_W": 200.0
+    },
+    "bio_efficient_50_TOP_J": {
+      "low_1e15_W": 20.0,
+      "mid_1e16_W": 200.0,
+      "high_1e17_W": 2000.0
+    },
+    "bio_efficient_5000_TOP_J": {
+      "low_1e15_W": 0.2,
+      "mid_1e16_W": 2.0,
+      "high_1e17_W": 20.0
+    },
+    "landauer_300K": {
+      "low_1e15_uW": 2.87,
+      "mid_1e16_uW": 28.71,
+      "high_1e17_uW": 287.1
+    },
+    "landauer_310K": {
+      "low_1e15_uW": 2.97,
+      "mid_1e16_uW": 29.68,
+      "high_1e17_uW": 296.81
+    }
+  },
+  "all_humanity_combined_8p2B": {
+    "population_B": 8.2,
+    "bio_brain_power_GW": 164.0,
+    "bio_body_power_GW": 820.0,
+    "bio_brain_pct_earth_elec_gen_2025": 4.52,
+    "bio_brain_pct_earth_elec_dem_2025": 5.06,
+    "bio_brain_x_2025_global_DC_55p4GW": 2.96,
+    "bio_brain_x_2026_global_DC_est": [
+      2.54,
+      2.71
+    ],
+    "bio_brain_pct_earth_primary_ei_2025": 0.86,
+    "bio_brain_pct_earth_toa_sunlight": 9.45e-05,
+    "oracle_2026": {
+      "low_1e15": {
+        "total_ops_s": 8.199999999999999e+24,
+        "platforms": {
+          "gb200_nvl72_fp4_120kw_pue115": {
+            "units": 28470000.0,
+            "power_TW": 3.929,
+            "power_GW": 3929.0,
+            "x_earth_elec_gen_2025": 1.08,
+            "x_earth_primary_ei_2025": 0.206,
+            "pct_earth_toa_sunlight": 0.00226,
+            "pct_earth_surface_sunlight": 0.00327,
+            "rack_tile_km2": 18.25,
+            "dc_floor_km2_3p5x": 63.86,
+            "dc_floor_in_manhattans": 1.08,
+            "rack_tile_in_manhattans": 0.309,
+            "solar_farm_mid_7Wm2_km2": 561300.0,
+            "solar_farm_band_km2": [
+              317000.0,
+              802000.0
+            ],
+            "solar_farm_pct_sahara": 6.1
+          },
+          "b200_sxm_fp4_chip135x": {
+            "units": 2278000000.0,
+            "power_TW": 3.075,
+            "power_GW": 3075.0,
+            "x_earth_elec_gen_2025": 0.848,
+            "x_earth_primary_ei_2025": 0.161,
+            "pct_earth_toa_sunlight": 0.00177,
+            "pct_earth_surface_sunlight": 0.00256,
+            "rack_tile_km2": 20.27,
+            "dc_floor_km2_3p5x": 70.95,
+            "dc_floor_in_manhattans": 1.2,
+            "rack_tile_in_manhattans": 0.343,
+            "solar_farm_mid_7Wm2_km2": 439300.0,
+            "solar_farm_band_km2": [
+              248000.0,
+              628000.0
+            ],
+            "solar_farm_pct_sahara": 4.77
+          },
+          "vera_rubin_nvl72_train_227kw_pue115": {
+            "units": 8135000.0,
+            "power_TW": 2.124,
+            "power_GW": 2124.0,
+            "x_earth_elec_gen_2025": 0.585,
+            "x_earth_primary_ei_2025": 0.111,
+            "pct_earth_toa_sunlight": 0.00122,
+            "pct_earth_surface_sunlight": 0.00177,
+            "rack_tile_km2": 5.213,
+            "dc_floor_km2_3p5x": 18.24,
+            "dc_floor_in_manhattans": 0.309,
+            "rack_tile_in_manhattans": 0.0882,
+            "solar_farm_mid_7Wm2_km2": 303400.0,
+            "solar_farm_band_km2": [
+              171000.0,
+              433000.0
+            ],
+            "solar_farm_pct_sahara": 3.3
+          },
+          "vera_rubin_nvl72_inf_190kw_pue115": {
+            "units": 5694000.0,
+            "power_TW": 1.244,
+            "power_GW": 1244.0,
+            "x_earth_elec_gen_2025": 0.343,
+            "x_earth_primary_ei_2025": 0.0652,
+            "pct_earth_toa_sunlight": 0.000717,
+            "pct_earth_surface_sunlight": 0.00104,
+            "rack_tile_km2": 3.649,
+            "dc_floor_km2_3p5x": 12.77,
+            "dc_floor_in_manhattans": 0.216,
+            "rack_tile_in_manhattans": 0.0617,
+            "solar_farm_mid_7Wm2_km2": 177700.0,
+            "solar_farm_band_km2": [
+              100000.0,
+              254000.0
+            ],
+            "solar_farm_pct_sahara": 1.93
+          }
+        }
+      },
+      "mid_1e16": {
+        "total_ops_s": 8.2e+25,
+        "platforms": {
+          "gb200_nvl72_fp4_120kw_pue115": {
+            "units": 284700000.0,
+            "power_TW": 39.29,
+            "power_GW": 39290.0,
+            "x_earth_elec_gen_2025": 10.8,
+            "x_earth_primary_ei_2025": 2.06,
+            "pct_earth_toa_sunlight": 0.0226,
+            "pct_earth_surface_sunlight": 0.0327,
+            "rack_tile_km2": 182.4,
+            "dc_floor_km2_3p5x": 638.6,
+            "dc_floor_in_manhattans": 10.8,
+            "rack_tile_in_manhattans": 3.09,
+            "solar_farm_mid_7Wm2_km2": 5613000.0,
+            "solar_farm_band_km2": [
+              3170000.0,
+              8020000.0
+            ],
+            "solar_farm_pct_sahara": 61.0
+          },
+          "b200_sxm_fp4_chip135x": {
+            "units": 22780000000.0,
+            "power_TW": 30.75,
+            "power_GW": 30750.0,
+            "x_earth_elec_gen_2025": 8.48,
+            "x_earth_primary_ei_2025": 1.61,
+            "pct_earth_toa_sunlight": 0.0177,
+            "pct_earth_surface_sunlight": 0.0256,
+            "rack_tile_km2": 202.7,
+            "dc_floor_km2_3p5x": 709.5,
+            "dc_floor_in_manhattans": 12.0,
+            "rack_tile_in_manhattans": 3.43,
+            "solar_farm_mid_7Wm2_km2": 4393000.0,
+            "solar_farm_band_km2": [
+              2480000.0,
+              6280000.0
+            ],
+            "solar_farm_pct_sahara": 47.7
+          },
+          "vera_rubin_nvl72_train_227kw_pue115": {
+            "units": 81350000.0,
+            "power_TW": 21.24,
+            "power_GW": 21240.0,
+            "x_earth_elec_gen_2025": 5.85,
+            "x_earth_primary_ei_2025": 1.11,
+            "pct_earth_toa_sunlight": 0.0122,
+            "pct_earth_surface_sunlight": 0.0177,
+            "rack_tile_km2": 52.13,
+            "dc_floor_km2_3p5x": 182.4,
+            "dc_floor_in_manhattans": 3.09,
+            "rack_tile_in_manhattans": 0.882,
+            "solar_farm_mid_7Wm2_km2": 3034000.0,
+            "solar_farm_band_km2": [
+              1710000.0,
+              4330000.0
+            ],
+            "solar_farm_pct_sahara": 33.0
+          },
+          "vera_rubin_nvl72_inf_190kw_pue115": {
+            "units": 56940000.0,
+            "power_TW": 12.44,
+            "power_GW": 12440.0,
+            "x_earth_elec_gen_2025": 3.43,
+            "x_earth_primary_ei_2025": 0.652,
+            "pct_earth_toa_sunlight": 0.00717,
+            "pct_earth_surface_sunlight": 0.0104,
+            "rack_tile_km2": 36.49,
+            "dc_floor_km2_3p5x": 127.7,
+            "dc_floor_in_manhattans": 2.16,
+            "rack_tile_in_manhattans": 0.617,
+            "solar_farm_mid_7Wm2_km2": 1777000.0,
+            "solar_farm_band_km2": [
+              1000000.0,
+              2540000.0
+            ],
+            "solar_farm_pct_sahara": 19.3
+          }
+        }
+      },
+      "high_1e17": {
+        "total_ops_s": 8.2e+26,
+        "platforms": {
+          "gb200_nvl72_fp4_120kw_pue115": {
+            "units": 2847000000.0,
+            "power_TW": 392.9,
+            "power_GW": 392900.0,
+            "x_earth_elec_gen_2025": 108.0,
+            "x_earth_primary_ei_2025": 20.6,
+            "pct_earth_toa_sunlight": 0.226,
+            "pct_earth_surface_sunlight": 0.327,
+            "rack_tile_km2": 1825.0,
+            "dc_floor_km2_3p5x": 6386.0,
+            "dc_floor_in_manhattans": 108.0,
+            "rack_tile_in_manhattans": 30.9,
+            "solar_farm_mid_7Wm2_km2": 56130000.0,
+            "solar_farm_band_km2": [
+              31700000.0,
+              80200000.0
+            ],
+            "solar_farm_pct_sahara": 610.0
+          },
+          "b200_sxm_fp4_chip135x": {
+            "units": 227800000000.0,
+            "power_TW": 307.5,
+            "power_GW": 307500.0,
+            "x_earth_elec_gen_2025": 84.8,
+            "x_earth_primary_ei_2025": 16.1,
+            "pct_earth_toa_sunlight": 0.177,
+            "pct_earth_surface_sunlight": 0.256,
+            "rack_tile_km2": 2027.0,
+            "dc_floor_km2_3p5x": 7095.0,
+            "dc_floor_in_manhattans": 120.0,
+            "rack_tile_in_manhattans": 34.3,
+            "solar_farm_mid_7Wm2_km2": 43930000.0,
+            "solar_farm_band_km2": [
+              24800000.0,
+              62800000.0
+            ],
+            "solar_farm_pct_sahara": 477.0
+          },
+          "vera_rubin_nvl72_train_227kw_pue115": {
+            "units": 813500000.0,
+            "power_TW": 212.4,
+            "power_GW": 212400.0,
+            "x_earth_elec_gen_2025": 58.5,
+            "x_earth_primary_ei_2025": 11.1,
+            "pct_earth_toa_sunlight": 0.122,
+            "pct_earth_surface_sunlight": 0.177,
+            "rack_tile_km2": 521.3,
+            "dc_floor_km2_3p5x": 1824.0,
+            "dc_floor_in_manhattans": 30.9,
+            "rack_tile_in_manhattans": 8.82,
+            "solar_farm_mid_7Wm2_km2": 30340000.0,
+            "solar_farm_band_km2": [
+              17100000.0,
+              43300000.0
+            ],
+            "solar_farm_pct_sahara": 330.0
+          },
+          "vera_rubin_nvl72_inf_190kw_pue115": {
+            "units": 569400000.0,
+            "power_TW": 124.4,
+            "power_GW": 124400.0,
+            "x_earth_elec_gen_2025": 34.3,
+            "x_earth_primary_ei_2025": 6.52,
+            "pct_earth_toa_sunlight": 0.0717,
+            "pct_earth_surface_sunlight": 0.104,
+            "rack_tile_km2": 364.9,
+            "dc_floor_km2_3p5x": 1277.0,
+            "dc_floor_in_manhattans": 21.6,
+            "rack_tile_in_manhattans": 6.17,
+            "solar_farm_mid_7Wm2_km2": 17770000.0,
+            "solar_farm_band_km2": [
+              10000000.0,
+              25400000.0
+            ],
+            "solar_farm_pct_sahara": 193.0
+          }
+        }
+      }
+    },
+    "bio_efficient_oracle": {
+      "low_50_TOP_J": {
+        "low_1e15": {
+          "power_GW": 164.0,
+          "power_TW": 0.164,
+          "pct_earth_elec_gen_2025": 4.52,
+          "x_2025_global_DC_55p4GW": 2.96,
+          "solar_farm_mid_7Wm2_km2": 23400.0
+        },
+        "mid_1e16": {
+          "power_GW": 1640.0,
+          "power_TW": 1.64,
+          "pct_earth_elec_gen_2025": 45.2,
+          "x_2025_global_DC_55p4GW": 29.6,
+          "solar_farm_mid_7Wm2_km2": 234000.0
+        },
+        "high_1e17": {
+          "power_GW": 16400.0,
+          "power_TW": 16.4,
+          "pct_earth_elec_gen_2025": 452.0,
+          "x_2025_global_DC_55p4GW": 296.0,
+          "solar_farm_mid_7Wm2_km2": 2340000.0
+        }
+      },
+      "mid_500_TOP_J": {
+        "low_1e15": {
+          "power_GW": 16.4,
+          "power_TW": 0.0164,
+          "pct_earth_elec_gen_2025": 0.452,
+          "x_2025_global_DC_55p4GW": 0.296,
+          "solar_farm_mid_7Wm2_km2": 2340.0
+        },
+        "mid_1e16": {
+          "power_GW": 164.0,
+          "power_TW": 0.164,
+          "pct_earth_elec_gen_2025": 4.52,
+          "x_2025_global_DC_55p4GW": 2.96,
+          "solar_farm_mid_7Wm2_km2": 23400.0
+        },
+        "high_1e17": {
+          "power_GW": 1640.0,
+          "power_TW": 1.64,
+          "pct_earth_elec_gen_2025": 45.2,
+          "x_2025_global_DC_55p4GW": 29.6,
+          "solar_farm_mid_7Wm2_km2": 234000.0
+        }
+      },
+      "high_5000_TOP_J": {
+        "low_1e15": {
+          "power_GW": 1.64,
+          "power_TW": 0.00164,
+          "pct_earth_elec_gen_2025": 0.0452,
+          "x_2025_global_DC_55p4GW": 0.0296,
+          "solar_farm_mid_7Wm2_km2": 234.0
+        },
+        "mid_1e16": {
+          "power_GW": 16.4,
+          "power_TW": 0.0164,
+          "pct_earth_elec_gen_2025": 0.452,
+          "x_2025_global_DC_55p4GW": 0.296,
+          "solar_farm_mid_7Wm2_km2": 2340.0
+        },
+        "high_1e17": {
+          "power_GW": 164.0,
+          "power_TW": 0.164,
+          "pct_earth_elec_gen_2025": 4.52,
+          "x_2025_global_DC_55p4GW": 2.96,
+          "solar_farm_mid_7Wm2_km2": 23400.0
+        }
+      }
+    },
+    "landauer_oracle": {
+      "low_1e15": {
+        "power_300K_W": 23542.03,
+        "power_310K_W": 24338.53,
+        "ratio_vs_bio_164GW_300K": 6970000.0
+      },
+      "mid_1e16": {
+        "power_300K_W": 235420.27,
+        "power_310K_W": 243385.32,
+        "ratio_vs_bio_164GW_300K": 697000.0
+      },
+      "high_1e17": {
+        "power_300K_W": 2354202.69,
+        "power_310K_W": 2433853.21,
+        "ratio_vs_bio_164GW_300K": 69700.0
+      }
+    },
+    "storage_humanity": {
+      "total_neocortex_mid_ZB": 705.71,
+      "total_neocortex_bartol_ZB": 722.62,
+      "total_whole_brain_upper_ZB": 4704.7,
+      "x_idc_installed_storagesphere_13ZB": 54.3,
+      "x_idc_created_2026_datasphere_274ZB": 2.57,
+      "hbm3e_b200_180GB_gpus": 3921000000000.0,
+      "hbm3e_refresh_power_GW_at_1p04e_11_W_b": 58700.0,
+      "hbm4_rubin_288GB_gpus": 2450000000000.0,
+      "ssd_61p44TB_u2_drives": 11490000000.0,
+      "ssd_61p44TB_olympic_pools": 484.0,
+      "ssd_122p88TB_u2_drives": 5743000000.0,
+      "ssd_122p88TB_vol_m3": 604400.0,
+      "ssd_122p88TB_olympic_pools": 242.0,
+      "ssd_122p88TB_idle_powered_GW": 28.7,
+      "ssd_245p76TB_e3l_drives": 2872000000.0,
+      "ssd_245p76TB_olympic_pools": 209.0,
+      "bare_bics8_nand_vol_m3": 12330.0,
+      "bare_bics8_nand_olympic_pools": 4.93,
+      "silica_fused_4p84TB_plates": 145800000000.0,
+      "silica_fused_olympic_pools": 1680.0,
+      "dna_fountain_mass_kg": 3282.0,
+      "dna_fountain_vol_m3": 1.93,
+      "dry_ssdna_mass_kg": 1.547,
+      "dry_ssdna_vol_liters": 0.91
+    },
+    "wiring_white_matter_ly_age20": [
+      129.1,
+      152.5
+    ],
+    "wiring_white_matter_ly_age80": [
+      71.1,
+      84.2
+    ],
+    "wiring_age20_x_proxima_centauri_4p24ly": [
+      30.4,
+      35.9
+    ],
+    "conscious_output_Gbps": 82.0,
+    "conscious_output_1yr_PB_decimal": 323.47,
+    "conscious_output_1yr_PiB_binary": 287.29,
+    "conscious_output_1yr_nict_2025_min": 42.28,
+    "conscious_output_1yr_1p6T_link_days": 18.72,
+    "conscious_output_pct_intl_bw_2259Tbps": 0.00363,
+    "cumulative_18yr_brain_TWh": 25877.0,
+    "cumulative_18yr_brain_yr_of_2025_elec_gen": 0.814,
+    "cumulative_18yr_body_TWh": 129386.0,
+    "cumulative_18yr_body_yr_of_2025_elec_gen": 4.07
+  },
+  "all_humanity_combined_8p3B_un_wpp_2026": {
+    "population_B": 8.3,
+    "bio_brain_power_GW": 166.0,
+    "bio_body_power_GW": 830.0,
+    "bio_brain_pct_earth_elec_gen_2025": 4.58,
+    "bio_brain_pct_earth_elec_dem_2025": 5.12,
+    "bio_brain_x_2025_global_DC_55p4GW": 3.0,
+    "bio_brain_x_2026_global_DC_est": [
+      2.57,
+      2.74
+    ],
+    "bio_brain_pct_earth_primary_ei_2025": 0.87,
+    "bio_brain_pct_earth_toa_sunlight": 9.56e-05,
+    "oracle_2026": {
+      "low_1e15": {
+        "total_ops_s": 8.300000000000001e+24,
+        "platforms": {
+          "gb200_nvl72_fp4_120kw_pue115": {
+            "units": 28820000.0,
+            "power_TW": 3.977,
+            "power_GW": 3977.0,
+            "x_earth_elec_gen_2025": 1.1,
+            "x_earth_primary_ei_2025": 0.208,
+            "pct_earth_toa_sunlight": 0.00229,
+            "pct_earth_surface_sunlight": 0.00331,
+            "rack_tile_km2": 18.47,
+            "dc_floor_km2_3p5x": 64.64,
+            "dc_floor_in_manhattans": 1.09,
+            "rack_tile_in_manhattans": 0.312,
+            "solar_farm_mid_7Wm2_km2": 568200.0,
+            "solar_farm_band_km2": [
+              321000.0,
+              812000.0
+            ],
+            "solar_farm_pct_sahara": 6.18
+          },
+          "b200_sxm_fp4_chip135x": {
+            "units": 2306000000.0,
+            "power_TW": 3.113,
+            "power_GW": 3113.0,
+            "x_earth_elec_gen_2025": 0.858,
+            "x_earth_primary_ei_2025": 0.163,
+            "pct_earth_toa_sunlight": 0.00179,
+            "pct_earth_surface_sunlight": 0.00259,
+            "rack_tile_km2": 20.52,
+            "dc_floor_km2_3p5x": 71.82,
+            "dc_floor_in_manhattans": 1.22,
+            "rack_tile_in_manhattans": 0.347,
+            "solar_farm_mid_7Wm2_km2": 444600.0,
+            "solar_farm_band_km2": [
+              251000.0,
+              635000.0
+            ],
+            "solar_farm_pct_sahara": 4.83
+          },
+          "vera_rubin_nvl72_train_227kw_pue115": {
+            "units": 8234000.0,
+            "power_TW": 2.15,
+            "power_GW": 2150.0,
+            "x_earth_elec_gen_2025": 0.593,
+            "x_earth_primary_ei_2025": 0.113,
+            "pct_earth_toa_sunlight": 0.00124,
+            "pct_earth_surface_sunlight": 0.00179,
+            "rack_tile_km2": 5.276,
+            "dc_floor_km2_3p5x": 18.47,
+            "dc_floor_in_manhattans": 0.312,
+            "rack_tile_in_manhattans": 0.0893,
+            "solar_farm_mid_7Wm2_km2": 307100.0,
+            "solar_farm_band_km2": [
+              173000.0,
+              439000.0
+            ],
+            "solar_farm_pct_sahara": 3.34
+          },
+          "vera_rubin_nvl72_inf_190kw_pue115": {
+            "units": 5764000.0,
+            "power_TW": 1.259,
+            "power_GW": 1259.0,
+            "x_earth_elec_gen_2025": 0.347,
+            "x_earth_primary_ei_2025": 0.066,
+            "pct_earth_toa_sunlight": 0.000726,
+            "pct_earth_surface_sunlight": 0.00105,
+            "rack_tile_km2": 3.694,
+            "dc_floor_km2_3p5x": 12.93,
+            "dc_floor_in_manhattans": 0.219,
+            "rack_tile_in_manhattans": 0.0625,
+            "solar_farm_mid_7Wm2_km2": 179900.0,
+            "solar_farm_band_km2": [
+              102000.0,
+              257000.0
+            ],
+            "solar_farm_pct_sahara": 1.96
+          }
+        }
+      },
+      "mid_1e16": {
+        "total_ops_s": 8.3e+25,
+        "platforms": {
+          "gb200_nvl72_fp4_120kw_pue115": {
+            "units": 288200000.0,
+            "power_TW": 39.77,
+            "power_GW": 39770.0,
+            "x_earth_elec_gen_2025": 11.0,
+            "x_earth_primary_ei_2025": 2.08,
+            "pct_earth_toa_sunlight": 0.0229,
+            "pct_earth_surface_sunlight": 0.0331,
+            "rack_tile_km2": 184.7,
+            "dc_floor_km2_3p5x": 646.4,
+            "dc_floor_in_manhattans": 10.9,
+            "rack_tile_in_manhattans": 3.12,
+            "solar_farm_mid_7Wm2_km2": 5682000.0,
+            "solar_farm_band_km2": [
+              3210000.0,
+              8120000.0
+            ],
+            "solar_farm_pct_sahara": 61.8
+          },
+          "b200_sxm_fp4_chip135x": {
+            "units": 23060000000.0,
+            "power_TW": 31.13,
+            "power_GW": 31130.0,
+            "x_earth_elec_gen_2025": 8.58,
+            "x_earth_primary_ei_2025": 1.63,
+            "pct_earth_toa_sunlight": 0.0179,
+            "pct_earth_surface_sunlight": 0.0259,
+            "rack_tile_km2": 205.2,
+            "dc_floor_km2_3p5x": 718.2,
+            "dc_floor_in_manhattans": 12.2,
+            "rack_tile_in_manhattans": 3.47,
+            "solar_farm_mid_7Wm2_km2": 4446000.0,
+            "solar_farm_band_km2": [
+              2510000.0,
+              6350000.0
+            ],
+            "solar_farm_pct_sahara": 48.3
+          },
+          "vera_rubin_nvl72_train_227kw_pue115": {
+            "units": 82340000.0,
+            "power_TW": 21.5,
+            "power_GW": 21500.0,
+            "x_earth_elec_gen_2025": 5.93,
+            "x_earth_primary_ei_2025": 1.13,
+            "pct_earth_toa_sunlight": 0.0124,
+            "pct_earth_surface_sunlight": 0.0179,
+            "rack_tile_km2": 52.76,
+            "dc_floor_km2_3p5x": 184.7,
+            "dc_floor_in_manhattans": 3.12,
+            "rack_tile_in_manhattans": 0.893,
+            "solar_farm_mid_7Wm2_km2": 3071000.0,
+            "solar_farm_band_km2": [
+              1730000.0,
+              4390000.0
+            ],
+            "solar_farm_pct_sahara": 33.4
+          },
+          "vera_rubin_nvl72_inf_190kw_pue115": {
+            "units": 57640000.0,
+            "power_TW": 12.59,
+            "power_GW": 12590.0,
+            "x_earth_elec_gen_2025": 3.47,
+            "x_earth_primary_ei_2025": 0.66,
+            "pct_earth_toa_sunlight": 0.00726,
+            "pct_earth_surface_sunlight": 0.0105,
+            "rack_tile_km2": 36.94,
+            "dc_floor_km2_3p5x": 129.3,
+            "dc_floor_in_manhattans": 2.19,
+            "rack_tile_in_manhattans": 0.625,
+            "solar_farm_mid_7Wm2_km2": 1799000.0,
+            "solar_farm_band_km2": [
+              1020000.0,
+              2570000.0
+            ],
+            "solar_farm_pct_sahara": 19.6
+          }
+        }
+      },
+      "high_1e17": {
+        "total_ops_s": 8.300000000000001e+26,
+        "platforms": {
+          "gb200_nvl72_fp4_120kw_pue115": {
+            "units": 2882000000.0,
+            "power_TW": 397.7,
+            "power_GW": 397700.0,
+            "x_earth_elec_gen_2025": 110.0,
+            "x_earth_primary_ei_2025": 20.8,
+            "pct_earth_toa_sunlight": 0.229,
+            "pct_earth_surface_sunlight": 0.331,
+            "rack_tile_km2": 1847.0,
+            "dc_floor_km2_3p5x": 6464.0,
+            "dc_floor_in_manhattans": 109.0,
+            "rack_tile_in_manhattans": 31.2,
+            "solar_farm_mid_7Wm2_km2": 56820000.0,
+            "solar_farm_band_km2": [
+              32100000.0,
+              81200000.0
+            ],
+            "solar_farm_pct_sahara": 618.0
+          },
+          "b200_sxm_fp4_chip135x": {
+            "units": 230600000000.0,
+            "power_TW": 311.2,
+            "power_GW": 311200.0,
+            "x_earth_elec_gen_2025": 85.8,
+            "x_earth_primary_ei_2025": 16.3,
+            "pct_earth_toa_sunlight": 0.179,
+            "pct_earth_surface_sunlight": 0.259,
+            "rack_tile_km2": 2052.0,
+            "dc_floor_km2_3p5x": 7182.0,
+            "dc_floor_in_manhattans": 122.0,
+            "rack_tile_in_manhattans": 34.7,
+            "solar_farm_mid_7Wm2_km2": 44460000.0,
+            "solar_farm_band_km2": [
+              25100000.0,
+              63500000.0
+            ],
+            "solar_farm_pct_sahara": 483.0
+          },
+          "vera_rubin_nvl72_train_227kw_pue115": {
+            "units": 823400000.0,
+            "power_TW": 215.0,
+            "power_GW": 215000.0,
+            "x_earth_elec_gen_2025": 59.3,
+            "x_earth_primary_ei_2025": 11.3,
+            "pct_earth_toa_sunlight": 0.124,
+            "pct_earth_surface_sunlight": 0.179,
+            "rack_tile_km2": 527.6,
+            "dc_floor_km2_3p5x": 1847.0,
+            "dc_floor_in_manhattans": 31.2,
+            "rack_tile_in_manhattans": 8.93,
+            "solar_farm_mid_7Wm2_km2": 30710000.0,
+            "solar_farm_band_km2": [
+              17300000.0,
+              43900000.0
+            ],
+            "solar_farm_pct_sahara": 334.0
+          },
+          "vera_rubin_nvl72_inf_190kw_pue115": {
+            "units": 576400000.0,
+            "power_TW": 125.9,
+            "power_GW": 125900.0,
+            "x_earth_elec_gen_2025": 34.7,
+            "x_earth_primary_ei_2025": 6.6,
+            "pct_earth_toa_sunlight": 0.0726,
+            "pct_earth_surface_sunlight": 0.105,
+            "rack_tile_km2": 369.4,
+            "dc_floor_km2_3p5x": 1293.0,
+            "dc_floor_in_manhattans": 21.9,
+            "rack_tile_in_manhattans": 6.25,
+            "solar_farm_mid_7Wm2_km2": 17990000.0,
+            "solar_farm_band_km2": [
+              10200000.0,
+              25700000.0
+            ],
+            "solar_farm_pct_sahara": 196.0
+          }
+        }
+      }
+    },
+    "bio_efficient_oracle": {
+      "low_50_TOP_J": {
+        "low_1e15": {
+          "power_GW": 166.0,
+          "power_TW": 0.166,
+          "pct_earth_elec_gen_2025": 4.58,
+          "x_2025_global_DC_55p4GW": 3.0,
+          "solar_farm_mid_7Wm2_km2": 23700.0
+        },
+        "mid_1e16": {
+          "power_GW": 1660.0,
+          "power_TW": 1.66,
+          "pct_earth_elec_gen_2025": 45.8,
+          "x_2025_global_DC_55p4GW": 30.0,
+          "solar_farm_mid_7Wm2_km2": 237000.0
+        },
+        "high_1e17": {
+          "power_GW": 16600.0,
+          "power_TW": 16.6,
+          "pct_earth_elec_gen_2025": 458.0,
+          "x_2025_global_DC_55p4GW": 300.0,
+          "solar_farm_mid_7Wm2_km2": 2370000.0
+        }
+      },
+      "mid_500_TOP_J": {
+        "low_1e15": {
+          "power_GW": 16.6,
+          "power_TW": 0.0166,
+          "pct_earth_elec_gen_2025": 0.458,
+          "x_2025_global_DC_55p4GW": 0.3,
+          "solar_farm_mid_7Wm2_km2": 2370.0
+        },
+        "mid_1e16": {
+          "power_GW": 166.0,
+          "power_TW": 0.166,
+          "pct_earth_elec_gen_2025": 4.58,
+          "x_2025_global_DC_55p4GW": 3.0,
+          "solar_farm_mid_7Wm2_km2": 23700.0
+        },
+        "high_1e17": {
+          "power_GW": 1660.0,
+          "power_TW": 1.66,
+          "pct_earth_elec_gen_2025": 45.8,
+          "x_2025_global_DC_55p4GW": 30.0,
+          "solar_farm_mid_7Wm2_km2": 237000.0
+        }
+      },
+      "high_5000_TOP_J": {
+        "low_1e15": {
+          "power_GW": 1.66,
+          "power_TW": 0.00166,
+          "pct_earth_elec_gen_2025": 0.0458,
+          "x_2025_global_DC_55p4GW": 0.03,
+          "solar_farm_mid_7Wm2_km2": 237.0
+        },
+        "mid_1e16": {
+          "power_GW": 16.6,
+          "power_TW": 0.0166,
+          "pct_earth_elec_gen_2025": 0.458,
+          "x_2025_global_DC_55p4GW": 0.3,
+          "solar_farm_mid_7Wm2_km2": 2370.0
+        },
+        "high_1e17": {
+          "power_GW": 166.0,
+          "power_TW": 0.166,
+          "pct_earth_elec_gen_2025": 4.58,
+          "x_2025_global_DC_55p4GW": 3.0,
+          "solar_farm_mid_7Wm2_km2": 23700.0
+        }
+      }
+    },
+    "landauer_oracle": {
+      "low_1e15": {
+        "power_300K_W": 23829.12,
+        "power_310K_W": 24635.34,
+        "ratio_vs_bio_164GW_300K": 6970000.0
+      },
+      "mid_1e16": {
+        "power_300K_W": 238291.25,
+        "power_310K_W": 246353.43,
+        "ratio_vs_bio_164GW_300K": 697000.0
+      },
+      "high_1e17": {
+        "power_300K_W": 2382912.47,
+        "power_310K_W": 2463534.35,
+        "ratio_vs_bio_164GW_300K": 69700.0
+      }
+    },
+    "storage_humanity": {
+      "total_neocortex_mid_ZB": 714.32,
+      "total_neocortex_bartol_ZB": 731.44,
+      "total_whole_brain_upper_ZB": 4762.1,
+      "x_idc_installed_storagesphere_13ZB": 54.9,
+      "x_idc_created_2026_datasphere_274ZB": 2.6,
+      "hbm3e_b200_180GB_gpus": 3968000000000.0,
+      "hbm3e_refresh_power_GW_at_1p04e_11_W_b": 59400.0,
+      "hbm4_rubin_288GB_gpus": 2480000000000.0,
+      "ssd_61p44TB_u2_drives": 11630000000.0,
+      "ssd_61p44TB_olympic_pools": 489.0,
+      "ssd_122p88TB_u2_drives": 5813000000.0,
+      "ssd_122p88TB_vol_m3": 611800.0,
+      "ssd_122p88TB_olympic_pools": 245.0,
+      "ssd_122p88TB_idle_powered_GW": 29.1,
+      "ssd_245p76TB_e3l_drives": 2907000000.0,
+      "ssd_245p76TB_olympic_pools": 211.0,
+      "bare_bics8_nand_vol_m3": 12480.0,
+      "bare_bics8_nand_olympic_pools": 4.99,
+      "silica_fused_4p84TB_plates": 147600000000.0,
+      "silica_fused_olympic_pools": 1700.0,
+      "dna_fountain_mass_kg": 3322.0,
+      "dna_fountain_vol_m3": 1.95,
+      "dry_ssdna_mass_kg": 1.566,
+      "dry_ssdna_vol_liters": 0.921
+    },
+    "wiring_white_matter_ly_age20": [
+      130.7,
+      154.4
+    ],
+    "wiring_white_matter_ly_age80": [
+      71.9,
+      85.3
+    ],
+    "wiring_age20_x_proxima_centauri_4p24ly": [
+      30.8,
+      36.4
+    ],
+    "conscious_output_Gbps": 83.0,
+    "conscious_output_1yr_PB_decimal": 327.41,
+    "conscious_output_1yr_PiB_binary": 290.8,
+    "conscious_output_1yr_nict_2025_min": 42.8,
+    "conscious_output_1yr_1p6T_link_days": 18.95,
+    "conscious_output_pct_intl_bw_2259Tbps": 0.00367,
+    "cumulative_18yr_brain_TWh": 26193.0,
+    "cumulative_18yr_brain_yr_of_2025_elec_gen": 0.824,
+    "cumulative_18yr_body_TWh": 130964.0,
+    "cumulative_18yr_body_yr_of_2025_elec_gen": 4.12
+  },
+  "timelines_2026_2050": {
+    "baseline_2026_b200_fp4_eff_TOP_J": 2.667,
+    "baseline_2026_rubin_train_maxp_eff_TOP_J": 4.509,
+    "multiples_from_b200_fp4_eff": {
+      "to_brain_1e15_50_TOP_J": 18.75,
+      "to_brain_1e16_500_TOP_J": 187.5,
+      "to_brain_1e17_5000_TOP_J": 1875.0,
+      "to_landauer_300K": 130600000.0
+    },
+    "hardware_only_post_dennard": {
+      "conservative_1p25x_yr": {
+        "yrs_to_500_TOP_J": 23.5,
+        "year_500_TOP_J": 2049.5,
+        "yrs_to_5000_TOP_J": 33.8,
+        "yrs_to_landauer_smooth_BREAKS": 83.7
+      },
+      "moderate_1p40x_yr": {
+        "yrs_to_500_TOP_J": 15.6,
+        "year_500_TOP_J": 2041.6,
+        "yrs_to_5000_TOP_J": 22.4
+      },
+      "recent_precision_sprint_2p0x_yr_ONE_TIME": {
+        "note": "H100 BF16 (0.42) -> B200 FP4 (2.67) = 6.37x in ~2.5 yr (~2.1x/yr), BUT precision halving (FP32->BF16->FP8->FP4->1.58b) is a finite one-time bonus that saturates!",
+        "yrs_if_miraculously_sustained_to_500": 7.6
+      }
+    },
+    "algorithmic_only_epoch_ai": {
+      "halving_months_mid": 8.0,
+      "halving_months_95ci": [
+        5.0,
+        14.0
+      ],
+      "annual_gain_mid": 2.828,
+      "annual_gain_95ci": [
+        1.811,
+        5.278
+      ],
+      "ten_yr_mult_mid": 32768,
+      "ten_yr_mult_95ci": [
+        380.4,
+        16777216
+      ],
+      "yrs_to_187p5x_eff_compute_mid": 5.0,
+      "yrs_to_187p5x_95ci": [
+        3.1,
+        8.8
+      ],
+      "breakdown_warning": "Smooth extrapolation BREAKS DOWN because (1) algorithmic efficiency reduces ops-needed-for-task rather than Joules-per-transistor-toggle, (2) gains conflate data quality/curation (data wall!), (3) Gundlach et al. (2025, arXiv:2511.21622) show scale-dependence, and (4) post-2024 reasoning models trade pre-training FLOPs for RL & test-time inference tokens."
+    },
+    "stacked_hw_plus_algo_effective_capability_per_W": {
+      "conservative_1p20_x_1p81": {
+        "annual_mult": 2.17,
+        "yrs_to_187p5x": 6.7,
+        "yrs_to_10000x": 11.9
+      },
+      "mid_1p30_x_2p83": {
+        "annual_mult": 3.68,
+        "yrs_to_187p5x": 4.0,
+        "yrs_to_10000x": 7.1
+      },
+      "optimistic_1p40_x_5p28": {
+        "annual_mult": 7.39,
+        "yrs_to_187p5x": 2.6,
+        "yrs_to_10000x": 4.6
+      },
+      "caveat": "Applies to task-level capability per watt, NOT raw transistor fJ/op; real deployments lag lab records by 5–15 years."
+    },
+    "engineering_lag_paradigm_windows": [
+      {
+        "paradigm": "FP4 / Ternary BitNet b1.58 + HBM4 + Rack Liquid",
+        "lab_to_prod_lag_yr": "1–3",
+        "deployment_window": "2026–2029",
+        "realistic_ceiling_TOP_J": "5–20 (sys)"
+      },
+      {
+        "paradigm": "CPO / Optical Interposers (<1 pJ/bit)",
+        "lab_to_prod_lag_yr": "3–8",
+        "deployment_window": "2026–2038",
+        "realistic_ceiling": "0.5–1 pJ/bit chiplet shoreline (~10^6× above 1 photon/bit)"
+      },
+      {
+        "paradigm": "Project Silica & Borosilicate Cold Glass",
+        "lab_to_prod_lag_yr": "3–7",
+        "deployment_window": "2028–2035",
+        "realistic_ceiling": "10,000+ yr WORM, 8.85–10.1 nJ/bit optical write"
+      },
+      {
+        "paradigm": "Wafer-Scale / Monolithic 3D / Digital SRAM CIM",
+        "lab_to_prod_lag_yr": "4–10",
+        "deployment_window": "2028–2036",
+        "realistic_ceiling_TOP_J": "20–100 (chip)"
+      },
+      {
+        "paradigm": "Analog In-Memory Computing (RRAM / PCM)",
+        "lab_to_prod_lag_yr": "6–12",
+        "deployment_window": "2030–2042",
+        "realistic_ceiling_TOP_J": "60–150 macro / ~15–60 full chip (ADC/DAC overhead)"
+      },
+      {
+        "paradigm": "Enzymatic DNA Synthesis Archive (TdT + CMOS)",
+        "lab_to_prod_lag_yr": "5–15",
+        "deployment_window": "2030–2045",
+        "realistic_ceiling": "$1–10/GB target, 10^3–10^4× SSD density"
+      },
+      {
+        "paradigm": "Photonic Tensor Cores (MZI / Microring)",
+        "lab_to_prod_lag_yr": "8–15",
+        "deployment_window": "2032–2045",
+        "realistic_ceiling_TOP_J": "100–1,000 optical core (excl. DAC/ADC & laser WPE)"
+      },
+      {
+        "paradigm": "Thermodynamic / Probabilistic (TSU, narrow workloads)",
+        "lab_to_prod_lag_yr": "3–10",
+        "deployment_window": "2027–2040",
+        "realistic_ceiling": "sampling/diffusion specialty, not general GEMM"
+      },
+      {
+        "paradigm": "Reversible / Adiabatic CMOS",
+        "lab_to_prod_lag_yr": "12–25+",
+        "deployment_window": "2035–2055+",
+        "realistic_ceiling_TOP_J": "500–10,000+ (only path past Landauer)"
+      },
+      {
+        "paradigm": "Superconducting RSFQ / AQFP (4 K)",
+        "lab_to_prod_lag_yr": "10–25+",
+        "deployment_window": "2035–2055+",
+        "realistic_ceiling_TOP_J": "10,000 chip -> 10–33 wall-plug (300–1,000× Carnot penalty!)"
+      }
+    ]
+  },
+  "missing_frontiers_verified": {
+    "new_chips_and_models_2025_2026": {
+      "amd_mi455x_helios": "432 GB HBM4, 23.3 TB/s, 40.3 PF MXFP4, 2,500 W TBP; Helios 72-GPU rack 248–256 kW",
+      "nvidia_groq3_lpx": "Dec 2025 ~$20B non-exclusive IP license; Aug 2026 prod; 500 MB SRAM/chip, 1,200 TF FP8, 256 LPUs/rack",
+      "etched_sohu": "Hardwired Transformer ASIC (vendor claim >500k tok/s Llama 70B/8-chip — NO independent MLPerf/ML.ENERGY verification)",
+      "frontier_models": {
+        "deepseek_r1": {
+          "release": "Jan 2025",
+          "base": "DeepSeek-V3 (671B/37B MoE)",
+          "note": "RL + cold-start reasoning post-training (up to 32k CoT) on top of V3 base; exact RL GPU-hours not fully disclosed.",
+          "confidence": "official"
+        },
+        "deepseek_v3_2": {
+          "release": "2025/2026",
+          "note": "Adds DeepSeek Sparse Attention (DSA) for 128K context + ~1T continued pre-training tokens & 85k+ synthetic agent envs.",
+          "confidence": "third-party-est"
+        },
+        "llama_4_scout": {
+          "release": "Apr 2025",
+          "total_params_b": 109,
+          "active_params_b": 17,
+          "tokens_t": 40,
+          "h100_gpu_hrs": 5000000.0,
+          "flops_6nd": 4.08e+24,
+          "energy_dc_pue115_gwh": 7.33,
+          "context_tokens": 10000000.0,
+          "confidence": "official"
+        },
+        "llama_4_maverick": {
+          "release": "Apr 2025",
+          "total_params_b": 400,
+          "active_params_b": 17,
+          "tokens_t": 22,
+          "h100_gpu_hrs": 2380000.0,
+          "flops_6nd": 2.244e+24,
+          "energy_dc_pue115_gwh": 3.49,
+          "context_tokens": 1000000.0,
+          "confidence": "official"
+        },
+        "llama_4_behemoth": {
+          "release": "2025 (teacher)",
+          "total_params_b": 2000,
+          "active_params_b": 288,
+          "flops_est": 5e+25,
+          "confidence": "third-party-est"
+        },
+        "gpt_4_5": {
+          "release": "Feb 2025",
+          "flops_est_epoch": 3.8e+26,
+          "note": "Epoch AI estimate (~125 days); pre-training peak before RL shift.",
+          "confidence": "third-party-est"
+        },
+        "grok_3": {
+          "release": "Feb 2025",
+          "flops_est_epoch": 3.5e+26,
+          "note": "First model in Epoch AI dataset decisively >1e26 FLOPs.",
+          "confidence": "third-party-est"
+        },
+        "grok_4": {
+          "release": "Jul 2025",
+          "compute_cost_est_usd_b": 0.5,
+          "note": "High-1e26 FLOP regime per Epoch AI.",
+          "confidence": "third-party-est"
+        },
+        "gemini_2_5_pro": {
+          "release": "2025",
+          "flops_est_epoch": 6.6e+25,
+          "confidence": "third-party-est"
+        },
+        "gpt_5": {
+          "release": "2025",
+          "flops_est_epoch": 5e+25,
+          "note": "Epoch AI estimates LESS total compute than GPT-4.5 due to shift from massive pre-training to heavy RL/post-training scaling.",
+          "confidence": "third-party-est"
+        },
+        "claude_4_opus_and_gemini_3_pro": {
+          "release": "2025-2026",
+          "flops_tier": "1e25-1e26 FLOP regime (undisclosed exact)",
+          "confidence": "third-party-est"
+        }
+      },
+      "bitnet_b158_2b4t": {
+        "model": "Microsoft BitNet b1.58 2B4T (Apr 2025, arXiv:2504.12285)",
+        "weights": "{-1, 0, +1} -> log2(3) = 1.58 bits/param",
+        "size_gb": 0.4,
+        "cpu_energy_reduction_pct": "70-80%+ via bitnet.cpp (replaces FP MACs with integer add/sub/skip)",
+        "confidence": "peer-reviewed",
+        "source": "https://arxiv.org/abs/2504.12285"
+      }
+    },
+    "new_storage_2025_2026": {
+      "solidigm_122TB_u2": "D5-P5336 122.88 TB U.2 (9.34e12 b/cm³)",
+      "kioxia_245TB_e3l": "LC9 245.76 TB E3.L 2T (1.08e13 b/cm³)",
+      "seagate_mozaic4_40TB": "40 TB+ HAMR 3.5-inch (8.19e11 b/cm³)",
+      "hbm4_jesd270_4": "Apr 2025 JEDEC standard: 2,048-bit, 36/48/64 GB, 2.0–3.3 TB/s/stack",
+      "project_silica_nature_2026": "Feb 2026 Nature (10.1038/s41586-025-10042-w): 4.84 TB fused silica (10.1 nJ/b) + 2.02 TB borosilicate (8.85 nJ/b), >10,000 yr",
+      "enzymatic_dna_2026": {
+        "key_players": [
+          "DNA Script (SYNTAX benchtop TdT with reversibly terminated nucleotides)",
+          "Twist Bioscience (silicon-based EDS 3.0 enzymatic/conjugate synthesis)",
+          "Atlas Data Storage (spun out of Twist Bioscience, $155M seed 2025; imec semiconductor chip partnership; Atlas Eon 100 platform claiming ~1,000x tape density)",
+          "Evonetix & Catalog (alternative microfluidic / combinatorial approaches)"
+        ],
+        "typical_cycle_time_s_per_nt": [
+          10,
+          20
+        ],
+        "oligo_benchtop_cost_USD_per_base": "<0.01 (general biotech, still orders of magnitude above $1/GB archival target)",
+        "archival_target_cost_USD_per_GB": 1.0,
+        "sequencing_read_cost_benchmark": "~$30/Gb (~$250/GB raw before ECC overhead) fully burdened commercial sequencing service (incl. library prep, labor, instrument amortization & overhead), vs reagent/consumable-only Illumina NovaSeq X Plus (~$1.50-4.00/Gb) and Oxford Nanopore PromethION (~$5-10/Gb) listed below.",
+        "dna_data_storage_alliance_outlook": "Commercial enterprise cold-archive ramp projected ~3-5 years out (late 2020s-early 2030s) as CMOS-integrated parallel enzymatic synthesis matures.",
+        "audit_warning": "Rejected unverified low-quality journal claim of '$0.05/MB' / '3.6 bits/nt' enzymatic synthesis — not corroborated by Atlas, Twist, DNA Script, or Nature/Science literature.",
+        "source_url": "https://dnastoragealliance.org/",
+        "confidence": "third-party-est"
+      }
+    },
+    "new_networking_2025_2026": {
+      "nvlink_6": "3.6 TB/s/GPU, 259.2 TB/s (2.074 Pbps) rack agg bidir on VR200 NVL72",
+      "lpo_and_cpo": "1.6T LPO (7.5–10 pJ/bit); NVIDIA Quantum-X/Spectrum-X Photonics CPO (~3.1–5.6 pJ/bit); TSMC COUPE 3.2 -> 6.4 -> 51.2 Tbps",
+      "hollow_core_fiber": "Azure DNANF 0.091 dB/km, 0.997c, 15,000 km deployed; NYC–London GC 5,570 km: 27.3 -> 18.6 ms one-way"
+    },
+    "biological_mechanisms_beyond_dna": {
+      "synaptic_information_capacity": {
+        "bartol_2015_bits_per_syn": 4.7,
+        "bartol_2015_states": 26,
+        "bartol_2015_doi": "10.7554/eLife.10778",
+        "samavat_2024_bits_per_syn_range": [
+          4.1,
+          4.59
+        ],
+        "samavat_2024_states": 24,
+        "samavat_2024_citation": "Samavat, Bartol, Harris & Sejnowski (2024), 'Synaptic Information Storage Capacity Measured with Information Theory', Neural Computation",
+        "audit_update": "ADDITION: Updated Bartol et al. (2015) signal-detection estimate (4.7 bits) with Samavat et al. (2024) Shannon information theory update (4.1-4.59 bits across 24 non-overlapping dendritic spine volume bins).",
+        "total_brain_capacity_at_1p5e14_neocortex_syn": {
+          "anatomical_scope": "1.5e14 synapses = neocortex alone (aligned with compute_verified.json); whole-brain incl. cerebellum (~80% of 86.1B neurons) spans 1e14-1e15 synapses.",
+          "samavat_low_4p1_TB": 76.9,
+          "samavat_high_4p59_TB": 86.1,
+          "bartol_4p7_TB": 88.1,
+          "volumetric_bits_per_cm3_1400cm3": [
+            439000000000.0,
+            504000000000.0
+          ]
+        },
+        "whole_brain_upper_bound_sensitivity_1e15_syn": {
+          "synapses": 1000000000000000.0,
+          "samavat_high_4p59_TB": 573.75,
+          "samavat_high_bits_per_cm3_1400cm3": 3280000000000.0,
+          "bartol_4p7_TB": 587.5,
+          "bartol_4p7_bits_per_cm3_1400cm3": 3360000000000.0,
+          "note_vs_bics8_nand": "Even at 1e15 whole-brain synapses (4.59 bits/syn), BiCS8 2Tb QLC bare-die (4.58e14 bits/cm3) is still ~139.7x denser (136.4x vs 4.7 bits/syn)."
+        },
+        "note_vs_bics8_nand": "At neocortical baseline (~1.5e14 syn, 4.1-4.59 bits/syn -> 4.39-4.92e11 bits/cm3; Bartol 4.7b -> 5.04e11), BiCS8 2Tb QLC bare-die (4.58e14 bits/cm3) is ~910x-1,040x denser (vs draft 3.33e14 -> ~670x). At 1e15 whole-brain upper bound, BiCS8 remains ~136x-140x denser.",
+        "confidence": "peer-reviewed"
+      },
+      "epigenetic_cpg_methylation": {
+        "grch38_cpg_sites_million": 29.4,
+        "t2t_chm13_cpg_sites_million": [
+          32,
+          34
+        ],
+        "draft_cpg_million": 28,
+        "writable_MB_per_haploid_genome_at_1bit_per_cpg": [
+          3.7,
+          4.25
+        ],
+        "audit_update": "Updated GRCh38 (~28-29.4M CpG) to complete T2T-CHM13 gapless assembly (32-34M CpG sites, ~68M cytosines across both strands).",
+        "confidence": "peer-reviewed"
+      },
+      "protein_prion_memory": {
+        "examples": "CaMKII holoenzyme phosphorylation switches, CPEB self-templating prion-like translation regulators",
+        "timescale": "hours to lifetimes",
+        "note": "Order-of-magnitude ~10^4-10^5 bits/um^3 conceptual estimate; no consensus exact bit count per cell",
+        "confidence": "third-party-est"
+      },
+      "adaptive_immune_vdj_and_crispr": {
+        "vdj_theoretical_combinatorial_diversity": "1e11 to 1e13 possible BCR/TCR sequences",
+        "vdj_empirical_circulating_clonotypes": "1e7 to 1e8 unique clonotypes typically active in an individual at one time (e.g., ~11-12M IgG/BCR baseline subsets)",
+        "crispr_note": "Bacterial/archaeal hereditary append-only archive of viral spacer DNA",
+        "audit_update": "Clarified theoretical potential (10^11-10^13) vs active circulating repertoire (10^7-10^8).",
+        "confidence": "peer-reviewed"
+      }
+    },
+    "compute_frontiers_incl_thermodynamic_photonic_cryo": [
+      {
+        "tier": "Today (2026): B200 FP4 Real-World",
+        "horizon": "2026",
+        "tops_per_w": [
+          2.67,
+          2.67
+        ],
+        "fj_per_op": [
+          375,
+          375
+        ],
+        "scope": "system (MFU=40%, 1.35x)",
+        "status": "deployed",
+        "confidence": "official"
+      },
+      {
+        "tier": "Near-Term: Rubin NVL72 / MI455X + FP4 / BitNet b1.58",
+        "horizon": "2026-2029",
+        "tops_per_w": [
+          5.0,
+          20.0
+        ],
+        "fj_per_op": [
+          50,
+          200
+        ],
+        "scope": "system (est.)",
+        "status": "early deployment",
+        "confidence": "projected-range",
+        "catch": "Rubin NVFP4 peak is ~15-28 TOP/J die, ~4.7-8.2 TOP/J real-world (MFU 40%, 1.35x)! Draft's '15-50 die / 6-20 real' is slightly optimistic at top end unless BitNet/ternary adds ~2-3x."
+      },
+      {
+        "tier": "Wafer-Scale + Monolithic 3D + Digital SRAM CIM",
+        "horizon": "2027-2035",
+        "tops_per_w": [
+          20.0,
+          100.0
+        ],
+        "fj_per_op": [
+          10,
+          50
+        ],
+        "scope": "chip/macro",
+        "status": "R&D / early",
+        "confidence": "projected-range",
+        "catch": "Thermal density across 3D stacked dies."
+      },
+      {
+        "tier": "Event-Driven Neuromorphic (95-99% Sparsity)",
+        "horizon": "2026-2040",
+        "tops_per_w": [
+          50.0,
+          300.0
+        ],
+        "fj_per_op": [
+          3.3,
+          20
+        ],
+        "scope": "effective dense-equiv",
+        "status": "prototype (Hala Point = 15 TOPS/W DNN)",
+        "confidence": "projected-range",
+        "catch": "Training/mapping arbitrary Transformers; digital CMOS base limits dense switching."
+      },
+      {
+        "tier": "Analog In-Memory Computing (RRAM / PCM)",
+        "horizon": "2028-2040",
+        "tops_per_w_macro": [
+          60.0,
+          150.0
+        ],
+        "tops_per_w_full_chip_note": "Full-chip typically 2x-5x lower than isolated macro due to 50-70% ADC/DAC power overhead!",
+        "fj_per_op_macro": [
+          6.7,
+          16.7
+        ],
+        "status": "ISSCC / Nature lab chips",
+        "confidence": "peer-reviewed",
+        "catch": "Draft quoted '100-500 TOPS/W (array)' — measured RRAM/PCM macros at ISSCC 2024-2026 typically span 60-150+ TOPS/W (higher only for 1-bit/binary or excluding ADC/DAC). IR drop, drift, write endurance."
+      },
+      {
+        "tier": "Photonic Tensor Cores (MZI / Microring)",
+        "horizon": "2030-2045",
+        "tops_per_w_core": [
+          100.0,
+          1000.0
+        ],
+        "fj_per_op_core": [
+          1,
+          10
+        ],
+        "scope": "optical core only",
+        "status": "lab / pilot (Lightmatter Envise/Passage)",
+        "confidence": "projected-range",
+        "catch": "Electro-optic DAC/ADC + laser wall-plug efficiency (~10-30%) + large waveguide area per weight."
+      },
+      {
+        "tier": "Thermodynamic / Probabilistic Computing (TSU)",
+        "horizon": "2026-2040",
+        "status": "early silicon: Extropic X0/XTR-0 (2025), Z1 tape-out & $75M CHIPS LOI (2026); Normal Computing CN101 digital thermodynamic ASIC",
+        "confidence": "projected-range",
+        "catch": "Claims up to ~1,000x on probabilistic sampling / diffusion workloads, NOT general dense deterministic Transformer GEMMs!"
+      },
+      {
+        "tier": "Reversible / Adiabatic CMOS",
+        "horizon": "2035-2050+",
+        "tops_per_w": [
+          500.0,
+          10000.0
+        ],
+        "fj_per_op": [
+          0.1,
+          2
+        ],
+        "scope": "theoretical/early",
+        "status": "research",
+        "confidence": "projected-range",
+        "catch": "Only way past Landauer floor; resonant power clocks, slow switching speeds, area overhead."
+      },
+      {
+        "tier": "Superconducting RSFQ / AQFP (4 K)",
+        "horizon": "2035-2050+",
+        "tops_per_w_chip_4k": [
+          10000.0,
+          10000.0
+        ],
+        "carnot_cryo_penalty_w_per_w": [
+          300,
+          1000
+        ],
+        "tops_per_w_wall_plug": [
+          10.0,
+          33.3
+        ],
+        "fj_per_op_wall_plug": [
+          30,
+          100
+        ],
+        "status": "research",
+        "confidence": "peer-reviewed",
+        "catch": "4 K refrigeration Carnot + practical penalty (300-1,000 W wall per 1 W heat removed at 4 K, typical mid ~500 W/W) collapses 10,000 TOPS/W on-chip to ~10-33 TOPS/W at wall plug!"
+      },
+      {
+        "tier": "Continual / Online Learning & Sample Efficiency",
+        "horizon": "2026-2050+",
+        "status": "open grand challenge",
+        "confidence": "projected-range",
+        "catch": "Stability-plasticity / catastrophic forgetting; recent approaches include Google Nested Learning (NeurIPS), Memory Sparse Attention (MSA), test-time training. Closing the ~10^3-10^5x linguistic sample-efficiency gap may matter more than hardware fJ/op!"
+      }
+    ]
+  },
+  "plain_english_analogies": {
+    "single_human_landauer_vs_b200": "If a single brain at 10¹⁶ OP/s hit Landauer's absolute physics floor (28.7 µW), one AAA alkaline battery (~1.5 Wh) could power it continuously for nearly 6 years (5.96 yr)!",
+    "humanity_landauer_235kW": "All 8.2 billion human brains combined (164 GW today — ~3× every data center on Earth) running at the 300 K Landauer floor would take just 235.4 kW — virtually the exact power draw of ONE single Vera Rubin NVL72 rack (227 kW Max-P) today!",
+    "humanity_dna_fountain_3p3t": "All 8.2 billion people's neocortical synaptic memories (~706 ZB, 54× all persistent digital storage ever installed) packed into DNA Fountain molecules would weigh 3.28 metric tons — about the weight of one pickup truck — fitting in 1.93 m³ (a small hot tub).",
+    "humanity_dry_ssdna_1p55kg": "At the theoretical dry ssDNA limit (456 EB/g), all of humanity's neocortical weights fit in 1.55 kg (~0.91 L) — literally less than a single 1-liter Nalgene water bottle.",
+    "humanity_1yr_conscious_in_nict_fiber": "Every conscious bit generated by all 8.2 billion humans for an ENTIRE YEAR (~323.5 PB at 10 bits/s each) travels through ONE hair-thin 0.125 mm NICT 2025 19-core optical fiber in 42.3 minutes — less time than a sitcom binge.",
+    "humanity_130ly_wiring": "Unspooling the myelinated white-matter wiring of 8.2 billion young-adult brains end-to-end stretches 129–153 light-years (~30× the distance to Proxima Centauri, our nearest star beyond the Sun).",
+    "evolutionary_convergence_30_45x": "One ATP molecule (83 zJ, ~28× Landauer at 37 °C) and one 1550 nm telecom photon (128 zJ, ~45× Landauer at 27 °C) converged independently on the exact same room-temperature stability threshold above thermal noise!",
+    "b200_vs_brain_heat_flux": "A single B200 die packs ~79× more ops/s per cm³ than brain tissue (mid 10¹⁶), but dumps ~4,375× more heat per cm³ (62.5 W/cm³ vs 0.014 W/cm³) — that's why GPUs boil without liquid cooling while your skull gets by on blood flow.",
+    "cryo_carnot_reality_check": "A superconducting 4 K chip hits 10,000 TOPS/W on-chip — 20× ahead of your brain — until the 300–1,000× refrigerator wall-plug penalty pulls it down to 10–33 TOPS/W, losing badly to an ordinary brain at room temperature."
+  },
+  "audit_discrepancies_caught_and_fixed": [
+    {
+      "id": "FIX-01",
+      "source": "verify_calcs.py L59-60",
+      "severity": "critical",
+      "summary": "TPU v7 Ironwood FLOPs doubled (4,614 BF16 / 9,228 FP8 vs official 2,307 BF16 / 4,614 FP8); fixed + Superpod ~10 MW / 9,216 chips anchor added."
+    },
+    {
+      "id": "FIX-02",
+      "source": "draft .md L131,137",
+      "severity": "critical",
+      "summary": "Human 18-yr linguistic tokens overstated 5–10× (1.2B = 144k words/day nonstop); corrected to 103M–137M LENA spoken / 100M–500M w/ reading & media -> LLMs use 30,000×–150,000× more tokens."
+    },
+    {
+      "id": "FIX-03",
+      "source": "verify_calcs.py L68",
+      "severity": "critical",
+      "summary": "Intel Hala Point '39 Petaops' (15 TOPS/W × 2,600 W) does not exist; peak is 20 POp/s @ 2,600 W max, >15 TOPS/W DNN at lower draw."
+    },
+    {
+      "id": "FIX-04",
+      "source": "draft .md L207 & script L182",
+      "severity": "critical",
+      "summary": "Cell nucleus DNA gravimetric density (2.3e21 bits/g) exceeded dry dsDNA physical ceiling (1.853e21 bits/g = 231.6 EB/g); corrected + diploid mass = 6.91 pg."
+    },
+    {
+      "id": "FIX-05",
+      "source": "verify_calcs.py L191-192",
+      "severity": "critical",
+      "summary": "Archival FoM script computed e_10yr and never used it, mixing 1 s / 10 yr / 80 yr / 100 yr / 10,000 yr lifetimes under a '10-yr eval' header; replaced with consistent 10-yr and 1,000-yr windows."
+    },
+    {
+      "id": "FIX-06",
+      "source": "compute_verified.json L1985 (pre-fix)",
+      "severity": "moderate",
+      "summary": "Verifier caught Epoch AI 10-yr 95% CI typo ('141×' instead of 2^(120/14) = 380.4×); fixed in source JSON + master."
+    },
+    {
+      "id": "FIX-07",
+      "source": "draft .md L83,90,122",
+      "severity": "moderate",
+      "summary": "Rubin R100 NVFP4 train is 35 PF dense (2× FP8 17.5 PF), NOT 25 PF; Vera Rubin NVL72 rack spans 187–230 kW (~1,800–2,300 W/GPU)."
+    },
+    {
+      "id": "FIX-08",
+      "source": "draft .md L125",
+      "severity": "moderate",
+      "summary": "100k B200 cluster in GB200 NVL72 racks (120–132 kW/72 GPUs) draws 166.7–183.3 MW IT / 191.7–210.8 MW DC @ PUE 1.15 (9.6M–10.5M brains, vs draft 172.5 MW / 8.6M)."
+    },
+    {
+      "id": "FIX-09",
+      "source": "draft .md L132,136 + compute_verified (pre-fix)",
+      "severity": "moderate",
+      "summary": "DeepSeek-V3 pre-train (2.664M H800-hr -> 1.73 GWh chip / 3.91 GWh DC = 4.28 pJ/FLOP, exact match to Llama 3.1!) separated from total incl. ctx/post (2.788M hr -> 4.09 GWh DC); pure 6·N_act·D MFU = 17.3% SXM FP8 (~20–23% w/ attn+MTP)."
+    },
+    {
+      "id": "FIX-10",
+      "source": "draft .md L84,145,318",
+      "severity": "moderate",
+      "summary": "Cerebras WSE-3 125 PF is sparse (dense ~62.5 PF, 2.72 TOP/J); multi-GPU b=1 405B floor @ 60% TP eff = ~228 J/tok BF16 / ~114 J/tok FP8; ISSCC 2024–26 multibit analog CIM macros = 60–150+ TOPS/W (not 100–500)."
+    },
+    {
+      "id": "FIX-11",
+      "source": "verify_calcs.py L174",
+      "severity": "moderate",
+      "summary": "SRAM static leakage script had 1e-9 W/bit vs table 1e-10 W/bit (0.8–1 mW/MB); fixed + N2 GAA added."
+    },
+    {
+      "id": "FIX-12",
+      "source": "draft .md L201,203,204,277",
+      "severity": "moderate",
+      "summary": "BiCS8 2Tb QLC ~22.9 Gb/mm² -> ~4.58e14 b/cm³ (beats neocortex synapses ~930–1,040×, whole-brain upper ~140×!); HDD write split (3.94 nJ/b seq vs 3.24 µJ/b rand 4KB); Silica Nature Feb 2026 split fused (4.84 TB, 10.1 nJ/b) vs borosilicate (2.02 TB, 8.85 nJ/b); NYC–London hollow-core GC 5,570 km = 27.3->18.6 ms (draft 24.5->16.7 used 5,000 km)."
+    },
+    {
+      "id": "FIX-13",
+      "source": "storage_net_verified (pre-fix)",
+      "severity": "minor",
+      "summary": "Aligned DNA Fountain multiples (626,124× vs 61.44 TB, 313,062× vs 122.88 TB), clarified $30/Gb commercial vs reagent-only sequencing, aligned neocortex vs whole-brain synapse upper bound (573.75 TB), and separated 8,760 h vs 365.25 d TW basis on EI 602 EJ."
+    },
+    {
+      "id": "FIX-14",
+      "source": "Biosphere DNA / Bremermann",
+      "severity": "trap-prevented",
+      "summary": "Biosphere DNA mass = 5.72e10 metric tons (57 BILLION, not million!). Both Bremermann conventions documented (c²/h = 1.356e50 vs c²/(h ln 2) = 1.957e50 b/s/kg)."
+    }
+  ],
+  "open_uncertainties": [
+    "Rubin R100 standalone TDP (1,800–2,300 W OEM range) & 50 PF NVFP4 inference sparsity footnote (50/35 = 1.43×).",
+    "Google TPU v7 Ironwood standalone chip TDP (600–960 W inferred; Superpod ceiling 1,085 W/chip).",
+    "Closed 2025/2026 frontier model FLOPs (GPT-4.5/5, Grok 3/4, Gemini 2.5/3, Claude 4).",
+    "Whole-brain human synapse count (1.5e14 neocortex vs 1e14–1e15 incl. cerebellum) & Carlsmith (2020) FLOP/s band (10^13–10^17).",
+    "Exact BiCS8 2Tb QLC die mm² & absolute NAND pJ/bit program energy.",
+    "NICT 2023/2025 fiber EDFA/DSP wall-plug system power (50–200 pJ/bit est.) & Project Silica full laser wall-plug overhead.",
+    "Chemical phosphoramidite DNA synthesis J/bit (0.1–10 mJ/bit hardware est.) & rejection of unverified '$0.05/MB' claim.",
+    "Cell nucleus diameter (6–10 µm -> 2.4e19–1.13e20 bits/cm³) & population-average white matter (age 20 vs age 80).",
+    "No independent MLPerf/ML.ENERGY benchmarks yet for Etched Sohu or thermodynamic ASICs (Extropic Z1, Normal CN101)."
+  ]
+}

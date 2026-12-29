@@ -83,3 +83,8 @@
   for = "/the-scale-of-ai-vs-humanity/og-card.png"
   [headers.values]
     Cache-Control = "public, max-age=604800"
+
+[[headers]]
+  for = "/the-scale-of-ai-vs-humanity/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"

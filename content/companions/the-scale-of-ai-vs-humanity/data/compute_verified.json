@@ -1,0 +1,2265 @@
+{
+  "meta": {
+    "schema_version": "1.0.0",
+    "audit_date": "2026-12-25",
+    "baseline_year": 2026,
+    "author": "fact-compute",
+    "scope": "Compute, flagship AI chips, frontier LLM training & inference, software/algorithmic efficiency, human brain baseline, 2026-2050 compute frontiers",
+    "confidence_taxonomy": [
+      "official",
+      "peer-reviewed",
+      "third-party-est",
+      "projected-range"
+    ],
+    "constants": {
+      "kB_J_K": 1.380649e-23,
+      "T_room_K": 300.0,
+      "T_body_K": 310.15,
+      "E_landauer_300K_J": 2.870978885078724e-21,
+      "E_landauer_300K_zJ": 2.871,
+      "E_landauer_310K_J": 2.9681136706905537e-21,
+      "E_landauer_310K_zJ": 2.9681,
+      "landauer_300K_ops_per_s_per_W": 3.4831325482652566e+20,
+      "NA_per_mol": 6.02214076e+23,
+      "E_ATP_50kJ_mol_J": 8.302695335869234e-20,
+      "sec_per_year": 31557600.0
+    }
+  },
+  "chips": {
+    "nvidia_h100_sxm5": {
+      "name": "NVIDIA H100 SXM5",
+      "vendor": "NVIDIA",
+      "release_year": 2022,
+      "process": "TSMC 4N",
+      "tdp_w": 700,
+      "tdp_status": "official",
+      "hbm_type": "HBM3",
+      "hbm_gb": 80,
+      "hbm_bw_tb_s": 3.35,
+      "form_factor": "SXM5 module (8-GPU HGX/DGX H100 baseboard ~10.2 kW max)",
+      "est_pkg_vol_cm3": 8.0,
+      "vol_note": "Approximate module/active stack volume used in draft comparison (die 814 mm^2); not full chassis volume",
+      "modes": {
+        "bf16_dense": {
+          "peak_ops_s": 989400000000000.0,
+          "precision": "BF16/FP16 dense",
+          "confidence": "official",
+          "derived": {
+            "peak_top_per_j": 1.413,
+            "peak_fj_per_op": 707.499,
+            "peak_x_landauer_300k": 246431451.76730132,
+            "compute_density_ops_s_cm3": 123675000000000.0,
+            "power_density_w_cm3": 87.5,
+            "real_world_mfu": 0.4,
+            "real_world_sys_overhead": 1.35,
+            "real_world_top_per_j": 0.419,
+            "real_world_fj_per_op": 2387.811,
+            "real_world_x_landauer_300k": 831706149.7146422,
+            "gap_vs_brain_1e15": 119.39,
+            "gap_vs_brain_1e16": 1193.91,
+            "gap_vs_brain_1e17": 11939.05
+          }
+        },
+        "bf16_sparse": {
+          "peak_ops_s": 1978900000000000.0,
+          "precision": "BF16/FP16 2:4 sparse",
+          "confidence": "official",
+          "derived": {
+            "peak_top_per_j": 2.827,
+            "peak_fj_per_op": 353.732,
+            "peak_x_landauer_300k": 123209499.40803878,
+            "compute_density_ops_s_cm3": 247362500000000.0,
+            "power_density_w_cm3": 87.5,
+            "real_world_mfu": 0.4,
+            "real_world_sys_overhead": 1.35,
+            "real_world_top_per_j": 0.838,
+            "real_world_fj_per_op": 1193.845,
+            "real_world_x_landauer_300k": 415832060.5021309,
+            "gap_vs_brain_1e15": 59.69,
+            "gap_vs_brain_1e16": 596.92,
+            "gap_vs_brain_1e17": 5969.23
+          }
+        },
+        "fp8_dense": {
+          "peak_ops_s": 1978900000000000.0,
+          "precision": "FP8 dense",
+          "confidence": "official",
+          "derived": {
+            "peak_top_per_j": 2.827,
+            "peak_fj_per_op": 353.732,
+            "peak_x_landauer_300k": 123209499.40803878,
+            "compute_density_ops_s_cm3": 247362500000000.0,
+            "power_density_w_cm3": 87.5,
+            "real_world_mfu": 0.4,
+            "real_world_sys_overhead": 1.35,
+            "real_world_top_per_j": 0.838,
+            "real_world_fj_per_op": 1193.845,
+            "real_world_x_landauer_300k": 415832060.5021309,
+            "gap_vs_brain_1e15": 59.69,
+            "gap_vs_brain_1e16": 596.92,
+            "gap_vs_brain_1e17": 5969.23
+          }
+        },
+        "fp8_sparse": {
+          "peak_ops_s": 3957800000000000.0,
+          "precision": "FP8 2:4 sparse",
+          "confidence": "official",
+          "derived": {
+            "peak_top_per_j": 5.654,
+            "peak_fj_per_op": 176.866,
+            "peak_x_landauer_300k": 61604749.70401939,
+            "compute_density_ops_s_cm3": 494725000000000.0,
+            "power_density_w_cm3": 87.5,
+            "real_world_mfu": 0.4,
+            "real_world_sys_overhead": 1.35,
+            "real_world_top_per_j": 1.675,
+            "real_world_fj_per_op": 596.923,
+            "real_world_x_landauer_300k": 207916030.25106546,
+            "gap_vs_brain_1e15": 29.85,
+            "gap_vs_brain_1e16": 298.46,
+            "gap_vs_brain_1e17": 2984.61
+          }
+        }
+      },
+      "fp32_tflops": 67,
+      "fp64_tflops": 34,
+      "fp64_tensor_tflops": 67,
+      "note": "Official NVIDIA H100 datasheet lists 989.4 TF BF16 dense (1,978.9 sparse) and 1,978.9 TF FP8 dense (3,957.8 sparse). Note: some secondary sites flip dense/sparse labels on 1,979 TF; double-check Hopper specs.",
+      "sources": [
+        {
+          "label": "NVIDIA H100 Tensor Core GPU Datasheet / Architecture",
+          "url": "https://www.nvidia.com/en-us/data-center/h100/",
+          "confidence": "official"
+        }
+      ]
+    },
+    "nvidia_h800_sxm": {
+      "name": "NVIDIA H800 SXM (80GB)",
+      "vendor": "NVIDIA",
+      "release_year": 2023,
+      "process": "TSMC 4N",
+      "tdp_w": 700,
+      "tdp_status": "official",
+      "hbm_type": "HBM3",
+      "hbm_gb": 80,
+      "hbm_bw_tb_s": 3.35,
+      "nvlink_bw_gb_s": 400,
+      "note": "Export-controlled Hopper variant used for DeepSeek-V3/R1. Retains H100 SXM5 FP8/BF16 Tensor Core peak (989 TF BF16 / 1,979 TF FP8 dense), while NVLink bidir is cut from 900 GB/s to 400 GB/s (and FP64 capped). Contrast with PCIe H800/H100 (756 TF BF16 / 1,513 TF FP8 dense).",
+      "modes": {
+        "bf16_dense": {
+          "peak_ops_s": 989400000000000.0,
+          "precision": "BF16/FP16 dense",
+          "confidence": "third-party-est",
+          "derived": {
+            "peak_top_per_j": 1.413,
+            "peak_fj_per_op": 707.499,
+            "peak_x_landauer_300k": 246431451.76730132,
+            "compute_density_ops_s_cm3": 123675000000000.0,
+            "power_density_w_cm3": 87.5,
+            "real_world_mfu": 0.4,
+            "real_world_sys_overhead": 1.35,
+            "real_world_top_per_j": 0.419,
+            "real_world_fj_per_op": 2387.811,
+            "real_world_x_landauer_300k": 831706149.7146422,
+            "gap_vs_brain_1e15": 119.39,
+            "gap_vs_brain_1e16": 1193.91,
+            "gap_vs_brain_1e17": 11939.05
+          }
+        },
+        "fp8_dense": {
+          "peak_ops_s": 1978900000000000.0,
+          "precision": "FP8 dense",
+          "confidence": "third-party-est",
+          "derived": {
+            "peak_top_per_j": 2.827,
+            "peak_fj_per_op": 353.732,
+            "peak_x_landauer_300k": 123209499.40803878,
+            "compute_density_ops_s_cm3": 247362500000000.0,
+            "power_density_w_cm3": 87.5,
+            "real_world_mfu": 0.4,
+            "real_world_sys_overhead": 1.35,
+            "real_world_top_per_j": 0.838,
+            "real_world_fj_per_op": 1193.845,
+            "real_world_x_landauer_300k": 415832060.5021309,
+            "gap_vs_brain_1e15": 59.69,
+            "gap_vs_brain_1e16": 596.92,
+            "gap_vs_brain_1e17": 5969.23
+          }
+        }
+      },
+      "sources": [
+        {
+          "label": "Epoch AI DeepSeek-V3 compute analysis",
+          "url": "https://epoch.ai/",
+          "confidence": "third-party-est"
+        }
+      ]
+    },
+    "nvidia_b200_sxm": {
+      "name": "NVIDIA B200 SXM (HGX/DGX)",
+      "vendor": "NVIDIA",
+      "release_year": 2024,
+      "process": "TSMC 4NP (dual-die)",
+      "transistors_b": 208,
+      "tdp_w": 1000,
+      "tdp_status": "official",
+      "hbm_type": "HBM3e",
+      "hbm_gb": 180,
+      "hbm_gb_note": "180 GB HBM3e usable/shipping spec on HGX/DGX B200 (192 GB physical on GB200 superchip SKU / 186 GB usable)",
+      "hbm_bw_tb_s": 8.0,
+      "est_pkg_vol_cm3": 16.0,
+      "modes": {
+        "bf16_dense": {
+          "peak_ops_s": 2250000000000000.0,
+          "precision": "BF16/FP16 dense",
+          "confidence": "official",
+          "derived": {
+            "peak_top_per_j": 2.25,
+            "peak_fj_per_op": 444.444,
+            "peak_x_landauer_300k": 154805891.0340114,
+            "compute_density_ops_s_cm3": 140625000000000.0,
+            "power_density_w_cm3": 62.5,
+            "real_world_mfu": 0.4,
+            "real_world_sys_overhead": 1.35,
+            "real_world_top_per_j": 0.667,
+            "real_world_fj_per_op": 1500.0,
+            "real_world_x_landauer_300k": 522469882.2397885,
+            "gap_vs_brain_1e15": 75.0,
+            "gap_vs_brain_1e16": 750.0,
+            "gap_vs_brain_1e17": 7500.0
+          }
+        },
+        "fp8_dense": {
+          "peak_ops_s": 4500000000000000.0,
+          "precision": "FP8 dense",
+          "confidence": "official",
+          "derived": {
+            "peak_top_per_j": 4.5,
+            "peak_fj_per_op": 222.222,
+            "peak_x_landauer_300k": 77402945.5170057,
+            "compute_density_ops_s_cm3": 281250000000000.0,
+            "power_density_w_cm3": 62.5,
+            "real_world_mfu": 0.4,
+            "real_world_sys_overhead": 1.35,
+            "real_world_top_per_j": 1.333,
+            "real_world_fj_per_op": 750.0,
+            "real_world_x_landauer_300k": 261234941.11989424,
+            "gap_vs_brain_1e15": 37.5,
+            "gap_vs_brain_1e16": 375.0,
+            "gap_vs_brain_1e17": 3750.0
+          }
+        },
+        "fp4_dense": {
+          "peak_ops_s": 9000000000000000.0,
+          "precision": "FP4 dense",
+          "confidence": "official",
+          "derived": {
+            "peak_top_per_j": 9.0,
+            "peak_fj_per_op": 111.111,
+            "peak_x_landauer_300k": 38701472.75850285,
+            "compute_density_ops_s_cm3": 562500000000000.0,
+            "power_density_w_cm3": 62.5,
+            "real_world_mfu": 0.4,
+            "real_world_sys_overhead": 1.35,
+            "real_world_top_per_j": 2.667,
+            "real_world_fj_per_op": 375.0,
+            "real_world_x_landauer_300k": 130617470.55994712,
+            "gap_vs_brain_1e15": 18.75,
+            "gap_vs_brain_1e16": 187.5,
+            "gap_vs_brain_1e17": 1875.0
+          }
+        },
+        "fp4_sparse": {
+          "peak_ops_s": 1.8e+16,
+          "precision": "FP4 2:4 sparse",
+          "confidence": "official",
+          "derived": {
+            "peak_top_per_j": 18.0,
+            "peak_fj_per_op": 55.556,
+            "peak_x_landauer_300k": 19350736.379251424,
+            "compute_density_ops_s_cm3": 1125000000000000.0,
+            "power_density_w_cm3": 62.5,
+            "real_world_mfu": 0.4,
+            "real_world_sys_overhead": 1.35,
+            "real_world_top_per_j": 5.333,
+            "real_world_fj_per_op": 187.5,
+            "real_world_x_landauer_300k": 65308735.27997356,
+            "gap_vs_brain_1e15": 9.38,
+            "gap_vs_brain_1e16": 93.75,
+            "gap_vs_brain_1e17": 937.5
+          }
+        }
+      },
+      "note": "HGX/DGX B200 SXM is rated at 1,000 W (2.25/4.5/9.0 PF dense). Contrast with GB200 Superchip B200 GPU SKU at 1,200 W (2.5/5.0/10.0 PF dense, 192 GB physical / 186 GB usable HBM3e). DGX B200 8-GPU chassis is 10U (444 mm H x 482 mm W x 897 mm D), ~14.3 kW max.",
+      "sources": [
+        {
+          "label": "NVIDIA Blackwell Architecture / DGX B200",
+          "url": "https://www.nvidia.com/en-us/data-center/dgx-b200/",
+          "confidence": "official"
+        }
+      ]
+    },
+    "nvidia_gb200_nvl72": {
+      "name": "NVIDIA GB200 NVL72 (Rack-Scale)",
+      "vendor": "NVIDIA",
+      "release_year": 2025,
+      "gpus": 72,
+      "cpus": 36,
+      "cpu_type": "Grace ARM Neoverse V2",
+      "rack_power_kw_range": [
+        120,
+        132
+      ],
+      "rack_power_note": "120 kW nominal NVIDIA design spec; up to 132 kW max/sustained in OEM configs (e.g., HPE/Supermicro). Liquid cooling mandatory.",
+      "rack_dims_mm": {
+        "height": 2236,
+        "width": 600,
+        "depth": 1068
+      },
+      "rack_footprint_m2": 0.6408,
+      "rack_volume_m3": 1.433,
+      "rack_weight_kg_range": [
+        1360,
+        1472
+      ],
+      "rack_u": 48,
+      "hbm_per_gpu_gb_physical": 192,
+      "hbm_per_gpu_gb_usable": 186,
+      "hbm_rack_tb_range": [
+        13.4,
+        13.8
+      ],
+      "hbm_bw_per_gpu_tb_s": 8.0,
+      "hbm_bw_rack_tb_s": 576.0,
+      "nvlink_version": "NVLink 5",
+      "nvlink_per_gpu_tb_s_bidir": 1.8,
+      "nvlink_rack_agg_tb_s": 130.0,
+      "per_gpu_tdp_w": 1200,
+      "per_gpu_rack_avg_w_range": [
+        1666.7,
+        1833.3
+      ],
+      "modes": {
+        "rack_bf16_dense": {
+          "peak_ops_s": 1.8e+17,
+          "precision": "BF16 dense (72 GPUs)",
+          "confidence": "official",
+          "derived": {
+            "peak_top_per_j": 1.5,
+            "peak_fj_per_op": 666.667,
+            "peak_x_landauer_300k": 232208836.5510171,
+            "compute_density_ops_s_cm3": 125610607117.9344,
+            "power_density_w_cm3": 0.084,
+            "real_world_mfu": 0.4,
+            "real_world_sys_overhead": 1.35,
+            "real_world_top_per_j": 0.444,
+            "real_world_fj_per_op": 2250.0,
+            "real_world_x_landauer_300k": 783704823.3596827,
+            "gap_vs_brain_1e15": 112.5,
+            "gap_vs_brain_1e16": 1125.0,
+            "gap_vs_brain_1e17": 11250.0
+          }
+        },
+        "rack_fp8_dense": {
+          "peak_ops_s": 3.6e+17,
+          "precision": "FP8 dense (72 GPUs)",
+          "confidence": "official",
+          "derived": {
+            "peak_top_per_j": 3.0,
+            "peak_fj_per_op": 333.333,
+            "peak_x_landauer_300k": 116104418.27550855,
+            "compute_density_ops_s_cm3": 251221214235.8688,
+            "power_density_w_cm3": 0.084,
+            "real_world_mfu": 0.4,
+            "real_world_sys_overhead": 1.35,
+            "real_world_top_per_j": 0.889,
+            "real_world_fj_per_op": 1125.0,
+            "real_world_x_landauer_300k": 391852411.67984134,
+            "gap_vs_brain_1e15": 56.25,
+            "gap_vs_brain_1e16": 562.5,
+            "gap_vs_brain_1e17": 5625.0
+          }
+        },
+        "rack_fp4_dense": {
+          "peak_ops_s": 7.2e+17,
+          "precision": "FP4 dense (72 GPUs)",
+          "confidence": "official",
+          "derived": {
+            "peak_top_per_j": 6.0,
+            "peak_fj_per_op": 166.667,
+            "peak_x_landauer_300k": 58052209.13775428,
+            "compute_density_ops_s_cm3": 502442428471.7376,
+            "power_density_w_cm3": 0.084,
+            "real_world_mfu": 0.4,
+            "real_world_sys_overhead": 1.35,
+            "real_world_top_per_j": 1.778,
+            "real_world_fj_per_op": 562.5,
+            "real_world_x_landauer_300k": 195926205.83992067,
+            "gap_vs_brain_1e15": 28.12,
+            "gap_vs_brain_1e16": 281.25,
+            "gap_vs_brain_1e17": 2812.5
+          }
+        },
+        "rack_fp4_sparse": {
+          "peak_ops_s": 1.44e+18,
+          "precision": "FP4 2:4 sparse (72 GPUs)",
+          "confidence": "official",
+          "derived": {
+            "peak_top_per_j": 12.0,
+            "peak_fj_per_op": 83.333,
+            "peak_x_landauer_300k": 29026104.56887714,
+            "compute_density_ops_s_cm3": 1004884856943.4752,
+            "power_density_w_cm3": 0.084,
+            "real_world_mfu": 0.4,
+            "real_world_sys_overhead": 1.35,
+            "real_world_top_per_j": 3.556,
+            "real_world_fj_per_op": 281.25,
+            "real_world_x_landauer_300k": 97963102.91996033,
+            "gap_vs_brain_1e15": 14.06,
+            "gap_vs_brain_1e16": 140.62,
+            "gap_vs_brain_1e17": 1406.25
+          }
+        },
+        "gpu_fp4_dense_1200w": {
+          "peak_ops_s": 1e+16,
+          "precision": "FP4 dense (1 GB200 GPU @ 1,200 W)",
+          "confidence": "official",
+          "derived": {
+            "peak_top_per_j": 8.333,
+            "peak_fj_per_op": 120.0,
+            "peak_x_landauer_300k": 41797590.57918307,
+            "compute_density_ops_s_cm3": 625000000000000.0,
+            "power_density_w_cm3": 75.0,
+            "real_world_mfu": 0.4,
+            "real_world_sys_overhead": 1.35,
+            "real_world_top_per_j": 2.469,
+            "real_world_fj_per_op": 405.0,
+            "real_world_x_landauer_300k": 141066868.20474288,
+            "gap_vs_brain_1e15": 20.25,
+            "gap_vs_brain_1e16": 202.5,
+            "gap_vs_brain_1e17": 2025.0
+          }
+        }
+      },
+      "note": "Notice 720 PF / 120 kW = 6.0 TOP/J rack-level peak FP4 dense (vs 9.0 TOP/J B200 bare-GPU peak) because the rack includes 36 Grace CPUs, 9 NVSwitch trays, power shelves, and cooling overhead! At 132 kW: 5.45 TOP/J peak FP4 dense.",
+      "sources": [
+        {
+          "label": "NVIDIA GB200 NVL72 Official Product Page",
+          "url": "https://www.nvidia.com/en-us/data-center/gb200-nvl72/",
+          "confidence": "official"
+        },
+        {
+          "label": "HPE QuickSpecs / SemiAnalysis GB200 NVL72",
+          "url": "https://semianalysis.com/",
+          "confidence": "third-party-est"
+        }
+      ]
+    },
+    "nvidia_rubin_r100": {
+      "name": "NVIDIA Rubin R100 GPU (Vera Rubin)",
+      "vendor": "NVIDIA",
+      "release_year": 2026,
+      "process": "TSMC 3nm (N3P, dual-die)",
+      "transistors_b_est": [
+        280,
+        320
+      ],
+      "tdp_w_range": [
+        1800,
+        2300
+      ],
+      "tdp_w_mid": 2050,
+      "tdp_status": "third-party-est",
+      "tdp_note": "Official single-GPU TDP not published standalone; industry/OEM disclosures put Max-Q profile near ~1,800 W and Max-P ceiling near ~2,300 W (some early leaks cited ~1,500 W). 100% direct liquid cooling mandatory.",
+      "hbm_type": "HBM4",
+      "hbm_gb": 288,
+      "hbm_bw_tb_s": 22.0,
+      "nvlink_version": "NVLink 6",
+      "nvlink_per_gpu_tb_s_bidir": 3.6,
+      "est_pkg_vol_cm3": 20.0,
+      "modes": {
+        "bf16_train": {
+          "peak_ops_s": 4000000000000000.0,
+          "precision": "BF16/FP16",
+          "confidence": "third-party-est",
+          "derived": {
+            "peak_top_per_j": 1.951,
+            "peak_fj_per_op": 512.5,
+            "peak_x_landauer_300k": 178510543.09859437,
+            "compute_density_ops_s_cm3": 200000000000000.0,
+            "power_density_w_cm3": 102.5,
+            "real_world_mfu": 0.4,
+            "real_world_sys_overhead": 1.35,
+            "real_world_top_per_j": 0.578,
+            "real_world_fj_per_op": 1729.688,
+            "real_world_x_landauer_300k": 602473082.957756,
+            "gap_vs_brain_1e15": 86.48,
+            "gap_vs_brain_1e16": 864.84,
+            "gap_vs_brain_1e17": 8648.44
+          }
+        },
+        "fp8_train": {
+          "peak_ops_s": 1.75e+16,
+          "precision": "FP8/FP6 training (dense)",
+          "confidence": "official",
+          "derived": {
+            "peak_top_per_j": 8.537,
+            "peak_fj_per_op": 117.143,
+            "peak_x_landauer_300k": 40802409.851107284,
+            "compute_density_ops_s_cm3": 875000000000000.0,
+            "power_density_w_cm3": 102.5,
+            "real_world_mfu": 0.4,
+            "real_world_sys_overhead": 1.35,
+            "real_world_top_per_j": 2.529,
+            "real_world_fj_per_op": 395.357,
+            "real_world_x_landauer_300k": 137708133.2474871,
+            "gap_vs_brain_1e15": 19.77,
+            "gap_vs_brain_1e16": 197.68,
+            "gap_vs_brain_1e17": 1976.79
+          }
+        },
+        "nvfp4_train_1800w": {
+          "peak_ops_s": 3.5e+16,
+          "precision": "NVFP4 training (dense, Max-Q 1,800 W est.)",
+          "confidence": "official",
+          "derived": {
+            "peak_top_per_j": 19.444,
+            "peak_fj_per_op": 51.429,
+            "peak_x_landauer_300k": 17913253.105364177,
+            "compute_density_ops_s_cm3": 1750000000000000.0,
+            "power_density_w_cm3": 90.0,
+            "real_world_mfu": 0.4,
+            "real_world_sys_overhead": 1.35,
+            "real_world_top_per_j": 5.761,
+            "real_world_fj_per_op": 173.571,
+            "real_world_x_landauer_300k": 60457229.2306041,
+            "gap_vs_brain_1e15": 8.68,
+            "gap_vs_brain_1e16": 86.79,
+            "gap_vs_brain_1e17": 867.86
+          }
+        },
+        "nvfp4_train_2300w": {
+          "peak_ops_s": 3.5e+16,
+          "precision": "NVFP4 training (dense, Max-P 2,300 W est.)",
+          "confidence": "official",
+          "derived": {
+            "peak_top_per_j": 15.217,
+            "peak_fj_per_op": 65.714,
+            "peak_x_landauer_300k": 22889156.745743115,
+            "compute_density_ops_s_cm3": 1750000000000000.0,
+            "power_density_w_cm3": 115.0,
+            "real_world_mfu": 0.4,
+            "real_world_sys_overhead": 1.35,
+            "real_world_top_per_j": 4.509,
+            "real_world_fj_per_op": 221.786,
+            "real_world_x_landauer_300k": 77250904.01688302,
+            "gap_vs_brain_1e15": 11.09,
+            "gap_vs_brain_1e16": 110.89,
+            "gap_vs_brain_1e17": 1108.93
+          }
+        },
+        "nvfp4_inf_1800w": {
+          "peak_ops_s": 5e+16,
+          "precision": "NVFP4 inference (Max-Q 1,800 W est., see sparsity note)",
+          "confidence": "official",
+          "derived": {
+            "peak_top_per_j": 27.778,
+            "peak_fj_per_op": 36.0,
+            "peak_x_landauer_300k": 12539277.173754921,
+            "compute_density_ops_s_cm3": 2500000000000000.0,
+            "power_density_w_cm3": 90.0,
+            "real_world_mfu": 0.4,
+            "real_world_sys_overhead": 1.35,
+            "real_world_top_per_j": 8.23,
+            "real_world_fj_per_op": 121.5,
+            "real_world_x_landauer_300k": 42320060.46142287,
+            "gap_vs_brain_1e15": 6.08,
+            "gap_vs_brain_1e16": 60.75,
+            "gap_vs_brain_1e17": 607.5
+          }
+        },
+        "nvfp4_inf_2300w": {
+          "peak_ops_s": 5e+16,
+          "precision": "NVFP4 inference (Max-P 2,300 W est., see sparsity note)",
+          "confidence": "official",
+          "derived": {
+            "peak_top_per_j": 21.739,
+            "peak_fj_per_op": 46.0,
+            "peak_x_landauer_300k": 16022409.722020179,
+            "compute_density_ops_s_cm3": 2500000000000000.0,
+            "power_density_w_cm3": 115.0,
+            "real_world_mfu": 0.4,
+            "real_world_sys_overhead": 1.35,
+            "real_world_top_per_j": 6.441,
+            "real_world_fj_per_op": 155.25,
+            "real_world_x_landauer_300k": 54075632.8118181,
+            "gap_vs_brain_1e15": 7.76,
+            "gap_vs_brain_1e16": 77.62,
+            "gap_vs_brain_1e17": 776.25
+          }
+        }
+      },
+      "sparsity_ambiguity_flag": "CRITICAL: Draft claimed 50 PF NVFP4 inf likely includes 2:4 sparsity (~25 PF dense). This is mathematically inconsistent with FP8/FP6 = 17.5 PF dense and NVFP4 train = 35 PF (exact 2x FP8!). The 50/35 = 1.43x ratio is explained in NVIDIA technical analyses by static scaling & absence of backward-pass Random Hadamard transforms during inference (though some secondary press still labels 50 PF 'sparse'). Recommend displaying 35 PF (train) and 50 PF (inf) explicitly rather than guessing 25 PF!",
+      "sources": [
+        {
+          "label": "NVIDIA Vera Rubin Platform / GTC 2026",
+          "url": "https://www.nvidia.com/",
+          "confidence": "official"
+        },
+        {
+          "label": "Lenovo / OEM Vera Rubin NVL72 power envelopes",
+          "url": "https://www.lenovo.com/",
+          "confidence": "third-party-est"
+        }
+      ]
+    },
+    "nvidia_vera_rubin_nvl72": {
+      "name": "NVIDIA Vera Rubin NVL72 (Rack-Scale)",
+      "vendor": "NVIDIA",
+      "release_year": 2026,
+      "gpus": 72,
+      "cpus": 36,
+      "cpu_type": "Vera ARM (88-128 custom cores, LPDDR5X)",
+      "rack_power_kw_range": [
+        187,
+        230
+      ],
+      "rack_power_note": "OEM/Lenovo configs show ~187-190 kW (Max-Q) to ~227-230 kW (Max-P). Do NOT confuse with GB200 NVL72's 120-132 kW!",
+      "hbm_rack_tb": 20.7,
+      "hbm_bw_rack_tb_s": 1584,
+      "nvlink_rack_agg_tb_s_range": [
+        216,
+        260
+      ],
+      "nvlink_rack_agg_note": "72 GPUs x 3.6 TB/s bidir NVLink 6 = 259.2 TB/s (2.074 Pbps) bidirectional (rounded ~260 TB/s, matching storage_net_verified.json!). Lower 216 TB/s figure reflects earlier preliminary/3.0 TB/s-per-GPU revision.",
+      "nomenclature_note": "Early GTC 2025 references said 'NVL144' counting 144 individual dies (72 dual-die Rubin packages). Production rack is designated Vera Rubin NVL72.",
+      "modes": {
+        "rack_fp8_train": {
+          "peak_ops_s": 1.26e+18,
+          "precision": "FP8/FP6 train (72 GPUs)",
+          "confidence": "official",
+          "derived": {
+            "peak_top_per_j": 5.551,
+            "peak_fj_per_op": 180.159,
+            "peak_x_landauer_300k": 62751673.68700104,
+            "compute_density_ops_s_cm3": null,
+            "power_density_w_cm3": null,
+            "real_world_mfu": 0.4,
+            "real_world_sys_overhead": 1.35,
+            "real_world_top_per_j": 1.645,
+            "real_world_fj_per_op": 608.036,
+            "real_world_x_landauer_300k": 211786898.69362852,
+            "gap_vs_brain_1e15": 30.4,
+            "gap_vs_brain_1e16": 304.02,
+            "gap_vs_brain_1e17": 3040.18
+          }
+        },
+        "rack_nvfp4_train": {
+          "peak_ops_s": 2.52e+18,
+          "precision": "NVFP4 train (72 GPUs, 227 kW Max-P)",
+          "confidence": "official",
+          "derived": {
+            "peak_top_per_j": 11.101,
+            "peak_fj_per_op": 90.079,
+            "peak_x_landauer_300k": 31375836.84350052,
+            "compute_density_ops_s_cm3": null,
+            "power_density_w_cm3": null,
+            "real_world_mfu": 0.4,
+            "real_world_sys_overhead": 1.35,
+            "real_world_top_per_j": 3.289,
+            "real_world_fj_per_op": 304.018,
+            "real_world_x_landauer_300k": 105893449.34681426,
+            "gap_vs_brain_1e15": 15.2,
+            "gap_vs_brain_1e16": 152.01,
+            "gap_vs_brain_1e17": 1520.09
+          }
+        },
+        "rack_nvfp4_inf_190kw": {
+          "peak_ops_s": 3.6e+18,
+          "precision": "NVFP4 inf (72 GPUs, 190 kW Max-Q)",
+          "confidence": "official",
+          "derived": {
+            "peak_top_per_j": 18.947,
+            "peak_fj_per_op": 52.778,
+            "peak_x_landauer_300k": 18383199.56028885,
+            "compute_density_ops_s_cm3": null,
+            "power_density_w_cm3": null,
+            "real_world_mfu": 0.4,
+            "real_world_sys_overhead": 1.35,
+            "real_world_top_per_j": 5.614,
+            "real_world_fj_per_op": 178.125,
+            "real_world_x_landauer_300k": 62043298.51597488,
+            "gap_vs_brain_1e15": 8.91,
+            "gap_vs_brain_1e16": 89.06,
+            "gap_vs_brain_1e17": 890.63
+          }
+        },
+        "rack_nvfp4_inf_227kw": {
+          "peak_ops_s": 3.6e+18,
+          "precision": "NVFP4 inf (72 GPUs, 227 kW Max-P)",
+          "confidence": "official",
+          "derived": {
+            "peak_top_per_j": 15.859,
+            "peak_fj_per_op": 63.056,
+            "peak_x_landauer_300k": 21963085.790450364,
+            "compute_density_ops_s_cm3": null,
+            "power_density_w_cm3": null,
+            "real_world_mfu": 0.4,
+            "real_world_sys_overhead": 1.35,
+            "real_world_top_per_j": 4.699,
+            "real_world_fj_per_op": 212.812,
+            "real_world_x_landauer_300k": 74125414.54276998,
+            "gap_vs_brain_1e15": 10.64,
+            "gap_vs_brain_1e16": 106.41,
+            "gap_vs_brain_1e17": 1064.06
+          }
+        }
+      },
+      "sources": [
+        {
+          "label": "NVIDIA Vera Rubin NVL72 Official Product & GTC 2026 Press Brief",
+          "url": "https://www.nvidia.com/en-us/data-center/technologies/rubin/",
+          "url_status": "domain-level (search returned vertex redirect)",
+          "confidence": "official"
+        },
+        {
+          "label": "Lenovo / Tom's Hardware Vera Rubin NVL72 power envelopes (187-230 kW)",
+          "url": "https://www.tomshardware.com/",
+          "confidence": "third-party-est"
+        }
+      ]
+    },
+    "google_tpu_v7_ironwood": {
+      "name": "Google TPU v7 Ironwood (TPU7x)",
+      "vendor": "Google",
+      "release_year": 2025,
+      "process": "Dual-die chiplet (liquid-cooled)",
+      "tdp_w_est_range": [
+        600,
+        960
+      ],
+      "tdp_w_mid_est": 800,
+      "tdp_status": "third-party-est",
+      "superpod_chips": 9216,
+      "superpod_power_mw_approx": 10.0,
+      "superpod_w_per_chip": 1085.1,
+      "tdp_note": "Google Cloud docs do NOT disclose standalone chip TDP. A full 9,216-chip Superpod consumes 'nearly 10 MW' = ~1,085 W/chip INCLUDING hosts, OCS optical switches, cooling pumps, and power shelves. Assuming 1.15-1.45x rack/pod overhead implies ~750-940 W per chip (third-party estimates span 600-960 W). CRITICAL BUG CAUGHT: verify_calcs.py had 2x inflated values (4,614 BF16 / 9,228 FP8)! Official Google Cloud TPU7x specs are 2,307 TF BF16 and 4,614 TF FP8 per chip.",
+      "hbm_type": "HBM3e",
+      "hbm_gib": 192,
+      "hbm_bw_gb_s": 7380,
+      "est_pkg_vol_cm3": 10.0,
+      "modes": {
+        "bf16_dense_600w_est": {
+          "peak_ops_s": 2307000000000000.0,
+          "precision": "BF16 dense (600 W est.)",
+          "confidence": "official",
+          "derived": {
+            "peak_top_per_j": 3.845,
+            "peak_fj_per_op": 260.078,
+            "peak_x_landauer_300k": 90588622.84174919,
+            "compute_density_ops_s_cm3": 230700000000000.0,
+            "power_density_w_cm3": 60.0,
+            "real_world_mfu": 0.4,
+            "real_world_sys_overhead": 1.35,
+            "real_world_top_per_j": 1.139,
+            "real_world_fj_per_op": 877.763,
+            "real_world_x_landauer_300k": 305736602.0909035,
+            "gap_vs_brain_1e15": 43.89,
+            "gap_vs_brain_1e16": 438.88,
+            "gap_vs_brain_1e17": 4388.82
+          }
+        },
+        "fp8_dense_600w_est": {
+          "peak_ops_s": 4614000000000000.0,
+          "precision": "FP8 dense (600 W est.)",
+          "confidence": "official",
+          "derived": {
+            "peak_top_per_j": 7.69,
+            "peak_fj_per_op": 130.039,
+            "peak_x_landauer_300k": 45294311.420874596,
+            "compute_density_ops_s_cm3": 461400000000000.0,
+            "power_density_w_cm3": 60.0,
+            "real_world_mfu": 0.4,
+            "real_world_sys_overhead": 1.35,
+            "real_world_top_per_j": 2.279,
+            "real_world_fj_per_op": 438.882,
+            "real_world_x_landauer_300k": 152868301.04545176,
+            "gap_vs_brain_1e15": 21.94,
+            "gap_vs_brain_1e16": 219.44,
+            "gap_vs_brain_1e17": 2194.41
+          }
+        },
+        "fp8_dense_800w_est": {
+          "peak_ops_s": 4614000000000000.0,
+          "precision": "FP8 dense (800 W est.)",
+          "confidence": "official",
+          "derived": {
+            "peak_top_per_j": 5.768,
+            "peak_fj_per_op": 173.385,
+            "peak_x_landauer_300k": 60392415.227832794,
+            "compute_density_ops_s_cm3": 461400000000000.0,
+            "power_density_w_cm3": 80.0,
+            "real_world_mfu": 0.4,
+            "real_world_sys_overhead": 1.35,
+            "real_world_top_per_j": 1.709,
+            "real_world_fj_per_op": 585.176,
+            "real_world_x_landauer_300k": 203824401.39393568,
+            "gap_vs_brain_1e15": 29.26,
+            "gap_vs_brain_1e16": 292.59,
+            "gap_vs_brain_1e17": 2925.88
+          }
+        },
+        "fp8_dense_960w_est": {
+          "peak_ops_s": 4614000000000000.0,
+          "precision": "FP8 dense (960 W est.)",
+          "confidence": "official",
+          "derived": {
+            "peak_top_per_j": 4.806,
+            "peak_fj_per_op": 208.062,
+            "peak_x_landauer_300k": 72470898.27339935,
+            "compute_density_ops_s_cm3": 461400000000000.0,
+            "power_density_w_cm3": 96.0,
+            "real_world_mfu": 0.4,
+            "real_world_sys_overhead": 1.35,
+            "real_world_top_per_j": 1.424,
+            "real_world_fj_per_op": 702.211,
+            "real_world_x_landauer_300k": 244589281.67272282,
+            "gap_vs_brain_1e15": 35.11,
+            "gap_vs_brain_1e16": 351.11,
+            "gap_vs_brain_1e17": 3511.05
+          }
+        },
+        "fp8_superpod_1085w_sys": {
+          "peak_ops_s": 4614000000000000.0,
+          "precision": "FP8 dense (1,085 W/chip Superpod-level power)",
+          "confidence": "official",
+          "derived": {
+            "peak_top_per_j": 4.253,
+            "peak_fj_per_op": 235.154,
+            "peak_x_landauer_300k": 81907213.15274823,
+            "compute_density_ops_s_cm3": 461400000000000.0,
+            "power_density_w_cm3": 108.5,
+            "real_world_mfu": 0.4,
+            "real_world_sys_overhead": 1.0,
+            "real_world_top_per_j": 1.701,
+            "real_world_fj_per_op": 587.885,
+            "real_world_x_landauer_300k": 204768032.88187054,
+            "gap_vs_brain_1e15": 29.39,
+            "gap_vs_brain_1e16": 293.94,
+            "gap_vs_brain_1e17": 2939.42
+          }
+        }
+      },
+      "sources": [
+        {
+          "label": "Google Cloud TPU7x (Ironwood) Official Documentation",
+          "url": "https://cloud.google.com/tpu/docs/tpu7x",
+          "confidence": "official"
+        },
+        {
+          "label": "SemiAnalysis Ironwood / InferenceX benchmarks",
+          "url": "https://semianalysis.com/",
+          "confidence": "third-party-est"
+        }
+      ]
+    },
+    "google_tpu_v6e_trillium": {
+      "name": "Google TPU v6e (Trillium)",
+      "vendor": "Google",
+      "release_year": 2024,
+      "process": "TSMC 5nm",
+      "tdp_w": 350,
+      "tdp_status": "third-party-est",
+      "hbm_type": "HBM3",
+      "hbm_gb": 32,
+      "hbm_bw_tb_s": 1.64,
+      "est_pkg_vol_cm3": 6.0,
+      "modes": {
+        "bf16_dense": {
+          "peak_ops_s": 918000000000000.0,
+          "precision": "BF16/FP16 dense",
+          "confidence": "official",
+          "derived": {
+            "peak_top_per_j": 2.623,
+            "peak_fj_per_op": 381.264,
+            "peak_x_landauer_300k": 132799171.23015682,
+            "compute_density_ops_s_cm3": 153000000000000.0,
+            "power_density_w_cm3": 58.333,
+            "real_world_mfu": 0.4,
+            "real_world_sys_overhead": 1.35,
+            "real_world_top_per_j": 0.777,
+            "real_world_fj_per_op": 1286.765,
+            "real_world_x_landauer_300k": 448197202.90177935,
+            "gap_vs_brain_1e15": 64.34,
+            "gap_vs_brain_1e16": 643.38,
+            "gap_vs_brain_1e17": 6433.82
+          }
+        },
+        "int8_dense": {
+          "peak_ops_s": 1836000000000000.0,
+          "precision": "INT8 dense",
+          "confidence": "official",
+          "derived": {
+            "peak_top_per_j": 5.246,
+            "peak_fj_per_op": 190.632,
+            "peak_x_landauer_300k": 66399585.61507841,
+            "compute_density_ops_s_cm3": 306000000000000.0,
+            "power_density_w_cm3": 58.333,
+            "real_world_mfu": 0.4,
+            "real_world_sys_overhead": 1.35,
+            "real_world_top_per_j": 1.554,
+            "real_world_fj_per_op": 643.382,
+            "real_world_x_landauer_300k": 224098601.45088968,
+            "gap_vs_brain_1e15": 32.17,
+            "gap_vs_brain_1e16": 321.69,
+            "gap_vs_brain_1e17": 3216.91
+          }
+        }
+      },
+      "sources": [
+        {
+          "label": "Google Cloud TPU v6e Official Docs",
+          "url": "https://cloud.google.com/tpu/docs/v6e",
+          "confidence": "official"
+        }
+      ]
+    },
+    "amd_mi355x": {
+      "name": "AMD Instinct MI355X",
+      "vendor": "AMD",
+      "release_year": 2025,
+      "process": "CDNA 4 (TSMC 3nm/6nm)",
+      "tdp_w": 1400,
+      "tdp_status": "official",
+      "hbm_type": "HBM3e",
+      "hbm_gb": 288,
+      "hbm_bw_tb_s": 8.0,
+      "est_pkg_vol_cm3": 16.0,
+      "modes": {
+        "bf16_dense": {
+          "peak_ops_s": 2516600000000000.0,
+          "precision": "BF16/FP16 matrix dense",
+          "confidence": "official",
+          "derived": {
+            "peak_top_per_j": 1.798,
+            "peak_fj_per_op": 556.306,
+            "peak_x_landauer_300k": 193768797.88489863,
+            "compute_density_ops_s_cm3": 157287500000000.0,
+            "power_density_w_cm3": 87.5,
+            "real_world_mfu": 0.4,
+            "real_world_sys_overhead": 1.35,
+            "real_world_top_per_j": 0.533,
+            "real_world_fj_per_op": 1877.533,
+            "real_world_x_landauer_300k": 653969692.8615329,
+            "gap_vs_brain_1e15": 93.88,
+            "gap_vs_brain_1e16": 938.77,
+            "gap_vs_brain_1e17": 9387.67
+          }
+        },
+        "fp8_dense": {
+          "peak_ops_s": 5033200000000000.0,
+          "precision": "OCP-FP8/MXFP8 matrix dense",
+          "confidence": "official",
+          "derived": {
+            "peak_top_per_j": 3.595,
+            "peak_fj_per_op": 278.153,
+            "peak_x_landauer_300k": 96884398.94244932,
+            "compute_density_ops_s_cm3": 314575000000000.0,
+            "power_density_w_cm3": 87.5,
+            "real_world_mfu": 0.4,
+            "real_world_sys_overhead": 1.35,
+            "real_world_top_per_j": 1.065,
+            "real_world_fj_per_op": 938.767,
+            "real_world_x_landauer_300k": 326984846.43076646,
+            "gap_vs_brain_1e15": 46.94,
+            "gap_vs_brain_1e16": 469.38,
+            "gap_vs_brain_1e17": 4693.83
+          }
+        },
+        "fp8_sparse": {
+          "peak_ops_s": 1.00664e+16,
+          "precision": "OCP-FP8 matrix sparse",
+          "confidence": "official",
+          "derived": {
+            "peak_top_per_j": 7.19,
+            "peak_fj_per_op": 139.077,
+            "peak_x_landauer_300k": 48442199.47122466,
+            "compute_density_ops_s_cm3": 629150000000000.0,
+            "power_density_w_cm3": 87.5,
+            "real_world_mfu": 0.4,
+            "real_world_sys_overhead": 1.35,
+            "real_world_top_per_j": 2.13,
+            "real_world_fj_per_op": 469.383,
+            "real_world_x_landauer_300k": 163492423.21538323,
+            "gap_vs_brain_1e15": 23.47,
+            "gap_vs_brain_1e16": 234.69,
+            "gap_vs_brain_1e17": 2346.92
+          }
+        },
+        "fp4_dense": {
+          "peak_ops_s": 1.00663e+16,
+          "precision": "MXFP4/MXFP6 matrix dense",
+          "confidence": "official",
+          "derived": {
+            "peak_top_per_j": 7.19,
+            "peak_fj_per_op": 139.078,
+            "peak_x_landauer_300k": 48442680.70265498,
+            "compute_density_ops_s_cm3": 629143750000000.0,
+            "power_density_w_cm3": 87.5,
+            "real_world_mfu": 0.4,
+            "real_world_sys_overhead": 1.35,
+            "real_world_top_per_j": 2.13,
+            "real_world_fj_per_op": 469.388,
+            "real_world_x_landauer_300k": 163494047.3714606,
+            "gap_vs_brain_1e15": 23.47,
+            "gap_vs_brain_1e16": 234.69,
+            "gap_vs_brain_1e17": 2346.94
+          }
+        }
+      },
+      "note": "Upgraded draft label 'FP4 dense (est.)' to OFFICIAL per AMD Instinct MI355X datasheet (10.0663 PF MXFP4/MXFP6 dense, 5.0332 PF FP8 dense, 2.5166 PF BF16 dense, 1,400 W TBP). 8-GPU UBB 2.0 platform = 80.5 PF MXFP4 dense, 2.3 TB HBM3e.",
+      "sources": [
+        {
+          "label": "AMD Instinct MI355X Official Datasheet",
+          "url": "https://www.amd.com/en/products/accelerators/instinct/mi350/mi355x.html",
+          "confidence": "official"
+        }
+      ]
+    },
+    "amd_mi455x_and_helios": {
+      "name": "AMD Instinct MI455X (CDNA 5) & Helios Rack",
+      "vendor": "AMD",
+      "release_year": 2026,
+      "process": "CDNA 5 (TSMC 2nm/3nm, ~320B transistors)",
+      "tdp_w": 2500,
+      "tdp_status": "official",
+      "peak_excursion_w": 5000,
+      "hbm_type": "HBM4",
+      "hbm_gb": 432,
+      "hbm_bw_tb_s": 23.3,
+      "helios_rack": {
+        "gpus": 72,
+        "hbm_tb": 31.1,
+        "fp4_eflops": 2.9,
+        "power_kw_dc": 248,
+        "power_kw_ac": 256,
+        "form_factor": "Double-wide Open Rack Wide (ORW), liquid-cooled, supercapacitor shelves for 2x TBP excursions"
+      },
+      "est_pkg_vol_cm3": 24.0,
+      "modes": {
+        "fp8_dense": {
+          "peak_ops_s": 2.01e+16,
+          "precision": "OCP MXFP8/FP8 dense",
+          "confidence": "official",
+          "derived": {
+            "peak_top_per_j": 8.04,
+            "peak_fj_per_op": 124.378,
+            "peak_x_landauer_300k": 43322544.13265244,
+            "compute_density_ops_s_cm3": 837500000000000.0,
+            "power_density_w_cm3": 104.167,
+            "real_world_mfu": 0.4,
+            "real_world_sys_overhead": 1.35,
+            "real_world_top_per_j": 2.382,
+            "real_world_fj_per_op": 419.776,
+            "real_world_x_landauer_300k": 146213586.447702,
+            "gap_vs_brain_1e15": 20.99,
+            "gap_vs_brain_1e16": 209.89,
+            "gap_vs_brain_1e17": 2098.88
+          }
+        },
+        "fp4_dense": {
+          "peak_ops_s": 4.03e+16,
+          "precision": "OCP MXFP4 dense",
+          "confidence": "official",
+          "derived": {
+            "peak_top_per_j": 16.12,
+            "peak_fj_per_op": 62.035,
+            "peak_x_landauer_300k": 21607522.01157107,
+            "compute_density_ops_s_cm3": 1679166666666666.8,
+            "power_density_w_cm3": 104.167,
+            "real_world_mfu": 0.4,
+            "real_world_sys_overhead": 1.35,
+            "real_world_top_per_j": 4.776,
+            "real_world_fj_per_op": 209.367,
+            "real_world_x_landauer_300k": 72925386.78905235,
+            "gap_vs_brain_1e15": 10.47,
+            "gap_vs_brain_1e16": 104.68,
+            "gap_vs_brain_1e17": 1046.84
+          }
+        },
+        "helios_rack_fp4": {
+          "peak_ops_s": 2.9016e+18,
+          "precision": "Helios 72-GPU rack FP4 (~256 kW AC)",
+          "confidence": "official",
+          "derived": {
+            "peak_top_per_j": 11.334,
+            "peak_fj_per_op": 88.227,
+            "peak_x_landauer_300k": 30730697.97201219,
+            "compute_density_ops_s_cm3": null,
+            "power_density_w_cm3": null,
+            "real_world_mfu": 0.4,
+            "real_world_sys_overhead": 1.35,
+            "real_world_top_per_j": 3.358,
+            "real_world_fj_per_op": 297.767,
+            "real_world_x_landauer_300k": 103716105.65554112,
+            "gap_vs_brain_1e15": 14.89,
+            "gap_vs_brain_1e16": 148.88,
+            "gap_vs_brain_1e17": 1488.83
+          }
+        }
+      },
+      "sources": [
+        {
+          "label": "AMD Instinct MI455X (CDNA 5) & Helios ORW Rackscale Architecture Disclosures",
+          "url": "https://www.amd.com/en/products/accelerators/instinct.html",
+          "url_status": "product-family page (search returned vertex redirect)",
+          "confidence": "official"
+        },
+        {
+          "label": "HPE / Supermicro Helios Rack Power Specs (245-256 kW, 2,500 W TBP)",
+          "url": "https://www.hpe.com/",
+          "confidence": "official"
+        }
+      ]
+    },
+    "cerebras_wse3_cs3": {
+      "name": "Cerebras WSE-3 / CS-3",
+      "vendor": "Cerebras",
+      "release_year": 2024,
+      "process": "TSMC 5nm (monolithic 300mm wafer, 46,225 mm^2, 4T transistors, 900K cores)",
+      "on_chip_sram_gb": 44,
+      "sram_bw_pb_s": 21.0,
+      "wafer_power_w_est": 15000,
+      "system_power_w": 23000,
+      "system_form_factor": "15U CS-3 chassis (~70 L draft est.)",
+      "est_sys_vol_cm3": 70000.0,
+      "modes": {
+        "fp16_sparse_sys": {
+          "peak_ops_s": 1.25e+17,
+          "precision": "FP16 sparse (23 kW CS-3 system)",
+          "confidence": "official",
+          "derived": {
+            "peak_top_per_j": 5.435,
+            "peak_fj_per_op": 184.0,
+            "peak_x_landauer_300k": 64089638.888080716,
+            "compute_density_ops_s_cm3": 1785714285714.2856,
+            "power_density_w_cm3": 0.329,
+            "real_world_mfu": 0.4,
+            "real_world_sys_overhead": 1.35,
+            "real_world_top_per_j": 1.61,
+            "real_world_fj_per_op": 621.0,
+            "real_world_x_landauer_300k": 216302531.24727243,
+            "gap_vs_brain_1e15": 31.05,
+            "gap_vs_brain_1e16": 310.5,
+            "gap_vs_brain_1e17": 3105.0
+          }
+        },
+        "fp16_dense_sys": {
+          "peak_ops_s": 6.25e+16,
+          "precision": "FP16/BF16 dense (23 kW CS-3 system)",
+          "confidence": "third-party-est",
+          "derived": {
+            "peak_top_per_j": 2.717,
+            "peak_fj_per_op": 368.0,
+            "peak_x_landauer_300k": 128179277.77616143,
+            "compute_density_ops_s_cm3": 892857142857.1428,
+            "power_density_w_cm3": 0.329,
+            "real_world_mfu": 0.4,
+            "real_world_sys_overhead": 1.35,
+            "real_world_top_per_j": 0.805,
+            "real_world_fj_per_op": 1242.0,
+            "real_world_x_landauer_300k": 432605062.49454486,
+            "gap_vs_brain_1e15": 62.1,
+            "gap_vs_brain_1e16": 621.0,
+            "gap_vs_brain_1e17": 6210.0
+          }
+        },
+        "fp16_sparse_wafer": {
+          "peak_ops_s": 1.25e+17,
+          "precision": "FP16 sparse (~15 kW wafer only)",
+          "confidence": "third-party-est",
+          "derived": {
+            "peak_top_per_j": 8.333,
+            "peak_fj_per_op": 120.0,
+            "peak_x_landauer_300k": 41797590.57918307,
+            "compute_density_ops_s_cm3": 2704164413196322.5,
+            "power_density_w_cm3": 324.5,
+            "real_world_mfu": 0.4,
+            "real_world_sys_overhead": 1.35,
+            "real_world_top_per_j": 2.469,
+            "real_world_fj_per_op": 405.0,
+            "real_world_x_landauer_300k": 141066868.20474288,
+            "gap_vs_brain_1e15": 20.25,
+            "gap_vs_brain_1e16": 202.5,
+            "gap_vs_brain_1e17": 2025.0
+          }
+        }
+      },
+      "note": "Draft compared 125 PF SPARSE FP16 on 23 kW full CS-3 chassis against dense GPU chips. Dense FP16 is ~62.5 PF (2.72 TOP/J full system \u2014 comparable to B200 dense BF16, while winning on 21 PB/s on-wafer SRAM bandwidth!). Note: CS-3 volumetric density in draft uses ~70 L chassis vs ~8-20 cm^3 GPU package (apples-to-oranges unless labeled clearly).",
+      "sources": [
+        {
+          "label": "Cerebras WSE-3 Datasheet",
+          "url": "https://www.cerebras.ai/",
+          "confidence": "official"
+        }
+      ]
+    },
+    "intel_hala_point": {
+      "name": "Intel Hala Point (1,152x Loihi 2)",
+      "vendor": "Intel",
+      "release_year": 2024,
+      "process": "Intel 4 (Loihi 2)",
+      "chips": 1152,
+      "neurons_b": 1.15,
+      "synapses_b": 128,
+      "neuromorphic_cores": 140544,
+      "ancillary_x86_cores": 2300,
+      "system_power_w": 2600,
+      "system_form_factor": "6U chassis (~microwave-sized, ~100 L est.)",
+      "est_sys_vol_cm3": 100000.0,
+      "modes": {
+        "peak_20_petaops_sys": {
+          "peak_ops_s": 2e+16,
+          "precision": "8-bit ops peak (20 Petaops / 2,600 W max)",
+          "confidence": "official",
+          "derived": {
+            "peak_top_per_j": 7.692,
+            "peak_fj_per_op": 130.0,
+            "peak_x_landauer_300k": 45280723.127448335,
+            "compute_density_ops_s_cm3": 200000000000.0,
+            "power_density_w_cm3": 0.026,
+            "real_world_mfu": 1.0,
+            "real_world_sys_overhead": 1.0,
+            "real_world_top_per_j": 7.692,
+            "real_world_fj_per_op": 130.0,
+            "real_world_x_landauer_300k": 45280723.127448335,
+            "gap_vs_brain_1e15": 6.5,
+            "gap_vs_brain_1e16": 65.0,
+            "gap_vs_brain_1e17": 650.0
+          }
+        },
+        "dnn_15_tops_w_metric": {
+          "peak_ops_s": null,
+          "precision": ">15 TOPS/W (INT8 DNN metric at lower operating power/workload, NOT 39 Petaops!)",
+          "confidence": "official",
+          "derived": {
+            "reported_top_per_j": 15.0,
+            "reported_fj_per_op": 66.67
+          }
+        }
+      },
+      "note": "CRITICAL CORRECTION: verify_calcs.py line 68 multiplied 15 TOPS/W x 2,600 W = 39 Petaops, which does NOT exist! Intel's press release states 'up to 20 petaops' AND '>15 TOPS/W' for conventional DNNs (meaning 15 TOPS/W occurs below max 2,600 W chassis draw, e.g., chip/sub-system or lower clock). Also note: Hala Point contains 1.15B neurons (1.3% of a human brain) and 128B synapses (<0.1% of cortex synapses) at 130x human brain power (2,600 W vs 20 W) \u2014 though running 20x faster than biological real-time!",
+      "sources": [
+        {
+          "label": "Intel Newsroom: Hala Point Press Release (Apr 2024)",
+          "url": "https://newsroom.intel.com/",
+          "confidence": "official"
+        }
+      ]
+    },
+    "aws_trainium2": {
+      "name": "AWS Trainium2 (Trn2)",
+      "vendor": "Amazon AWS",
+      "release_year": 2024,
+      "process": "TSMC 5nm",
+      "tdp_w": 500,
+      "tdp_status": "third-party-est",
+      "hbm_type": "HBM3",
+      "hbm_gb": 96,
+      "hbm_bw_tb_s": 2.9,
+      "modes": {
+        "bf16_dense": {
+          "peak_ops_s": 667000000000000.0,
+          "precision": "BF16/FP16 dense",
+          "confidence": "official",
+          "derived": {
+            "peak_top_per_j": 1.334,
+            "peak_fj_per_op": 749.625,
+            "peak_x_landauer_300k": 261104388.9254315,
+            "compute_density_ops_s_cm3": 66700000000000.0,
+            "power_density_w_cm3": 50.0,
+            "real_world_mfu": 0.4,
+            "real_world_sys_overhead": 1.35,
+            "real_world_top_per_j": 0.395,
+            "real_world_fj_per_op": 2529.985,
+            "real_world_x_landauer_300k": 881227312.6233313,
+            "gap_vs_brain_1e15": 126.5,
+            "gap_vs_brain_1e16": 1264.99,
+            "gap_vs_brain_1e17": 12649.93
+          }
+        },
+        "fp8_dense": {
+          "peak_ops_s": 1299000000000000.0,
+          "precision": "FP8 dense",
+          "confidence": "official",
+          "derived": {
+            "peak_top_per_j": 2.598,
+            "peak_fj_per_op": 384.911,
+            "peak_x_landauer_300k": 134069767.06178816,
+            "compute_density_ops_s_cm3": 129900000000000.0,
+            "power_density_w_cm3": 50.0,
+            "real_world_mfu": 0.4,
+            "real_world_sys_overhead": 1.35,
+            "real_world_top_per_j": 0.77,
+            "real_world_fj_per_op": 1299.076,
+            "real_world_x_landauer_300k": 452485463.833535,
+            "gap_vs_brain_1e15": 64.95,
+            "gap_vs_brain_1e16": 649.54,
+            "gap_vs_brain_1e17": 6495.38
+          }
+        }
+      },
+      "sources": [
+        {
+          "label": "AWS Trainium2 specs",
+          "url": "https://aws.amazon.com/machine-learning/trainium/",
+          "confidence": "official"
+        }
+      ]
+    },
+    "aws_trainium3": {
+      "name": "AWS Trainium3 (Trn3)",
+      "vendor": "Amazon AWS",
+      "release_year": 2025,
+      "process": "TSMC 3nm",
+      "tdp_w": 700,
+      "tdp_status": "third-party-est",
+      "tdp_note": "AWS does not disclose standalone chip TDP; ~700 W is a third-party package-tier estimate.",
+      "hbm_type": "HBM3e",
+      "hbm_gb": 144,
+      "hbm_bw_tb_s": 4.9,
+      "modes": {
+        "bf16_dense": {
+          "peak_ops_s": 671000000000000.0,
+          "precision": "BF16/FP16/TF32 dense",
+          "confidence": "third-party-est",
+          "derived": {
+            "peak_top_per_j": 0.959,
+            "peak_fj_per_op": 1043.219,
+            "peak_x_landauer_300k": 363367031.860757,
+            "compute_density_ops_s_cm3": 55916666666666.664,
+            "power_density_w_cm3": 58.333,
+            "real_world_mfu": 0.4,
+            "real_world_sys_overhead": 1.35,
+            "real_world_top_per_j": 0.284,
+            "real_world_fj_per_op": 3520.864,
+            "real_world_x_landauer_300k": 1226363732.530055,
+            "gap_vs_brain_1e15": 176.04,
+            "gap_vs_brain_1e16": 1760.43,
+            "gap_vs_brain_1e17": 17604.32
+          }
+        },
+        "fp8_mxfp4_dense": {
+          "peak_ops_s": 2517000000000000.0,
+          "precision": "FP8/MXFP8/MXFP4 dense",
+          "confidence": "official",
+          "derived": {
+            "peak_top_per_j": 3.596,
+            "peak_fj_per_op": 278.109,
+            "peak_x_landauer_300k": 96869002.13689628,
+            "compute_density_ops_s_cm3": 209750000000000.0,
+            "power_density_w_cm3": 58.333,
+            "real_world_mfu": 0.4,
+            "real_world_sys_overhead": 1.35,
+            "real_world_top_per_j": 1.065,
+            "real_world_fj_per_op": 938.617,
+            "real_world_x_landauer_300k": 326932882.212025,
+            "gap_vs_brain_1e15": 46.93,
+            "gap_vs_brain_1e16": 469.31,
+            "gap_vs_brain_1e17": 4693.09
+          }
+        }
+      },
+      "sources": [
+        {
+          "label": "AWS Trainium3 announcement (Dec 2025)",
+          "url": "https://aws.amazon.com/",
+          "confidence": "official"
+        }
+      ]
+    },
+    "nvidia_groq3_lpx": {
+      "name": "Groq 3 LPU / NVIDIA Groq 3 LPX Rack",
+      "vendor": "NVIDIA / Groq (IP license)",
+      "release_year": 2026,
+      "deal_note": "Dec 24, 2025: ~$20B non-exclusive IP license + talent deal (founder Jonathan Ross & core team joined NVIDIA; Groq remains independent operating GroqCloud). Unveiled GTC Mar 2026; full production Aug 2026.",
+      "process": "Samsung 4nm",
+      "on_chip_sram_mb": 500,
+      "rack_lpus": 256,
+      "rack_sram_gb": 128,
+      "fp8_tflops_per_chip": 1200,
+      "tdp_w": null,
+      "tdp_note": "Standalone Groq 3 LPU TDP not officially published; legacy Groq LPU v1/v2 was 215 W nom / 300 W max (188 TF FP16, 376 TF FP8, 750 TOPS INT8, 230 MB SRAM).",
+      "role": "Deterministic SRAM-only decode accelerator paired with Vera Rubin NVL72 for ultra-low-latency token generation & agentic workflows (no HBM).",
+      "sources": [
+        {
+          "label": "NVIDIA Groq 3 LPX Full-Production Announcement (Aug 2026, Hot Chips) & Dec 2025 $20B Licensing Deal",
+          "url": "https://nvidianews.nvidia.com/",
+          "url_status": "newsroom root (search returned vertex redirect)",
+          "confidence": "official"
+        }
+      ]
+    },
+    "etched_sohu": {
+      "name": "Etched Sohu (Transformer ASIC)",
+      "vendor": "Etched",
+      "release_year": 2026,
+      "hbm_type": "HBM3e",
+      "hbm_gb": 144,
+      "claim_note": "Hardwired Transformer attention ASIC. Vendor claims >500,000 tok/s on Llama 70B per 8-chip node (~20x vs legacy GPUs, ~50% less power). No independent peer-reviewed MLPerf/ML.ENERGY verification available yet \u2014 treat as vendor-claim only.",
+      "confidence": "third-party-est",
+      "sources": [
+        {
+          "label": "Etched Sohu public disclosures",
+          "url": "https://www.etched.com/",
+          "confidence": "third-party-est"
+        }
+      ]
+    }
+  },
+  "human_brain_baseline": {
+    "neurons_total_b": 86.1,
+    "neurons_cerebellum_b": 69.0,
+    "neurons_cerebral_cortex_b": 16.0,
+    "neurons_rest_b": 1.0,
+    "neurons_source": "Azevedo et al. (2009) / Herculano-Houzel (2009), J. Comp. Neurol. (isotropic fractionator)",
+    "synapses_neocortex_approx": 150000000000000.0,
+    "synapses_whole_brain_range": [
+      100000000000000.0,
+      1000000000000000.0
+    ],
+    "synapses_source": "Pakkenberg et al. (2003); Drachman (2005) Neurology (~1.5e14 neocortex alone; cerebellum adds substantial parallel-fiber synapses)",
+    "power_w_resting_adult": 20.0,
+    "power_pct_of_body_bmr": 20.0,
+    "mass_kg": 1.4,
+    "volume_cm3": 1400.0,
+    "attwell_laughlin_2001_signaling_pct": {
+      "action_potentials": 47,
+      "postsynaptic_glutamate": 34,
+      "resting_potential": 13,
+      "glutamate_recycling": 3,
+      "note": "Rodent cortical grey matter signaling-only budget (~3-4 Hz firing); predicts <=15% simultaneously active neurons."
+    },
+    "harris_2012_total_budget_pct": {
+      "signaling": [
+        75,
+        80
+      ],
+      "housekeeping": [
+        20,
+        25
+      ],
+      "source": "Harris, Jolivet & Attwell (2012), Neuron"
+    },
+    "kuzawa_2014_childhood_peak": {
+      "peak_age_yr": "4-5",
+      "pct_of_rmr": 66,
+      "pct_of_tdee": 43,
+      "source": "Kuzawa et al. (2014), PNAS"
+    },
+    "carlsmith_2020_flop_s": {
+      "median_gt_50pct": 1000000000000000.0,
+      "plausible_range": [
+        10000000000000.0,
+        1e+17
+      ],
+      "lt_10pct_above": 1e+21,
+      "source": "Carlsmith / Open Philanthropy (2020), 'How Much Computational Power Does It Take to Match the Human Brain?'",
+      "confidence": "third-party-est"
+    },
+    "zheng_meister_2025_bandwidth": {
+      "conscious_output_bps": 10,
+      "sensory_input_bps": 1000000000.0,
+      "citation": "Zheng & Meister (2025; epub Dec 2024), Neuron 113(2):192-204, DOI: 10.1016/j.neuron.2024.11.008",
+      "confidence": "peer-reviewed"
+    },
+    "compute_tiers": {
+      "low_carlsmith_median": {
+        "ops_s": 1000000000000000.0,
+        "label": "Carlsmith (2020) >50% median functional anchor",
+        "top_per_j": 50.0,
+        "fj_per_op": 20.0,
+        "x_landauer_300k": 6966265.096530513,
+        "x_landauer_310k": 6738286.406445765,
+        "ops_s_cm3": 714285714285.7142,
+        "w_cm3": 0.014285714285714285
+      },
+      "mid_synaptic_analog": {
+        "ops_s": 1e+16,
+        "label": "Mid synaptic + analog dendritic/receptor nonlinearity",
+        "top_per_j": 500.0,
+        "fj_per_op": 2.0,
+        "x_landauer_300k": 696626.5096530513,
+        "x_landauer_310k": 673828.6406445765,
+        "ops_s_cm3": 7142857142857.143,
+        "w_cm3": 0.014285714285714285
+      },
+      "high_biophysical_upper": {
+        "ops_s": 1e+17,
+        "label": "Upper biophysical operational estimate (pre-molecular)",
+        "top_per_j": 5000.0,
+        "fj_per_op": 0.19999999999999998,
+        "x_landauer_300k": 69662.65096530512,
+        "x_landauer_310k": 67382.86406445765,
+        "ops_s_cm3": 71428571428571.42,
+        "w_cm3": 0.014285714285714285
+      }
+    }
+  },
+  "edp_fixed_task_1e18_ops": [
+    {
+      "label": "H100 FP8 eff. (MFU=40%, 1.35x)",
+      "effective_ops_s": 791560000000000.0,
+      "effective_power_w": 945.0000000000001,
+      "task_ops": 1e+18,
+      "time_s": 1263.328,
+      "energy_j": 1193845.07,
+      "edp_j_s": 1508218032.0385015,
+      "ops2_per_w": 6.630341096296295e+26
+    },
+    {
+      "label": "B200 FP4 eff. (MFU=40%, 1.35x)",
+      "effective_ops_s": 3600000000000000.0,
+      "effective_power_w": 1350.0,
+      "task_ops": 1e+18,
+      "time_s": 277.778,
+      "energy_j": 375000.0,
+      "edp_j_s": 104166666.66666667,
+      "ops2_per_w": 9.600000000000001e+27
+    },
+    {
+      "label": "TPU v7 FP8 eff. (600 W est.)",
+      "effective_ops_s": 1845600000000000.0,
+      "effective_power_w": 810.0,
+      "task_ops": 1e+18,
+      "time_s": 541.829,
+      "energy_j": 438881.66,
+      "edp_j_s": 237798907.94286397,
+      "ops2_per_w": 4.205233777777778e+27
+    },
+    {
+      "label": "TPU v7 FP8 eff. (800 W est.)",
+      "effective_ops_s": 1845600000000000.0,
+      "effective_power_w": 1080.0,
+      "task_ops": 1e+18,
+      "time_s": 541.829,
+      "energy_j": 585175.55,
+      "edp_j_s": 317065210.59048533,
+      "ops2_per_w": 3.1539253333333336e+27
+    },
+    {
+      "label": "TPU v7 FP8 eff. (960 W est.)",
+      "effective_ops_s": 1845600000000000.0,
+      "effective_power_w": 1296.0,
+      "task_ops": 1e+18,
+      "time_s": 541.829,
+      "energy_j": 702210.66,
+      "edp_j_s": 380478252.70858234,
+      "ops2_per_w": 2.6282711111111114e+27
+    },
+    {
+      "label": "Rubin NVFP4 train eff. (35 PF, 1.8 kW)",
+      "effective_ops_s": 1.4e+16,
+      "effective_power_w": 2430.0,
+      "task_ops": 1e+18,
+      "time_s": 71.429,
+      "energy_j": 173571.43,
+      "edp_j_s": 12397959.183673471,
+      "ops2_per_w": 8.065843621399177e+28
+    },
+    {
+      "label": "Rubin NVFP4 train eff. (35 PF, 2.3 kW)",
+      "effective_ops_s": 1.4e+16,
+      "effective_power_w": 3105.0,
+      "task_ops": 1e+18,
+      "time_s": 71.429,
+      "energy_j": 221785.71,
+      "edp_j_s": 15841836.734693877,
+      "ops2_per_w": 6.312399355877617e+28
+    },
+    {
+      "label": "Rubin NVFP4 inf eff. (50 PF, 2.3 kW)",
+      "effective_ops_s": 2e+16,
+      "effective_power_w": 3105.0,
+      "task_ops": 1e+18,
+      "time_s": 50.0,
+      "energy_j": 155250.0,
+      "edp_j_s": 7762500.0,
+      "ops2_per_w": 1.288244766505636e+29
+    },
+    {
+      "label": "AMD MI455X FP4 eff. (40.3 PF, 2.5 kW)",
+      "effective_ops_s": 1.612e+16,
+      "effective_power_w": 3375.0,
+      "task_ops": 1e+18,
+      "time_s": 62.035,
+      "energy_j": 209367.25,
+      "edp_j_s": 12988042.534588601,
+      "ops2_per_w": 7.69938962962963e+28
+    },
+    {
+      "label": "Human Brain (1e15 OP/s)",
+      "effective_ops_s": 1000000000000000.0,
+      "effective_power_w": 20.0,
+      "task_ops": 1e+18,
+      "time_s": 1000.0,
+      "energy_j": 20000.0,
+      "edp_j_s": 20000000.0,
+      "ops2_per_w": 5.0000000000000005e+28
+    },
+    {
+      "label": "Human Brain (1e16 OP/s)",
+      "effective_ops_s": 1e+16,
+      "effective_power_w": 20.0,
+      "task_ops": 1e+18,
+      "time_s": 100.0,
+      "energy_j": 2000.0,
+      "edp_j_s": 200000.0,
+      "ops2_per_w": 5.0000000000000004e+30
+    },
+    {
+      "label": "Human Brain (1e17 OP/s)",
+      "effective_ops_s": 1e+17,
+      "effective_power_w": 20.0,
+      "task_ops": 1e+18,
+      "time_s": 10.0,
+      "energy_j": 200.0,
+      "edp_j_s": 2000.0,
+      "ops2_per_w": 5e+32
+    }
+  ],
+  "macro_cluster_100k_b200": {
+    "draft_it_mw": 150.0,
+    "draft_dc_mw_pue_115": 172.5,
+    "draft_brain_equiv_m": 8.625,
+    "chip_only_1000w_mw": 100.0,
+    "gb200_nvl72_120kw_it_mw": 166.67,
+    "gb200_nvl72_120kw_dc_mw_pue_115": 191.67,
+    "gb200_nvl72_132kw_it_mw": 183.33,
+    "gb200_nvl72_132kw_dc_mw_pue_115": 210.83,
+    "brains_at_120kw_rack_pue_115_m": 9.58,
+    "brains_at_132kw_rack_pue_115_m": 10.54,
+    "note": "Draft assumed 1.5 kW/GPU IT (=150 MW IT, 172.5 MW @ PUE 1.15 = 8.6M brains). Using official GB200 NVL72 rack power (120-132 kW per 72 GPUs = 1.67-1.83 kW/GPU), 100k GPUs draw 167-183 MW IT = 192-211 MW facility @ PUE 1.15 (9.6M-10.5M human brains!)."
+  },
+  "training_and_learning": {
+    "human_18yr": {
+      "brain_energy_j": 11360736000.0,
+      "brain_energy_mwh": 3.156,
+      "body_energy_mwh": 15.78,
+      "childhood_metabolism_note": "Kuzawa et al. (2014) PNAS found brain glucose demand peaks at age 4-5 (~66% of RMR, ~43% of total daily energy expenditure) \u2014 lower absolute W in infancy (~10-15 W), slightly higher or near ~20-25 W in mid-childhood, ~20 W adult. Flat 20 W = 3.16 MWh is a clean central estimate (plausible band ~2.4-3.5 MWh).",
+      "linguistic_tokens_realistic_range": [
+        102562200,
+        136749600
+      ],
+      "linguistic_tokens_with_reading_media_est": [
+        100000000.0,
+        500000000.0
+      ],
+      "linguistic_tokens_draft_1_2b_check": 1230746400,
+      "linguistic_tokens_correction": "CRITICAL: Draft's 1.2B tokens = 144,000 words/day continuously (2.5 w/s x 16 hr/d x 18 yr)! Gilkerson et al. (2017) LENA all-day recordings measure 12,000-16,000 adult words/day (~103M-137M tokens over 18 yr for ambient speech alone; ~100M-500M realistic total adding reading/media/school; BabyLM uses 100M). Treat 1.2B only as an extreme upper ceiling!",
+      "raw_sensory_bits_18yr_awake_16h": 3.786912e+17,
+      "raw_sensory_pb_decimal": 47.34,
+      "raw_sensory_pib_binary": 42.04
+    },
+    "llama_3_1_405b": {
+      "total_params_b": 405,
+      "active_params_b": 405,
+      "tokens_t": 15.6,
+      "gpu_type": "H100-80GB SXM",
+      "gpu_hours_cumulative": 30840000.0,
+      "gpu_hours_note": "Official Llama 3.1 model card reports 30.84M H100-hr for 405B pre-training (39.3M total across 8B/70B/405B).",
+      "flops_reported": 3.8e+25,
+      "flops_6nd": 3.7908e+25,
+      "cumulative_mfu_bf16_pct": 34.6,
+      "stable_pretrain_mfu_bf16_pct_reported": "38-43%",
+      "energy_chip_650w_gwh": 20.05,
+      "energy_chip_700w_tdp_gwh": 21.59,
+      "energy_dc_pue115_gwh": 45.22,
+      "chip_pj_per_flop": 1.9,
+      "dc_pj_per_flop": 4.28,
+      "ratio_vs_18yr_brain_chip": 6352,
+      "ratio_vs_18yr_brain_dc": 14329,
+      "ratio_vs_18yr_body_dc": 2866,
+      "text_tb_decimal_4b_tok": 62.4,
+      "ratio_tokens_vs_draft_1_23b": 12675,
+      "ratio_tokens_vs_lena_mid_120m": 130000,
+      "ratio_tokens_vs_realistic_300m": 52000,
+      "ratio_raw_sensory_human_over_ai": 759,
+      "sources": [
+        {
+          "label": "Meta Llama 3 Herd of Models (arXiv:2407.21783)",
+          "url": "https://arxiv.org/abs/2407.21783",
+          "confidence": "official"
+        },
+        {
+          "label": "Llama 3.1 Model Card (Hugging Face)",
+          "url": "https://huggingface.co/meta-llama/Llama-3.1-405B",
+          "confidence": "official"
+        }
+      ]
+    },
+    "deepseek_v3": {
+      "total_params_b": 671,
+      "active_params_b": 37,
+      "tokens_t": 14.8,
+      "gpu_type": "H800 SXM",
+      "pretrain_gpu_hours": 2664000.0,
+      "context_ext_gpu_hours": 119000.0,
+      "posttrain_gpu_hours": 5000.0,
+      "total_gpu_hours": 2788000.0,
+      "flops_6nd_active": 3.2856e+24,
+      "mfu_accounting_note": "Pure 6*N_act*D on 2.664M pretrain H800-hr yields 17.3% MFU vs H800 SXM FP8 peak (1,979 TF), 22.6% vs PCIe FP8 peak (1,513 TF), or 34.6% BF16-equiv (989 TF). Adding attention FLOPs (~5-10%) + MTP multi-token prediction head overhead pushes true H800 SXM FP8 MFU to ~20-23%. Draft used 2.788M TOTAL hours with 6*N_act*D to quote ~20% \u2014 technically mixes pretrain FLOPs with total hrs.",
+      "mfu_pure_6nd_h800_sxm_fp8_pct": 17.3,
+      "mfu_pure_6nd_h800_pcie_fp8_pct": 22.6,
+      "mfu_pure_6nd_bf16equiv_pct": 34.6,
+      "energy_pretrain_chip_650w_gwh": 1.73,
+      "energy_pretrain_dc_pue115_gwh": 3.91,
+      "pretrain_chip_pj_per_flop_6nd": 1.9,
+      "pretrain_dc_pj_per_flop_6nd": 4.28,
+      "energy_total_incl_ctx_post_chip_650w_gwh": 1.81,
+      "energy_total_incl_ctx_post_dc_pue115_gwh": 4.09,
+      "energy_chip_650w_gwh": 1.81,
+      "energy_dc_pue115_gwh": 4.09,
+      "chip_pj_per_flop_6nd": 1.99,
+      "dc_pj_per_flop_6nd": 4.48,
+      "pj_per_flop_note": "Use pretrain_*_pj_per_flop_6nd (2.664M pretrain hr / 3.2856e24 pretrain FLOPs = 1.90 chip / 4.28 DC pJ/FLOP \u2014 matches Llama 3.1 405B!) rather than total-hours/pretrain-FLOPs ratio (4.48 DC pJ/FLOP).",
+      "ratio_vs_18yr_brain_chip": 574,
+      "ratio_vs_18yr_brain_dc": 1295,
+      "ratio_vs_18yr_body_dc": 259,
+      "ratio_vs_llama31_energy": 11.06,
+      "ratio_tokens_vs_draft_1_23b": 12025,
+      "ratio_tokens_vs_lena_mid_120m": 123333,
+      "ratio_tokens_vs_realistic_300m": 49333,
+      "text_tb_decimal_4b_tok": 59.2,
+      "sources": [
+        {
+          "label": "DeepSeek-V3 Technical Report (arXiv:2412.19437)",
+          "url": "https://arxiv.org/abs/2412.19437",
+          "confidence": "official"
+        }
+      ]
+    },
+    "newer_2025_2026_models": {
+      "deepseek_r1": {
+        "release": "Jan 2025",
+        "base": "DeepSeek-V3 (671B/37B MoE)",
+        "note": "RL + cold-start reasoning post-training (up to 32k CoT) on top of V3 base; exact RL GPU-hours not fully disclosed.",
+        "confidence": "official"
+      },
+      "deepseek_v3_2": {
+        "release": "2025/2026",
+        "note": "Adds DeepSeek Sparse Attention (DSA) for 128K context + ~1T continued pre-training tokens & 85k+ synthetic agent envs.",
+        "confidence": "third-party-est"
+      },
+      "llama_4_scout": {
+        "release": "Apr 2025",
+        "total_params_b": 109,
+        "active_params_b": 17,
+        "tokens_t": 40,
+        "h100_gpu_hrs": 5000000.0,
+        "flops_6nd": 4.08e+24,
+        "energy_dc_pue115_gwh": 7.33,
+        "context_tokens": 10000000.0,
+        "confidence": "official"
+      },
+      "llama_4_maverick": {
+        "release": "Apr 2025",
+        "total_params_b": 400,
+        "active_params_b": 17,
+        "tokens_t": 22,
+        "h100_gpu_hrs": 2380000.0,
+        "flops_6nd": 2.244e+24,
+        "energy_dc_pue115_gwh": 3.49,
+        "context_tokens": 1000000.0,
+        "confidence": "official"
+      },
+      "llama_4_behemoth": {
+        "release": "2025 (teacher)",
+        "total_params_b": 2000,
+        "active_params_b": 288,
+        "flops_est": 5e+25,
+        "confidence": "third-party-est"
+      },
+      "gpt_4_5": {
+        "release": "Feb 2025",
+        "flops_est_epoch": 3.8e+26,
+        "note": "Epoch AI estimate (~125 days); pre-training peak before RL shift.",
+        "confidence": "third-party-est"
+      },
+      "grok_3": {
+        "release": "Feb 2025",
+        "flops_est_epoch": 3.5e+26,
+        "note": "First model in Epoch AI dataset decisively >1e26 FLOPs.",
+        "confidence": "third-party-est"
+      },
+      "grok_4": {
+        "release": "Jul 2025",
+        "compute_cost_est_usd_b": 0.5,
+        "note": "High-1e26 FLOP regime per Epoch AI.",
+        "confidence": "third-party-est"
+      },
+      "gemini_2_5_pro": {
+        "release": "2025",
+        "flops_est_epoch": 6.6e+25,
+        "confidence": "third-party-est"
+      },
+      "gpt_5": {
+        "release": "2025",
+        "flops_est_epoch": 5e+25,
+        "note": "Epoch AI estimates LESS total compute than GPT-4.5 due to shift from massive pre-training to heavy RL/post-training scaling.",
+        "confidence": "third-party-est"
+      },
+      "claude_4_opus_and_gemini_3_pro": {
+        "release": "2025-2026",
+        "flops_tier": "1e25-1e26 FLOP regime (undisclosed exact)",
+        "confidence": "third-party-est"
+      }
+    }
+  },
+  "inference_j_per_token": {
+    "models": [
+      {
+        "label": "Llama 3.1 405B (BF16)",
+        "total_params_b": 405.0,
+        "active_params_b": 405.0,
+        "bytes_per_param": 2.0,
+        "weight_footprint_gb": 810.0,
+        "min_b200_180gb_gpus": 5,
+        "mem_only_b1_j_tok_25pj": 162.0,
+        "mem_only_b1_j_tok_20_35pj_range": [
+          129.6,
+          226.8
+        ],
+        "compute_2n_j_tok_1pj": 0.81,
+        "wall_1b200_eq_b1_j_tok": 136.69,
+        "wall_min_gpu_realistic_60pct_bw_j_tok": 227.81,
+        "practical_batched_j_tok_range": [
+          5.0,
+          30.0
+        ]
+      },
+      {
+        "label": "Llama 3.1 405B (FP8)",
+        "total_params_b": 405.0,
+        "active_params_b": 405.0,
+        "bytes_per_param": 1.0,
+        "weight_footprint_gb": 405.0,
+        "min_b200_180gb_gpus": 3,
+        "mem_only_b1_j_tok_25pj": 81.0,
+        "mem_only_b1_j_tok_20_35pj_range": [
+          64.8,
+          113.4
+        ],
+        "compute_2n_j_tok_1pj": 0.81,
+        "wall_1b200_eq_b1_j_tok": 68.34,
+        "wall_min_gpu_realistic_60pct_bw_j_tok": 113.91,
+        "practical_batched_j_tok_range": [
+          3.0,
+          15.0
+        ]
+      },
+      {
+        "label": "DeepSeek-V3 (FP8 MoE)",
+        "total_params_b": 671.0,
+        "active_params_b": 37.0,
+        "bytes_per_param": 1.0,
+        "weight_footprint_gb": 671.0,
+        "min_b200_180gb_gpus": 4,
+        "mem_only_b1_j_tok_25pj": 7.4,
+        "mem_only_b1_j_tok_20_35pj_range": [
+          5.92,
+          10.36
+        ],
+        "compute_2n_j_tok_1pj": 0.074,
+        "wall_1b200_eq_b1_j_tok": 6.24,
+        "wall_min_gpu_realistic_60pct_bw_j_tok": 10.41,
+        "practical_batched_j_tok_range": [
+          0.3,
+          3.0
+        ]
+      },
+      {
+        "label": "DeepSeek-V3 (FP4 MoE)",
+        "total_params_b": 671.0,
+        "active_params_b": 37.0,
+        "bytes_per_param": 0.5,
+        "weight_footprint_gb": 335.5,
+        "min_b200_180gb_gpus": 2,
+        "mem_only_b1_j_tok_25pj": 3.7,
+        "mem_only_b1_j_tok_20_35pj_range": [
+          2.96,
+          5.18
+        ],
+        "compute_2n_j_tok_1pj": 0.074,
+        "wall_1b200_eq_b1_j_tok": 3.12,
+        "wall_min_gpu_realistic_60pct_bw_j_tok": 5.2,
+        "practical_batched_j_tok_range": [
+          0.1,
+          1.0
+        ]
+      },
+      {
+        "label": "Llama 3.1 8B (FP8)",
+        "total_params_b": 8.0,
+        "active_params_b": 8.0,
+        "bytes_per_param": 1.0,
+        "weight_footprint_gb": 8.0,
+        "min_b200_180gb_gpus": 1,
+        "mem_only_b1_j_tok_25pj": 1.6,
+        "mem_only_b1_j_tok_20_35pj_range": [
+          1.28,
+          2.24
+        ],
+        "compute_2n_j_tok_1pj": 0.016,
+        "wall_1b200_eq_b1_j_tok": 1.35,
+        "wall_min_gpu_realistic_60pct_bw_j_tok": 2.25,
+        "practical_batched_j_tok_range": [
+          0.05,
+          0.3
+        ]
+      }
+    ],
+    "human_speaking_reading_3_5_tok_s": {
+      "power_w": 20,
+      "tok_s_range": [
+        3,
+        5
+      ],
+      "j_per_tok_range": [
+        4.0,
+        6.67
+      ]
+    },
+    "human_conscious_thought_10_bps": {
+      "power_w": 20,
+      "bits_s": 10,
+      "j_per_bit": 2.0
+    },
+    "ml_energy_v3_empirical_summary": {
+      "gpu_only_range_j_tok": [
+        0.05,
+        20.0
+      ],
+      "note": "Across ML.ENERGY Leaderboard v3.0 / TokenPowerBench, GPU-only energy spans ~0.05 J/tok (small/batched) to >20 J/tok (large dense/reasoning low-batch). FP8 cuts 405B J/tok by ~30% vs BF16; B200 cuts median J/tok ~35-39% vs H100. Exact model-by-model numbers depend strongly on batch size & ITL SLA.",
+      "confidence": "peer-reviewed",
+      "sources": [
+        {
+          "label": "ML.ENERGY Leaderboard v3.0",
+          "url": "https://ml.energy/",
+          "confidence": "peer-reviewed"
+        },
+        {
+          "label": "TokenPowerBench (arXiv)",
+          "url": "https://arxiv.org/",
+          "confidence": "peer-reviewed"
+        }
+      ]
+    },
+    "agentic_reasoning_multiplier": {
+      "tokens_per_hard_query": [
+        10000,
+        50000
+      ],
+      "energy_at_0_3_to_3_j_tok_kj": [
+        3.0,
+        150.0
+      ],
+      "energy_wh": [
+        0.83,
+        41.67
+      ],
+      "equiv_human_brain_minutes_at_20w": [
+        2.5,
+        125.0
+      ]
+    }
+  },
+  "algorithmic_and_software_efficiency": {
+    "halving_time_months": 8.0,
+    "halving_time_95ci_months": [
+      5.0,
+      14.0
+    ],
+    "annual_multiplier_mid": 2.83,
+    "annual_multiplier_95ci": [
+      1.81,
+      5.28
+    ],
+    "five_year_mult_if_sustained": 181,
+    "ten_year_mult_if_sustained": 32768,
+    "ten_year_mult_95ci_if_sustained": [
+      380.4,
+      16777216
+    ],
+    "epoch_training_compute_growth_per_yr": "~5x/yr (doubling ~every 5.2 months since 2020)",
+    "recent_2025_2026_updates": [
+      "Gundlach, Thompson et al. (2025/2026, 'On the Origin of Algorithmic Progress in AI', arXiv:2511.21622) showed key gains (e.g., LSTM -> Transformer) are scale-dependent \u2014 small-scale ablations underestimate frontier gains.",
+      "Epoch AI emphasizes 'algorithmic progress' conflates pure architecture changes with data quality, filtering, curation, and synthetic data.",
+      "Post-2024 reasoning models (o1/o3, DeepSeek-R1) shifted compute efficiency gains into RL post-training and test-time compute scaling."
+    ],
+    "caveat": "DO NOT extrapolate 32,768x in 10 years blindly without displaying the 95% CI (5-14 months -> ~380x to 16.78Mx in 10 yrs!) and noting data-wall / diminishing-return risks.",
+    "bitnet_b158_2b4t_2025": {
+      "model": "Microsoft BitNet b1.58 2B4T (Apr 2025, arXiv:2504.12285)",
+      "weights": "{-1, 0, +1} -> log2(3) = 1.58 bits/param",
+      "size_gb": 0.4,
+      "cpu_energy_reduction_pct": "70-80%+ via bitnet.cpp (replaces FP MACs with integer add/sub/skip)",
+      "confidence": "peer-reviewed",
+      "source": "https://arxiv.org/abs/2504.12285"
+    },
+    "sources": [
+      {
+        "label": "Ho et al. (2024) Algorithmic progress in language models (Epoch AI)",
+        "url": "https://arxiv.org/abs/2403.05812",
+        "confidence": "peer-reviewed"
+      },
+      {
+        "label": "Gundlach, Thompson et al. (2025) On the Origin of Algorithmic Progress in AI",
+        "url": "https://arxiv.org/abs/2511.21622",
+        "confidence": "peer-reviewed"
+      }
+    ]
+  },
+  "frontiers_2026_2050": [
+    {
+      "tier": "Today (2026): B200 FP4 Real-World",
+      "horizon": "2026",
+      "tops_per_w": [
+        2.67,
+        2.67
+      ],
+      "fj_per_op": [
+        375,
+        375
+      ],
+      "scope": "system (MFU=40%, 1.35x)",
+      "status": "deployed",
+      "confidence": "official"
+    },
+    {
+      "tier": "Near-Term: Rubin NVL72 / MI455X + FP4 / BitNet b1.58",
+      "horizon": "2026-2029",
+      "tops_per_w": [
+        5.0,
+        20.0
+      ],
+      "fj_per_op": [
+        50,
+        200
+      ],
+      "scope": "system (est.)",
+      "status": "early deployment",
+      "confidence": "projected-range",
+      "catch": "Rubin NVFP4 peak is ~15-28 TOP/J die, ~4.7-8.2 TOP/J real-world (MFU 40%, 1.35x)! Draft's '15-50 die / 6-20 real' is slightly optimistic at top end unless BitNet/ternary adds ~2-3x."
+    },
+    {
+      "tier": "Wafer-Scale + Monolithic 3D + Digital SRAM CIM",
+      "horizon": "2027-2035",
+      "tops_per_w": [
+        20.0,
+        100.0
+      ],
+      "fj_per_op": [
+        10,
+        50
+      ],
+      "scope": "chip/macro",
+      "status": "R&D / early",
+      "confidence": "projected-range",
+      "catch": "Thermal density across 3D stacked dies."
+    },
+    {
+      "tier": "Event-Driven Neuromorphic (95-99% Sparsity)",
+      "horizon": "2026-2040",
+      "tops_per_w": [
+        50.0,
+        300.0
+      ],
+      "fj_per_op": [
+        3.3,
+        20
+      ],
+      "scope": "effective dense-equiv",
+      "status": "prototype (Hala Point = 15 TOPS/W DNN)",
+      "confidence": "projected-range",
+      "catch": "Training/mapping arbitrary Transformers; digital CMOS base limits dense switching."
+    },
+    {
+      "tier": "Analog In-Memory Computing (RRAM / PCM)",
+      "horizon": "2028-2040",
+      "tops_per_w_macro": [
+        60.0,
+        150.0
+      ],
+      "tops_per_w_full_chip_note": "Full-chip typically 2x-5x lower than isolated macro due to 50-70% ADC/DAC power overhead!",
+      "fj_per_op_macro": [
+        6.7,
+        16.7
+      ],
+      "status": "ISSCC / Nature lab chips",
+      "confidence": "peer-reviewed",
+      "catch": "Draft quoted '100-500 TOPS/W (array)' \u2014 measured RRAM/PCM macros at ISSCC 2024-2026 typically span 60-150+ TOPS/W (higher only for 1-bit/binary or excluding ADC/DAC). IR drop, drift, write endurance."
+    },
+    {
+      "tier": "Photonic Tensor Cores (MZI / Microring)",
+      "horizon": "2030-2045",
+      "tops_per_w_core": [
+        100.0,
+        1000.0
+      ],
+      "fj_per_op_core": [
+        1,
+        10
+      ],
+      "scope": "optical core only",
+      "status": "lab / pilot (Lightmatter Envise/Passage)",
+      "confidence": "projected-range",
+      "catch": "Electro-optic DAC/ADC + laser wall-plug efficiency (~10-30%) + large waveguide area per weight."
+    },
+    {
+      "tier": "Thermodynamic / Probabilistic Computing (TSU)",
+      "horizon": "2026-2040",
+      "status": "early silicon: Extropic X0/XTR-0 (2025), Z1 tape-out & $75M CHIPS LOI (2026); Normal Computing CN101 digital thermodynamic ASIC",
+      "confidence": "projected-range",
+      "catch": "Claims up to ~1,000x on probabilistic sampling / diffusion workloads, NOT general dense deterministic Transformer GEMMs!"
+    },
+    {
+      "tier": "Reversible / Adiabatic CMOS",
+      "horizon": "2035-2050+",
+      "tops_per_w": [
+        500.0,
+        10000.0
+      ],
+      "fj_per_op": [
+        0.1,
+        2
+      ],
+      "scope": "theoretical/early",
+      "status": "research",
+      "confidence": "projected-range",
+      "catch": "Only way past Landauer floor; resonant power clocks, slow switching speeds, area overhead."
+    },
+    {
+      "tier": "Superconducting RSFQ / AQFP (4 K)",
+      "horizon": "2035-2050+",
+      "tops_per_w_chip_4k": [
+        10000.0,
+        10000.0
+      ],
+      "carnot_cryo_penalty_w_per_w": [
+        300,
+        1000
+      ],
+      "tops_per_w_wall_plug": [
+        10.0,
+        33.3
+      ],
+      "fj_per_op_wall_plug": [
+        30,
+        100
+      ],
+      "status": "research",
+      "confidence": "peer-reviewed",
+      "catch": "4 K refrigeration Carnot + practical penalty (300-1,000 W wall per 1 W heat removed at 4 K, typical mid ~500 W/W) collapses 10,000 TOPS/W on-chip to ~10-33 TOPS/W at wall plug!"
+    },
+    {
+      "tier": "Continual / Online Learning & Sample Efficiency",
+      "horizon": "2026-2050+",
+      "status": "open grand challenge",
+      "confidence": "projected-range",
+      "catch": "Stability-plasticity / catastrophic forgetting; recent approaches include Google Nested Learning (NeurIPS), Memory Sparse Attention (MSA), test-time training. Closing the ~10^3-10^5x linguistic sample-efficiency gap may matter more than hardware fJ/op!"
+    }
+  ],
+  "draft_errors_and_corrections": [
+    {
+      "id": "ERR-01",
+      "severity": "critical",
+      "location": "verify_calcs.py L59-60, L84",
+      "issue": "TPU v7 Ironwood FLOPs doubled (2x bug)",
+      "detail": "verify_calcs.py used 4,614 TF BF16 / 9,228 TF FP8 per chip instead of official Google Cloud specs (2,307 TF BF16 / 4,614 TF FP8), which also doubled Ironwood's TOP/J in verify_calcs.py output (the .md table had the right numbers, creating an internal mismatch!)."
+    },
+    {
+      "id": "ERR-02",
+      "severity": "critical",
+      "location": "efficiency_compute_storage_networking.md L131, L137",
+      "issue": "Human 18-yr linguistic tokens overstated ~5-10x",
+      "detail": "Draft's 1.2B tokens assumes 2.5 words/s continuously for ALL 16 waking hours x 18 yr = 144,000 words/day! Gilkerson et al. (2017) LENA daylong recordings show 12,000-16,000 adult words/day (~103M-137M tokens over 18 yr spoken; ~100M-500M adding reading/media/school; BabyLM cap = 100M). Thus LLMs consume ~30,000x-150,000x more tokens than typical human input, not just 12,700x!"
+    },
+    {
+      "id": "ERR-03",
+      "severity": "critical",
+      "location": "verify_calcs.py L68 & .md L85",
+      "issue": "Hala Point '39 Petaops' does not exist",
+      "detail": "verify_calcs.py multiplied 15 TOPS/W x 2,600 W = 39 Petaops. Intel's Apr 2024 press release states max 20 Petaops peak (2,600 W max chassis) and >15 TOPS/W on conventional DNN workloads (at lower power/operating point, not simultaneously at 2,600 W)."
+    },
+    {
+      "id": "ERR-04",
+      "severity": "moderate",
+      "location": ".md L83, L90, L122 & verify_calcs.py L64-65",
+      "issue": "Rubin R100 dense NVFP4 guess (25 PF) & TDP (1,800 W)",
+      "detail": "Official GTC 2026 specs: FP8/FP6 train = 17.5 PF, NVFP4 train = 35 PF dense (2x FP8, NOT 25 PF!), NVFP4 inf = 50 PF (1.43x train; static scaling / no backward Random Hadamard, though some secondary sources still say 'sparse'). Rack Vera Rubin NVL72 power = 187-230 kW (Max-Q to Max-P), implying ~1,800-2,300 W/GPU (not flat 1,800 W)."
+    },
+    {
+      "id": "ERR-05",
+      "severity": "moderate",
+      "location": ".md L125",
+      "issue": "100k B200 cluster power slightly understated",
+      "detail": "Draft used 1.5 kW/GPU IT (=150 MW IT, 172.5 MW @ PUE 1.15 = 8.6M brains). Official GB200 NVL72 racks draw 120-132 kW per 72 GPUs (1.67-1.83 kW/GPU IT) -> 167-183 MW IT = 192-211 MW @ PUE 1.15 (9.6M-10.5M human brains)."
+    },
+    {
+      "id": "ERR-06",
+      "severity": "moderate",
+      "location": ".md L132, L136",
+      "issue": "DeepSeek-V3 MFU mixes pre-train FLOPs with total GPU-hours & omits attention/MTP",
+      "detail": "6*37B*14.8T = 3.286e24 FLOPs over 2.664M pretrain H800-hr = 17.3% MFU on H800 SXM FP8 (1,979 TF) or 22.6% on PCIe FP8 (1,513 TF). Adding attention + MTP pushes true H800 SXM FP8 MFU to ~20-23%. Also distinguish 2.664M pretrain vs 2.788M total H800-hr."
+    },
+    {
+      "id": "ERR-07",
+      "severity": "moderate",
+      "location": ".md L84",
+      "issue": "Cerebras WSE-3 sparse vs dense apples-to-oranges",
+      "detail": "125 PF FP16 is SPARSE peak (dense FP16 is ~62.5 PF -> 2.72 TOP/J on 23 kW CS-3 chassis, not 5.43 TOP/J!). Must label dense vs sparse clearly."
+    },
+    {
+      "id": "ERR-08",
+      "severity": "moderate",
+      "location": ".md L145-149",
+      "issue": "Single-B200 static wall-power floor ignores minimum multi-GPU sharding for 405B & DeepSeek-V3",
+      "detail": "405B BF16 (810 GB) needs >=5x B200 (180 GB usable), 405B FP8 (405 GB) >=3x B200, DeepSeek-V3 FP8 (671 GB) >=4x B200. While ideal TP cancels raw P*t, real TP comm/BW overhead (~60% eff) raises b=1 floor from 137 -> ~228 J/tok (BF16) and 68 -> ~114 J/tok (FP8)."
+    },
+    {
+      "id": "ERR-09",
+      "severity": "moderate",
+      "location": ".md L318",
+      "issue": "Analog CIM TOPS/W range overstated at top end",
+      "detail": "Draft lists 100-500 TOPS/W (array). Peer-reviewed ISSCC 2024-2026 measured RRAM/PCM multibit macros typically span 60-150+ TOPS/W (higher only for 1-bit/binary or omitting 50-70% ADC/DAC power)."
+    },
+    {
+      "id": "ERR-10",
+      "severity": "nuance",
+      "location": ".md L163",
+      "issue": "Epoch AI 8-month halving missing 95% CI & 2025/2026 caveats",
+      "detail": "Ho et al. (2024) 95% CI is 5-14 months (annual gain 1.81x-5.28x/yr, not just point 2.83x/yr!). Also cite Gundlach, Thompson et al. (2025/2026) scale-dependent gains, data-quality conflation, and RL/test-time scaling shift."
+    },
+    {
+      "id": "ERR-11",
+      "severity": "nuance",
+      "location": ".md L131",
+      "issue": "Human brain synapse count & childhood power nuances",
+      "detail": "1.5e14 synapses (Pakkenberg 2003 / Drachman 2005) is the NEOCORTEX alone; the cerebellum holds ~80% of all neurons (~69B granule cells, Herculano-Houzel 2009) and adds huge additional synapses (whole-brain estimates span ~1e14-1e15). Also note Kuzawa et al. (2014) childhood peak (66% RMR at age 4-5) and Zheng & Meister print date Jan 2025 (Neuron 113(2):192-204, epub Dec 2024)."
+    },
+    {
+      "id": "ERR-12",
+      "severity": "nuance",
+      "location": ".md L82, L90",
+      "issue": "AMD MI355X FP4 no longer 'est.' & TPU v7 Superpod power anchor",
+      "detail": "AMD officially publishes 10.0663 PF MXFP4 dense (1,400 W TBP). Google Ironwood 9,216-chip Superpod consumes 'nearly 10 MW' (~1,085 W/chip incl. hosts/OCS/cooling), supporting 600-960 W chip TDP range."
+    },
+    {
+      "id": "ERR-13",
+      "severity": "addition",
+      "location": "chip catalog & frontier LLMs",
+      "issue": "Major 2025/2026 hardware & model additions missing from draft",
+      "detail": "Added AMD MI455X (432 GB HBM4, 40.3 PF FP4, 2,500 W TBP) & Helios rack (245-256 kW), NVIDIA Groq 3 LPX (Dec 2025 $20B license, Aug 2026 prod), AWS Trainium2/3, TPU v6e Trillium, Etched Sohu (vendor claim), Llama 4 Scout/Maverick/Behemoth, GPT-4.5/5, Grok 3/4, Gemini 2.5/3, DeepSeek-R1/V3.2, BitNet b1.58 2B4T (2025), Extropic Z1 & Normal Computing CN101."
+    }
+  ]
+}

@@ -1,0 +1,209 @@
+{
+  "metadata": {
+    "dataset_name": "claims_verification_2026",
+    "owner_agent": "fact-storage-net",
+    "date": "2026-12-27",
+    "purpose": "Independent fairness and primary-source audit of two challenged networking claims in EXPLAINER_MASTER.md",
+    "notes": "Read-only audit addendum; does NOT overwrite verified_master.json."
+  },
+  "claim_1_synapse_vs_ucie_and_pluggable": {
+    "claim_text": "Firing a chemical message between neighboring brain cells takes roughly 37x less energy than a short copper bridge between adjacent silicon chips, and over 1,200x less than a plug-in fiber module across a server aisle.",
+    "overall_verdict": "PARTIALLY TRUE — arithmetically reproducible for bare vesicle (13.62 fJ) vs UCIe-S organic package (0.5 pJ/bit = 36.7x) and 26.1-30 W 1.6T DSP pluggable (1,200-1,377x), but overstates the gap if compared against advanced silicon bridges (UCIe-A, 0.25-0.30 pJ/bit -> ~18-22x), newer LPO/CPO optics (~230-734x), or fully burdened cortical signaling (~18-26 fJ with amortized spike + housekeeping overhead).",
+    "biological_baseline": {
+      "primary_sources": [
+        "Attwell & Laughlin (2001), 'An energy budget for signaling in the grey matter of the brain', J Cereb Blood Flow Metab 21(10):1133-1145 (BNID 108667)",
+        "Harris, Jolivet & Attwell (2012), 'Synaptic Energy Use and Supply', Neuron 75(5):762-777",
+        "Alle, Roth & Geiger (2009), 'Energy-efficient action potentials in hippocampal mossy fibers', Science 325:1405-1408"
+      ],
+      "atp_per_glutamate_vesicle_released": 1.64e5,
+      "what_1p64e5_atp_includes": "Total synaptic vesicle cycle: presynaptic Ca2+ entry, vesicle exocytosis/endocytosis/refilling, postsynaptic AMPA/NMDA ion-current pumping, and astrocytic glutamate recycling.",
+      "cytosolic_dG_ATP_kJ_per_mol": {
+        "central": 50.0,
+        "physiological_range": [45.0, 55.0],
+        "note": "Standard-state dG0 (~30.5 kJ/mol) is NOT representative of living cells."
+      },
+      "energy_per_vesicle_fJ": {
+        "at_45_kJ_mol": 12.25,
+        "at_50_kJ_mol": 13.62,
+        "at_55_kJ_mol": 14.98
+      },
+      "fairness_adjustments_per_vesicle_or_bit": {
+        "vesicle_release_probability_p": {
+          "typical_range": [0.1, 0.3],
+          "harris_2012_model_baseline": 0.25,
+          "nuance": "Unlike a deterministic silicon link (BER < 1e-12), 1 arriving spike releases a vesicle only ~10-30% of the time. Expected vesicle ATP per spike arrival at p=0.25 is 0.25 x 13.62 = 3.40 fJ, and binary entropy H(0.25) = 0.811 bits -> 4.20 fJ/bit information-theoretically (excl. AP), BUT analog noisy EPSPs require pooling ~3-10 synapses/vesicles to match reliable digital bits."
+        },
+        "amortized_presynaptic_action_potential_fJ_per_vesicle": {
+          "assumption": "1 spike fans out to ~10,000 synapses x p=0.25 = 2,500 vesicles released per spike",
+          "alle_2009_1p2e8_atp_9p96pJ_per_spike": 3.99,
+          "attwell_2001_3p84e8_atp_31p9pJ_per_spike": 12.75,
+          "total_synapse_plus_amortized_ap_fJ": [17.60, 26.37],
+          "unamortized_single_spike_warning": "Without fan-out amortization, firing 1 cortical action potential costs 10.0-31.9 pJ (human pyramidal neurons can be ~3x larger than rodent) — roughly ON PAR WITH or MORE expensive than a 1.6T pluggable fiber module (15.6-18.8 pJ/bit)!"
+        },
+        "resting_and_housekeeping_multiplier": {
+          "multiplier_range": [1.5, 2.0],
+          "basis": "Whole-brain signaling is ~10-15 W of the 20 W total metabolic budget; resting potentials & housekeeping add ~33-100% overhead -> 20.4-27.2 fJ/vesicle fully burdened (consistent with draft 15 W / 1e15 events = 15 fJ signaling-only avg)."
+        }
+      }
+    },
+    "silicon_and_optics_baselines": {
+      "ucie_a_advanced_bridge_2mm": {
+        "spec_target_pJ_per_bit": 0.25,
+        "measured_silicon_synopsys_n3e_pJ_per_bit": 0.30,
+        "note": "Fine-pitch 2.5D/3D silicon bridge/interposer (CoWoS/EMIB), reach <=2 mm — literally 'adjacent silicon chips'.",
+        "source": "UCIe Spec 1.0-3.0 (uciexpress.org); Synopsys N3E UCIe PHY silicon demo"
+      },
+      "ucie_s_standard_organic_25mm": {
+        "spec_target_pJ_per_bit": 0.50,
+        "higher_rate_32_to_48GTs_pJ_per_bit": 0.60,
+        "extended_reach_30mm_intel_pJ_per_bit": [1.1, 1.2],
+        "note": "2D organic substrate trace up to 25-30 mm — this is the exact 0.5 pJ/bit denominator behind the article's '37x' claim (500 / 13.62 = 36.7x).",
+        "source": "UCIe Spec 1.0-3.0; Intel ISSCC/JSSC standard-package D2D silicon"
+      },
+      "pluggable_1p6T_osfp_dsp": {
+        "power_W_range": [25.0, 30.0],
+        "power_W_typical_27p2_for_17pJ": 27.2,
+        "power_W_threshold_for_1200x": 26.14,
+        "energy_pJ_per_bit_range": [15.625, 18.75],
+        "source": "Coherent / InnoLight 1.6T OSFP DR8 / 2xFR4 DSP module class (2025-2026)"
+      },
+      "lpo_1p6T_linear_pluggable": {
+        "power_W_range": [12.0, 16.0],
+        "energy_pJ_per_bit_range": [7.5, 10.0],
+        "note": "Removes retiming DSP inside module (~30-50% lower than DSP pluggable)."
+      },
+      "cpo_nvidia_photonics_1p6T_equiv": {
+        "power_W_range": [5.0, 9.0],
+        "energy_pJ_per_bit_range": [3.125, 5.625],
+        "note": "Spectrum-X / Quantum-X Photonics co-packaged optics."
+      }
+    },
+    "ratio_comparison_matrix": {
+      "ucie_a_0p25pJ": {
+        "vs_bare_vesicle_13p62fJ": 18.4,
+        "vs_ap_plus_vesicle_17p6fJ_alle": 14.2,
+        "vs_ap_plus_vesicle_26p4fJ_attwell": 9.5,
+        "vs_hk_18fJ_mid": 13.9
+      },
+      "ucie_a_measured_0p30pJ": {
+        "vs_bare_vesicle_13p62fJ": 22.0,
+        "vs_hk_18fJ_mid": 16.7,
+        "vs_ap_plus_vesicle_26p4fJ_attwell": 11.4
+      },
+      "ucie_s_0p50pJ_article_origin": {
+        "vs_bare_vesicle_13p62fJ": 36.7,
+        "vs_hk_18fJ_mid": 27.8,
+        "vs_ap_plus_vesicle_26p4fJ_attwell": 18.9
+      },
+      "ucie_s_0p60pJ": {
+        "vs_bare_vesicle_13p62fJ": 44.1,
+        "vs_hk_18fJ_mid": 33.3,
+        "vs_ap_plus_vesicle_26p4fJ_attwell": 22.7
+      },
+      "pluggable_1p6T_dsp_25W_15p6pJ": {
+        "vs_bare_vesicle_13p62fJ": 1147.5,
+        "vs_hk_18fJ_mid": 868.1,
+        "vs_ap_plus_vesicle_26p4fJ_attwell": 591.9
+      },
+      "pluggable_1p6T_dsp_27p2W_17pJ_article_origin": {
+        "vs_bare_vesicle_13p62fJ": 1248.5,
+        "vs_hk_18fJ_mid": 944.4,
+        "vs_ap_plus_vesicle_26p4fJ_attwell": 643.9
+      },
+      "pluggable_1p6T_dsp_30W_18p75pJ": {
+        "vs_bare_vesicle_13p62fJ": 1377.0,
+        "vs_hk_18fJ_mid": 1041.7,
+        "vs_ap_plus_vesicle_26p4fJ_attwell": 710.2
+      },
+      "lpo_1p6T_12_to_16W": {
+        "vs_bare_vesicle_13p62fJ": [550.8, 734.4],
+        "vs_hk_18fJ_mid": [416.7, 555.6],
+        "vs_ap_plus_vesicle_26p4fJ_attwell": [284.1, 378.8]
+      },
+      "cpo_1p6T_equiv_5_to_9W": {
+        "vs_bare_vesicle_13p62fJ": [229.5, 413.1],
+        "vs_hk_18fJ_mid": [173.6, 312.5],
+        "vs_ap_plus_vesicle_26p4fJ_attwell": [118.4, 213.1]
+      }
+    },
+    "recommended_honest_phrasing": "Per local chemical vesicle event (~14 fJ, ~18–26 fJ once amortized firing & housekeeping are included), neighboring brain cells spend roughly 10×–37× less energy than chip-to-chip electrical bridges (0.25 pJ/bit advanced silicon bridge to 0.5 pJ/bit organic substrate) and roughly 600×–1,400× less than today's 25–30 W 1.6T DSP plug-in fiber modules (dropping to ~120×–410× vs newer co-packaged optics). Caveat: a biological synapse fires probabilistically (p ≈ 0.1–0.3) rather than delivering a guaranteed deterministic bit, and an unshared cortical spike costs 10–32 pJ — on par with plug-in optics!"
+  },
+  "claim_2_nict_fiber_vs_corpus_callosum": {
+    "claim_text": "0.125 mm experimental fiber in Japan carries 1.02 Pbps across 1,808 km — multiply speed by distance and that single glass thread beats the nerve bridge joining the left and right halves of your brain by 9.22 trillionfold.",
+    "overall_verdict": "DIRECTIONALLY SOLID & LIKELY CONSERVATIVE (10–100+ trillion× at typical cortical mean rates), WITH TWO ESSENTIAL CAVEATS: (1) phrasing should say 'bandwidth × distance' (bits/s × m), NOT 'speed × distance'; (2) it is NOT a passive bare glass thread — the lab setup relied on 21 active C+L-band EDFA amplification spans and rack-scale MIMO DSPs with unpublished kilowatt-scale power.",
+    "nict_2025_verified_specs": {
+      "press_release": "NICT & Sumitomo Electric Industries, May 29, 2025",
+      "source_url": "https://www.nict.go.jp/en/press/2025/05/29-1.html",
+      "capacity_Pbps": 1.02,
+      "unrounded_implied_capacity_Pbps": 1.0287,
+      "distance_km": 1808,
+      "recirculating_loop_setup": "21 loops x 86.1 km span = 1,808.1 km total transmission distance",
+      "fiber_architecture": "19-core randomly coupled multi-core fiber (MCF), standard 0.125 mm cladding diameter",
+      "wavelengths_and_bands": "180 wavelengths across C-band + L-band, 16QAM modulation",
+      "active_amplification_caveat": "Separate C-band and L-band EDFAs amplified all 19 cores simultaneously at each 86.1 km loop pass (equivalent to ~21 active repeater stations along a real 1,808 km link), plus multi-rack coherent lasers and MIMO DSP receivers. Total wall-plug energy was NOT disclosed (third-party est. 50-200 pJ/bit => tens to hundreds of kW).",
+      "bw_dist_product_bit_m_per_s": {
+        "from_rounded_1p02": 1.844e21,
+        "nict_reported_1p86_Ebps_km": 1.860e21
+      }
+    },
+    "corpus_callosum_verified_baselines": {
+      "primary_sources": [
+        "Tomasch (1954), Acta Anatomica — foundational human callosal fiber count (~170-190M)",
+        "Aboitiz et al. (1992), Brain Research 598:143-153 — ~190-200M axons (mostly <1 um; minor thick myelinated subset >5 um)",
+        "Caminiti et al. (2009, 2013) & Rilling et al. — tractography/scaling across subregions (genu to splenium)",
+        "Lennie (2003), 'The Cost of Cortical Computation', Current Biology 13:493-497 — metabolic ceiling ~0.16 to <1 Hz mean cortical firing",
+        "Perge et al. (2012), J Neurosci — axon caliber vs firing rate & diminishing returns in bits/s"
+      ],
+      "axon_count_range": [1.7e8, 2.5e8],
+      "axon_count_central": 2.0e8,
+      "fiber_length_m_range": [0.08, 0.14],
+      "fiber_length_m_note": "Full tractography distribution spans 2.5-25 cm (genu vs splenium/occipital); ~10 cm (0.10 m) is a central geometric mean estimate.",
+      "mean_info_rate_bps_per_axon_caveat": "No direct human single-axon intracellular bit-rate census exists for the whole corpus callosum. Article's 10 bps/axon assumption (= 2.0 Gbps total) is GENEROUS to biology compared to Lennie (2003)'s metabolic cortical average (~0.16-1 Hz firing -> ~0.2-2 bps/axon)!"
+    },
+    "sensitivity_matrix": [
+      {
+        "scenario": "Metabolic low (Lennie 2003 floor): 170M axons x 0.2 bps x 0.08 m",
+        "cc_agg_Gbps": 0.034,
+        "cc_bw_dist_bit_m_s": 2.72e6,
+        "nict_over_cc_from_1p02": 6.78e14,
+        "nict_over_cc_from_1p86": 6.84e14
+      },
+      {
+        "scenario": "Metabolic mid (realistic average): 200M axons x 1.0 bps x 0.10 m",
+        "cc_agg_Gbps": 0.20,
+        "cc_bw_dist_bit_m_s": 2.00e7,
+        "nict_over_cc_from_1p02": 9.22e13,
+        "nict_over_cc_from_1p86": 9.30e13
+      },
+      {
+        "scenario": "Moderate active: 200M axons x 3.0 bps x 0.10 m",
+        "cc_agg_Gbps": 0.60,
+        "cc_bw_dist_bit_m_s": 6.00e7,
+        "nict_over_cc_from_1p02": 3.07e13,
+        "nict_over_cc_from_1p86": 3.10e13
+      },
+      {
+        "scenario": "Article headline baseline: 200M axons x 10.0 bps x 0.10 m",
+        "cc_agg_Gbps": 2.00,
+        "cc_bw_dist_bit_m_s": 2.00e8,
+        "nict_over_cc_from_1p02": 9.22e12,
+        "nict_over_cc_from_1p86": 9.30e12
+      },
+      {
+        "scenario": "Generous axon count: 250M axons x 10.0 bps x 0.12 m",
+        "cc_agg_Gbps": 2.50,
+        "cc_bw_dist_bit_m_s": 3.00e8,
+        "nict_over_cc_from_1p02": 6.15e12,
+        "nict_over_cc_from_1p86": 6.20e12
+      },
+      {
+        "scenario": "Extreme unphysical whole-bridge burst: 250M axons x 50.0 bps x 0.14 m",
+        "cc_agg_Gbps": 12.50,
+        "cc_bw_dist_bit_m_s": 1.75e9,
+        "nict_over_cc_from_1p02": 1.05e12,
+        "nict_over_cc_from_1p86": 1.06e12
+      }
+    ],
+    "recommended_honest_phrasing": "Japan's 0.125 mm 19-core experimental fiber (boosted every 86.1 km by 21 active optical amplifier spans and rack-scale signal processors) carried 1.02 Pbps across 1,808 km. Multiply bandwidth by distance and that single powered fiber link beats the human corpus callosum (~200M axons, ~10 cm span) by roughly 6 to 90+ trillionfold (~9.2 trillion× at an illustrative, biology-generous 10 bits/s per axon; closer to ~92 trillion× at a ~1 bit/s metabolic cortical average)."
+  }
+}

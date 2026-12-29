@@ -1,0 +1,980 @@
+{
+  "metadata": {
+    "dataset_name": "storage_net_verified",
+    "owner_agent": "fact-storage-net",
+    "baseline_date": "2026-12",
+    "scope": "Storage hierarchy, DNA & biological memory, networking & interconnects, quantum & fundamental physical limits, global/Earth/civilization anchors, and 2026-2050 roadmaps",
+    "confidence_tags_legend": {
+      "official": "Manufacturer datasheet, standards body (JEDEC, UCIe), IEA/UN/IDC/EI/Ember/TeleGeography/NICT official release",
+      "peer-reviewed": "Published in peer-reviewed scientific journal (Nature, Science, PNAS, Neuron, Neural Computation, eLife, PLOS Biology, J Comp Neurol)",
+      "derived-exact": "Deterministic math from CODATA exact SI constants or verified raw inputs",
+      "third-party-est": "Analyst, academic teardown, or engineering estimate where vendor omits parameter",
+      "projected-range": "Industry/academic roadmap forecast for 2026-2050"
+    },
+    "draft_sources_audited": [
+      "/Users/dhruvbarochiya/.gemini/antigravity/brain/54e5b944-0105-4b7d-adac-8cf7c45f22d7/efficiency_compute_storage_networking.md",
+      "/Users/dhruvbarochiya/.gemini/antigravity/brain/54e5b944-0105-4b7d-adac-8cf7c45f22d7/scratch/verify_calcs.py"
+    ],
+    "verification_script": "/Users/dhruvbarochiya/.gemini/antigravity/brain/3ce75b23-9a7b-4e14-8b2b-6ae3b719889b/scratch/verify_storage_net.py"
+  },
+  "constants": {
+    "kB_J_per_K": 1.380649e-23,
+    "h_J_s": 6.62607015e-34,
+    "hbar_J_s": 1.0545718176461565e-34,
+    "c_m_per_s": 299792458,
+    "NA_per_mol": 6.02214076e23,
+    "G_m3_kg_s2": 6.6743e-11,
+    "T_room_K": 300.0,
+    "T_body_K": 310.15,
+    "sec_per_julian_yr": 31557600,
+    "hrs_per_std_yr": 8760,
+    "solar_constant_W_m2": 1361.0,
+    "earth_mean_radius_m": 6371000.0,
+    "dG_ATP_physiological_J": 8.30269569e-20,
+    "dG_ATP_basis": "50 kJ/mol physiological cytosolic free energy (typical range 45-55 kJ/mol; ~30.5 kJ/mol standard state)",
+    "confidence": "derived-exact"
+  },
+  "storage_hierarchy": {
+    "sram_n3_n2": {
+      "n3b_hd_6t_cell_um2": 0.0199,
+      "n3e_hd_6t_cell_um2": 0.021,
+      "n3_macro_density_Mb_per_mm2": {
+        "low": 31.8,
+        "high": 33.55
+      },
+      "n2_hd_6t_cell_um2": 0.0175,
+      "n2_macro_density_Mb_per_mm2": 38.0,
+      "bare_die_density_bits_per_cm3_at_50um": {
+        "n3e_raw_cell_draft": 9.52e11,
+        "n3e_macro_realistic": 6.36e11,
+        "n2_macro_realistic": 7.60e11
+      },
+      "write_energy_J_per_bit": {
+        "value": 2.0e-12,
+        "range": [0.5e-12, 3.0e-12],
+        "note": "Order-of-magnitude macro access incl. wire/decoder; Horowitz 2014 45nm baseline ~5 pJ per 32-bit ALU / ~6 pJ regfile (~0.1-1 pJ/bit local), larger L2/L3 banks ~1-3 pJ/bit"
+      },
+      "read_energy_J_per_bit": {
+        "value": 1.0e-12,
+        "range": [0.3e-12, 2.0e-12]
+      },
+      "static_leakage_W_per_bit": {
+        "table_draft": 1.0e-10,
+        "script_draft_bug": 1.0e-9,
+        "verified_range": [5.0e-11, 2.0e-10],
+        "note": "AUDIT FIX: verify_calcs.py line 174 had 1e-9 W/bit while table/comment claimed ~0.8-1 mW/MB (= 1.0-1.25e-10 W/bit). N2 GAA nanosheets further curb subthreshold leakage vs N3 FinFET."
+      },
+      "unpowered_retention_s": 0,
+      "post_ecc_ber": 1.0e-15,
+      "source": "TSMC N3/N2 IEDM & VLSI presentations (via Tom's Hardware / SemiAnalysis / Wikipedia); Horowitz (2014) ISSCC",
+      "source_url": "https://www.tsmc.com/english/dedicatedFoundry/technology/logic/l_2nm",
+      "confidence": "third-party-est"
+    },
+    "hbm3e_12hi_36gb": {
+      "jedec_std": "JESD238",
+      "capacity_GB": 36,
+      "capacity_bits": 2.88e11,
+      "die_count": 12,
+      "bus_width_bits": 1024,
+      "pin_speed_Gbps": {
+        "typical": 9.6,
+        "range": [9.2, 12.4]
+      },
+      "bw_TB_per_s": {
+        "typical": 1.2,
+        "range": [1.2, 1.33]
+      },
+      "package_dims_mm": [11.0, 11.0, 0.72],
+      "package_volume_cm3": 0.0871,
+      "volumetric_density_bits_per_cm3": 3.31e12,
+      "gravimetric_density_bits_per_g_est": 1.0e12,
+      "write_energy_J_per_bit": {
+        "value": 25.0e-12,
+        "range": [15.0e-12, 35.0e-12],
+        "note": "System/total DRAM+I/O+controller range; I/O PHY alone is much lower (~3-7 pJ/bit)"
+      },
+      "read_energy_J_per_bit": {
+        "value": 20.0e-12,
+        "range": [15.0e-12, 30.0e-12]
+      },
+      "idle_refresh_W_per_bit": {
+        "value": 1.0e-11,
+        "note": "~3 W idle refresh per 36 GB stack = 1.04e-11 W/bit"
+      },
+      "unpowered_retention_s": 0,
+      "note": "VDD ~1.1 V; 12-Hi TC-NCF fits same z-height (~720-780 um) as legacy 8-Hi with ~7 um inter-chip gaps",
+      "source": "JEDEC JESD238; Samsung/Micron/SK hynix HBM3E 12-Hi datasheets",
+      "source_url": "https://www.micron.com/products/memory/hbm/hbm3e",
+      "confidence": "official"
+    },
+    "hbm4": {
+      "jedec_std": "JESD270-4 (April 2025)",
+      "bus_width_bits": 2048,
+      "channels": 32,
+      "pseudo_channels": 64,
+      "capacities_GB": {
+        "12hi_24Gb_die": 36,
+        "12hi_32Gb_die": 48,
+        "16hi_32Gb_die": 64
+      },
+      "bw_TB_per_s_per_stack": {
+        "jedec_baseline_8Gbps": 2.0,
+        "commercial_2026_11_to_13Gbps": [2.8, 3.3]
+      },
+      "package_volume_cm3_est": {
+        "12hi": 0.0871,
+        "16hi_est_0p775mm": 0.0938
+      },
+      "volumetric_density_bits_per_cm3": {
+        "12hi_48GB": 4.41e12,
+        "16hi_64GB": 5.46e12
+      },
+      "vddq_V_options": [0.7, 0.9],
+      "vddc_V_options": [1.0, 1.05],
+      "energy_improvement_vs_hbm3e_pct": [20, 40],
+      "io_energy_pJ_per_bit_est": [3.0, 7.0],
+      "source": "JEDEC JESD270-4 (Apr 2025); Micron/Samsung/SK hynix 2026 HBM4 disclosures",
+      "source_url": "https://www.jedec.org/news/pressreleases/jedec-publishes-hbm4-standard",
+      "confidence": "official"
+    },
+    "ddr5_lpddr5x": {
+      "ddr5_32Gb_bare_die_area_mm2_est": {
+        "value": 77,
+        "range": [74, 82],
+        "note": "Scaled from ~37-38 mm2 monolithic 16 Gb 1b/1c-nm dies"
+      },
+      "ddr5_bare_die_density_bits_per_cm3_at_50um": {
+        "verified": 8.31e12,
+        "draft": 9.14e12,
+        "note": "Draft assumed 70 mm2 x 50 um; 1b/1c-nm 32 Gb dies are closer to ~74-82 mm2 -> ~7.8-8.6e12 bits/cm3"
+      },
+      "ddr5_rw_energy_J_per_bit": 100.0e-12,
+      "ddr5_idle_W_per_bit": 1.5e-11,
+      "lpddr5x_top_speed_Gbps": 10.7,
+      "lpddr5x_subsystem_pJ_per_bit_est": 4.0,
+      "source": "Horowitz (2014) ISSCC baseline; Samsung/Micron 1b-nm DDR5 & LPDDR5X disclosures",
+      "confidence": "third-party-est"
+    },
+    "nand_3d_bics8_bics9": {
+      "layers": 218,
+      "architecture": "CBA (CMOS directly Bonded to Array)",
+      "io_speed_Gbps": 3.6,
+      "bics8_1Tb_tlc_areal_density_Gb_per_mm2": 18.3,
+      "bics8_2Tb_qlc_areal_density_Gb_per_mm2_est": 22.9,
+      "bics8_2Tb_qlc_die_area_mm2_est": {
+        "value": 87.3,
+        "range": [85, 110],
+        "note": "Proprietary exact dims; 2,000 Gb / 22.9 Gb/mm2 = 87.3 mm2 (vs draft assumption 120 mm2 = 16.7 Gb/mm2). Even BiCS8 1Tb TLC 18.3 Gb/mm2 is denser than draft."
+      },
+      "bics9_status": "Evolutionary CBA derivative expanding 2Tb QLC configurations for AI data lakes (2025-2026)",
+      "bare_die_density_bits_per_cm3_at_50um": {
+        "draft_12x10mm": 3.33e14,
+        "verified_bics8_2Tb_qlc_22p9": 4.58e14,
+        "conservative_bics8_18p3": 3.66e14
+      },
+      "package_examples": "16-die (4 TB) & 32-die (8 TB) in single NAND package; 16-die ~1.5 mm thick, 11.5 x 13.5 mm footprint options",
+      "write_energy_J_per_bit": {
+        "value": 5.0e-9,
+        "range": [1.0e-9, 10.0e-9],
+        "note": "Program/erase amortized; BiCS8 QLC claims up to 70% better write power efficiency vs BiCS5 QLC and ~30% overall R/W efficiency gain"
+      },
+      "read_energy_J_per_bit": {
+        "value": 25.0e-12,
+        "range": [10.0e-12, 50.0e-12]
+      },
+      "idle_power_W_per_bit_unpowered": 0.0,
+      "unpowered_retention_note": "AUDIT CAVEAT: Draft states '~10 yr' without qualification. JEDEC enterprise requirement is >=3 months at max operating temp (end-of-life); fresh SLC/TLC at ~25 C lasts ~5-10+ yr, but heavily cycled QLC loses charge faster (~1-3 yr cool typical). Refresh/scrubbing required for multi-decade cold archives.",
+      "endurance_note": "QLC typically ~1,000-3,000 raw P/E cycles (read-intensive enterprise DWPD <1 with LDPC + over-provisioning)",
+      "post_ecc_uber": "1e-15 to 1e-17",
+      "source": "Kioxia/SanDisk/WD BiCS8 & BiCS9 announcements (2024-2026)",
+      "source_url": "https://www.kioxia.com/en-jp/business/technology/bics.html",
+      "confidence": "official"
+    },
+    "enterprise_ssd_u2_e3l": {
+      "models_2025_2026": [
+        {
+          "name": "Solidigm D5-P5336 61.44 TB (U.2 15mm)",
+          "interface": "PCIe 4.0 x4 NVMe",
+          "dims_mm": [100.45, 69.85, 15.0],
+          "volume_cm3": 105.25,
+          "volumetric_density_bits_per_cm3": 4.67e12,
+          "active_power_W": 25.0,
+          "idle_power_W": 5.0,
+          "idle_W_per_bit_powered": 1.02e-14
+        },
+        {
+          "name": "Solidigm D5-P5336 122.88 TB (U.2 15mm)",
+          "interface": "PCIe 4.0 x4 NVMe",
+          "dims_mm": [100.45, 69.85, 15.0],
+          "volume_cm3": 105.25,
+          "volumetric_density_bits_per_cm3": 9.34e12,
+          "active_power_W": 25.0,
+          "idle_power_W": 5.0,
+          "idle_W_per_bit_powered": 5.09e-15
+        },
+        {
+          "name": "Kioxia LC9 122.88 TB / 245.76 TB (EDSFF E3.L 2T)",
+          "interface": "PCIe 5.0 x4 NVMe 2.0",
+          "dims_mm_e3l_2t": [142.2, 76.0, 16.8],
+          "volume_cm3_e3l_2t": 181.56,
+          "volumetric_density_bits_per_cm3_245TB": 1.08e13,
+          "active_power_W_max": 25.0,
+          "note": "ADDITION: Draft only cited 61.44 TB U.2. By 2025-2026, 122.88 TB U.2 (2x denser) and 245.76 TB E3.L (2.3x denser) exist."
+        }
+      ],
+      "source": "Solidigm D5-P5336 datasheet; Kioxia LC9 Series press release (2025)",
+      "source_url": "https://www.solidigm.com/products/data-center/d5/p5336.html",
+      "confidence": "official"
+    },
+    "hdd_hamr_3p5in": {
+      "platforms": [
+        {
+          "name": "Seagate Mozaic 3+ (30-36 TB HAMR)",
+          "capacity_TB": 36,
+          "platters": 10,
+          "areal_density_TB_per_platter": 3.6,
+          "dims_mm": [147.0, 101.85, 26.1],
+          "volume_cm3": 390.8,
+          "mass_g": 695,
+          "volumetric_density_bits_per_cm3": 7.37e11,
+          "gravimetric_density_bits_per_g": 4.14e11,
+          "idle_power_W": 5.0,
+          "avg_active_power_W": 8.5,
+          "idle_W_per_bit_spinning": 1.74e-14
+        },
+        {
+          "name": "Seagate Mozaic 4+ (40 TB+ HAMR, 2026)",
+          "capacity_TB": 40,
+          "areal_density_TB_per_platter": 4.0,
+          "dims_mm": [147.0, 101.85, 26.1],
+          "volume_cm3": 390.8,
+          "mass_g": 695,
+          "volumetric_density_bits_per_cm3": 8.19e11,
+          "gravimetric_density_bits_per_g": 4.60e11,
+          "idle_power_W": 5.0,
+          "avg_active_power_W": 8.5,
+          "note": "ADDITION: 2026 Mozaic 4+ pushes 4+ TB/platter"
+        }
+      ],
+      "write_energy_clarification": {
+        "sequential_270MBps_at_8p5W_nJ_per_bit": 3.94,
+        "random_4KB_80IOPS_at_8p5W_uJ_per_bit": 3.24,
+        "draft_value_nJ_per_bit": 100,
+        "note": "AUDIT SUBTLETY: Draft lists '~100 nJ/bit' generically; true sequential energy is ~4 nJ/bit while random 4 KB mechanical seek is ~3.2 uJ/bit (~800x worse!)."
+      },
+      "note_width_mm": "Minor draft nit: draft used 101.6 mm (4.00 in); Seagate datasheet max width is 101.85 mm (390.8 vs 389.8 cm3, <0.3% diff).",
+      "source": "Seagate Mozaic 3+ / 4+ datasheets & announcements (2025-2026)",
+      "source_url": "https://www.seagate.com/innovation/mozaic/",
+      "confidence": "official"
+    },
+    "microsoft_project_silica_nature_2026": {
+      "citation": "Microsoft Research Project Silica Team (incl. R. Black, A. Rowstron, P. Anderson et al.), 'Laser writing in glass for dense, fast and efficient archival data storage', Nature, Feb 2026",
+      "doi": "10.1038/s41586-025-10042-w",
+      "source_url": "https://doi.org/10.1038/s41586-025-10042-w",
+      "plate_dims_mm": [120.0, 120.0, 2.0],
+      "plate_gross_volume_cm3": 28.8,
+      "layers": 301,
+      "fused_silica_variant": {
+        "voxel_type": "birefringent voxels, pseudo-single-pulse writing",
+        "capacity_TB": 4.84,
+        "active_density_Gbit_per_mm3": 1.59,
+        "gross_plate_density_bits_per_cm3": 1.34e12,
+        "margin_overhead_pct": 15.4,
+        "plate_mass_g_at_2p20": 63.4,
+        "gravimetric_density_bits_per_g": 6.11e11,
+        "write_energy_nJ_per_bit": 10.1,
+        "write_throughput_Mbps_per_beam": 25.6,
+        "energy_caveat": "10.1 nJ/bit reflects laser writing optical/pulse energy efficiency reported in the paper; full wall-plug femtosecond laser + motion-stage system overhead is higher."
+      },
+      "borosilicate_variant": {
+        "voxel_type": "phase voxels, single-pulse writing (lower-cost Pyrex-class glass)",
+        "capacity_TB": 2.02,
+        "gross_plate_density_bits_per_cm3": 5.61e11,
+        "plate_mass_g_at_2p23": 64.2,
+        "gravimetric_density_bits_per_g": 2.52e11,
+        "write_energy_nJ_per_bit": 8.85,
+        "significance": "Eliminates expensive fused quartz requirement and reduces media cost and writing complexity."
+      },
+      "idle_power_W_per_bit": 0.0,
+      "projected_lifetime_yr": 10000,
+      "lifetime_basis": "Accelerated Arrhenius thermal aging tests indicate >10,000 yr at room temperature (WORM)",
+      "audit_fix": "Draft called media generic 'quartz glass' and conflated active density (1.59 Gbit/mm3) with gross plate capacity (4.84 TB / 28.8 cm3 = 1.34e12 bits/cm3). Now cleanly separated into Fused Silica vs Borosilicate variants.",
+      "confidence": "peer-reviewed"
+    },
+    "other_archival_and_emerging_nvm": {
+      "5d_glass_southampton": {
+        "group": "Peter Kazansky, Univ. of Southampton / SPhotonix",
+        "capacity_12cm_disc_TB_theoretical": 360,
+        "thermal_stability_C": 1000,
+        "lifetime": "Billions of years at room temp (passive WORM)",
+        "encoding": "3 spatial (X,Y,Z) + 2 optical (size, orientation of nanogratings)",
+        "source_url": "https://www.southampton.ac.uk/news/2024/09/human-genome-stored-on-everlasting-memory-crystal.page",
+        "confidence": "peer-reviewed"
+      },
+      "feram_mram_reram_pcm": {
+        "feram_write_pJ_bit": [0.1, 0.4],
+        "feram_endurance_cycles": "1e12-1e14",
+        "mram_write_pJ_bit": [1.0, 3.0],
+        "mram_endurance_cycles": "1e12",
+        "reram_write_pJ_bit": [0.1, 0.5],
+        "reram_endurance_cycles": "1e9-1e10",
+        "pcm_write_pJ_bit": [2.0, 6.0],
+        "pcm_endurance_cycles": "1e8",
+        "note": "Cell/macro-level write energies; full system controller/bus overhead adds energy.",
+        "confidence": "peer-reviewed"
+      }
+    },
+    "archival_fom_methodology_bug_fix": {
+      "draft_bug": "AUDIT BUG CAUGHT: verify_calcs.py line 191 computed e_10yr = wj + rw*3.15e8 but NEVER used it; line 192 evaluated FoM = rho * native_life / (wj + rw * native_life). Thus the draft table header 'Archival FoM (10-yr eval*)' mixed 1 s (volatile), 10 yr (NAND/SSD/HDD), 80 yr (brain), 100 yr (nucleus), and 10,000 yr (Silica)!",
+      "consistent_10yr_fom_bits2_s_per_cm3_J": {
+        "nand_bics8_2Tb_qlc_4p58e14": 2.89e31,
+        "nand_bics8_draft_3p33e14": 2.10e31,
+        "u2_122TB_ssd_powered_5W": 1.83e27,
+        "u2_61TB_ssd_powered_5W": 4.59e26,
+        "hdd_40TB_spinning_5W": 5.24e25,
+        "hdd_36TB_off_100nJ": 2.33e27,
+        "silica_fused_1p59e12_active": 4.97e28,
+        "silica_borosilicate_5p61e11_gross": 2.00e28,
+        "brain_synapses_4p59b": 4.92e25,
+        "dna_fountain_215PB_g_1mJ": 9.21e29,
+        "cell_nucleus_dna_1p25ATP": 3.43e47,
+        "cell_nucleus_dna_de_novo_25ATP": 1.71e46,
+        "dry_ssdna_ceiling_1p25ATP": 1.88e49
+      },
+      "consistent_1000yr_fom_no_rewrite_penalty": {
+        "silica_fused_active": 4.97e30,
+        "silica_fused_full_10kyr_native": 4.97e31,
+        "dna_fountain_1kyr": 9.21e31,
+        "note": "NAND/SSD/HDD cannot retain data 1,000 yr unpowered; if refreshed every 10 yr (100x writes), NAND stays near 2.89e31 while Silica (zero refresh) & DNA Fountain surpass it at 1,000-10,000 yr."
+      },
+      "confidence": "derived-exact"
+    }
+  },
+  "biological_storage": {
+    "dna_limits_and_coding": {
+      "church_2012_ssdna_ceiling": {
+        "citation": "Church, Gao & Kosuri (2012), 'Next-Generation Digital Information Storage in DNA', Science 337:1628",
+        "doi": "10.1126/science.1226355",
+        "ssdna_mw_g_per_mol": 330.0,
+        "bits_per_nt_theoretical": 2.0,
+        "theoretical_bits_per_g": 3.650e21,
+        "theoretical_EB_per_g_decimal": 456.2,
+        "paper_headline_EB_per_g": 455,
+        "dry_dna_density_g_per_cm3": 1.7,
+        "volumetric_bits_per_cm3": 6.205e21,
+        "note": "Church et al. physically encoded at ~1 bit/nt (to avoid homopolymers) and reported theoretical 2 bits/nt limit ~455 EB/g (3.64e21 bits/g).",
+        "confidence": "peer-reviewed"
+      },
+      "dsdna_theoretical_ceiling": {
+        "dsdna_mw_g_per_mol_per_bp": 650.0,
+        "bits_per_bp_at_2": 2.0,
+        "bits_per_g": 1.853e21,
+        "EB_per_g_decimal": 231.6,
+        "volumetric_bits_per_cm3_at_1p7": 3.150e21,
+        "bits_per_g_at_1p57_bits_per_bp": 1.455e21,
+        "EB_per_g_at_1p57": 181.8,
+        "confidence": "derived-exact"
+      },
+      "erlich_zielinski_2017_dna_fountain": {
+        "citation": "Erlich & Zielinski (2017), 'DNA Fountain enables a robust and efficient storage architecture', Science 355:950-954",
+        "doi": "10.1126/science.aaj2038",
+        "coding_rate_bits_per_nt": 1.57,
+        "pct_of_shannon_2bit_limit": 78.5,
+        "reported_physical_density_PB_per_g": 215,
+        "bits_per_g": 1.720e18,
+        "volumetric_bits_per_cm3_at_1p7": 2.924e18,
+        "why_215_PB_vs_182_EB": "Ratio 181.8 EB/g / 215 PB/g = 846x (~1,000x order-of-magnitude physical molecular copy redundancy per unique oligo sequence required to survive dilution, PCR bias, and Poisson sampling dropout without losing oligos). Note: 1.57 bits/nt on PCR-amplified dsDNA yields 181.8 EB/g (1.57 bits/bp / 650 g/mol * NA), vs 231.6 EB/g at 2 bits/bp (ratio 1,077x).",
+        "density_multiple_vs_silicon": {
+          "vs_bics8_2Tb_qlc_4p58e14": 6384,
+          "vs_draft_bics8_3p33e14": 8781,
+          "vs_u2_61TB_ssd_4p67e12": 626124,
+          "vs_u2_122TB_ssd_9p34e12": 313062,
+          "vs_e3l_245TB_ssd_1p08e13": 270741,
+          "vs_draft_u2_61TB_4p68e12": 624786
+        },
+        "confidence": "peer-reviewed"
+      }
+    },
+    "human_nuclear_dna": {
+      "diploid_genome_bp": 6.4e9,
+      "diploid_bits_at_2_per_bp": 1.28e10,
+      "diploid_unique_GB_decimal": 1.6,
+      "diploid_mass_pg_at_650": 6.91,
+      "gravimetric_bits_per_g_verified": 1.853e21,
+      "gravimetric_bits_per_g_draft_bug": 2.3e21,
+      "audit_fix": "AUDIT BUG CAUGHT: Draft table & verify_calcs.py line 182 listed 2.3e21 bits/g for Cell Nucleus DNA, which exceeds the physical dry dsDNA ceiling (1.853e21 bits/g = 231.6 EB/g)!",
+      "nucleus_volume_sensitivity_cm3": {
+        "d_6um_lymphocyte": {
+          "V_cm3": 1.13e-10,
+          "bits_per_cm3": 1.13e20
+        },
+        "d_8um_somatic_mid": {
+          "V_cm3": 2.68e-10,
+          "bits_per_cm3": 4.77e19
+        },
+        "d_10um_large_somatic": {
+          "V_cm3": 5.24e-10,
+          "bits_per_cm3": 2.44e19
+        }
+      },
+      "body_cell_count_hatton_2023": {
+        "citation": "Hatton et al. (2023), 'The human cell count and size distribution', PNAS 120:e2303077120",
+        "doi": "10.1073/pnas.2303077120",
+        "adult_male_70kg_total_cells": 3.6e13,
+        "adult_female_60kg_total_cells": 2.8e13,
+        "child_10yr_total_cells": 1.7e13,
+        "nucleated_cells_range": [3.5e12, 5.0e12],
+        "note": "~84% of human cells are anucleated RBCs/platelets. Using 3.5-5.0 trillion nucleated cells x 6.91 pg = 24.2-34.5 g nuclear DNA, holding 5.6-8.0 ZB redundant copies of the 1.6 GB diploid genome.",
+        "total_dna_mass_g_range": [24.2, 34.5],
+        "total_redundant_ZB_range": [5.6, 8.0]
+      },
+      "confidence": "peer-reviewed"
+    },
+    "in_vivo_dna_replication_energetics": {
+      "audit_subtlety": "Draft cited 2.5 ATP/bp = 0.104 aJ/bit = 35x Landauer@310K. We separate 4 distinct thermodynamic accounting boundaries so there is zero ambiguity between copying vs building nucleotides from glucose:",
+      "regimes_at_50kJ_mol_dG_ATP": [
+        {
+          "regime": "Polymerization bond cleavage only (dNTP->dNMP+PPi->2Pi)",
+          "ATP_per_nt_new_strand": 2.0,
+          "ATP_per_bit": 1.0,
+          "aJ_per_bit": 0.083,
+          "multiple_of_Landauer_310K": 28.0
+        },
+        {
+          "regime": "Draft baseline: polymerization + helicase/proofreading share",
+          "ATP_per_copied_2bits": 2.5,
+          "ATP_per_bit": 1.25,
+          "aJ_per_bit": 0.104,
+          "multiple_of_Landauer_310K": 35.0
+        },
+        {
+          "regime": "Polymerization + full helicase share (~3 ATP/nt)",
+          "ATP_per_nt_new_strand": 3.0,
+          "ATP_per_bit": 1.5,
+          "aJ_per_bit": 0.125,
+          "multiple_of_Landauer_310K": 42.0
+        },
+        {
+          "regime": "Full fork incl. chromatin remodeling/ligation estimate (~11 ATP/bp)",
+          "ATP_per_copied_2bits": 11.0,
+          "ATP_per_bit": 5.5,
+          "aJ_per_bit": 0.457,
+          "multiple_of_Landauer_310K": 153.9
+        },
+        {
+          "regime": "Full de novo dNTP biosynthesis from glucose (Lynch & Marinov 2015)",
+          "ATP_per_nt": 50.0,
+          "ATP_per_bit": 25.0,
+          "aJ_per_bit": 2.076,
+          "multiple_of_Landauer_310K": 699.3
+        }
+      ],
+      "error_rate_post_proofread_and_mmr": "1e-9 to 1e-11 per bp",
+      "citation_de_novo": "Lynch & Marinov (2015), 'The bioenergetic costs of a gene', PNAS 112:15690-15695 (polymerization bond cost is already embedded inside dNTP supply; ~50 ATP/nt is dominant de novo cost)",
+      "doi_de_novo": "10.1073/pnas.1514974112",
+      "confidence": "peer-reviewed"
+    },
+    "synthetic_dna_writing_and_reading_2025_2026": {
+      "phosphoramidite_chemical": {
+        "historical_cost_USD_per_MB": "~3,500 (academic pools) up to ~$800M/TB at $0.0001/base (Ceze, Nivala & Strauss 2019 Nature Reviews Genetics)",
+        "system_energy_J_per_bit_est": {
+          "central": 1.0e-3,
+          "range": [1.0e-4, 1.0e-2],
+          "note": "Hardware/fluidic estimate: automated liquid-handling synthesizers draw hundreds of watts while writing at kbps (~100 W / 100 kbps = 1 mJ/bit). Ceze et al. 2019 does not tabulate explicit J/bit; thermodynamic floor (~1e-19 J/bit) is 10^16x lower."
+        },
+        "source_url": "https://doi.org/10.1038/s41576-019-0125-3",
+        "confidence": "third-party-est"
+      },
+      "enzymatic_dna_synthesis_2025_2026": {
+        "key_players": [
+          "DNA Script (SYNTAX benchtop TdT with reversibly terminated nucleotides)",
+          "Twist Bioscience (silicon-based EDS 3.0 enzymatic/conjugate synthesis)",
+          "Atlas Data Storage (spun out of Twist Bioscience, $155M seed 2025; imec semiconductor chip partnership; Atlas Eon 100 platform claiming ~1,000x tape density)",
+          "Evonetix & Catalog (alternative microfluidic / combinatorial approaches)"
+        ],
+        "typical_cycle_time_s_per_nt": [10, 20],
+        "oligo_benchtop_cost_USD_per_base": "<0.01 (general biotech, still orders of magnitude above $1/GB archival target)",
+        "archival_target_cost_USD_per_GB": 1.0,
+        "sequencing_read_cost_benchmark": "~$30/Gb (~$250/GB raw before ECC overhead) fully burdened commercial sequencing service (incl. library prep, labor, instrument amortization & overhead), vs reagent/consumable-only Illumina NovaSeq X Plus (~$1.50-4.00/Gb) and Oxford Nanopore PromethION (~$5-10/Gb) listed below.",
+        "dna_data_storage_alliance_outlook": "Commercial enterprise cold-archive ramp projected ~3-5 years out (late 2020s-early 2030s) as CMOS-integrated parallel enzymatic synthesis matures.",
+        "audit_warning": "Rejected unverified low-quality journal claim of '$0.05/MB' / '3.6 bits/nt' enzymatic synthesis — not corroborated by Atlas, Twist, DNA Script, or Nature/Science literature.",
+        "source_url": "https://dnastoragealliance.org/",
+        "confidence": "third-party-est"
+      },
+      "sequencing_read_specs_2025_2026": {
+        "oxford_nanopore_promethion": {
+          "chemistry": "R10.4.1 / Kit 14",
+          "output_per_flow_cell_Gb": [250, 290],
+          "aggregate_throughput_P24_Gb_per_hr": [80, 85],
+          "error_rate": "Simplex >Q20 (>99%); Duplex ~Q30 (~99.9%); indels in homopolymers reduced by R10.4.1",
+          "cost_USD_per_Gb_reagent": [5, 10],
+          "power_W_range": [500, 1500]
+        },
+        "illumina_novaseq_x_plus": {
+          "chemistry": "XLEAP-SBS (dual 25B flow cells, up to 16 Tb / 48 hr run)",
+          "aggregate_throughput_Gb_per_hr": [160, 330],
+          "error_rate": ">=85-90% bases >=Q30 (99.9% accuracy; mostly substitutions)",
+          "cost_USD_per_Gb_reagent": [1.5, 4.0],
+          "power_W_range": [2000, 2500]
+        },
+        "confidence": "official"
+      }
+    },
+    "other_biological_storage": {
+      "synaptic_information_capacity": {
+        "bartol_2015_bits_per_syn": 4.7,
+        "bartol_2015_states": 26,
+        "bartol_2015_doi": "10.7554/eLife.10778",
+        "samavat_2024_bits_per_syn_range": [4.1, 4.59],
+        "samavat_2024_states": 24,
+        "samavat_2024_citation": "Samavat, Bartol, Harris & Sejnowski (2024), 'Synaptic Information Storage Capacity Measured with Information Theory', Neural Computation",
+        "audit_update": "ADDITION: Updated Bartol et al. (2015) signal-detection estimate (4.7 bits) with Samavat et al. (2024) Shannon information theory update (4.1-4.59 bits across 24 non-overlapping dendritic spine volume bins).",
+        "total_brain_capacity_at_1p5e14_neocortex_syn": {
+          "anatomical_scope": "1.5e14 synapses = neocortex alone (aligned with compute_verified.json); whole-brain incl. cerebellum (~80% of 86.1B neurons) spans 1e14-1e15 synapses.",
+          "samavat_low_4p1_TB": 76.9,
+          "samavat_high_4p59_TB": 86.1,
+          "bartol_4p7_TB": 88.1,
+          "volumetric_bits_per_cm3_1400cm3": [4.39e11, 5.04e11]
+        },
+        "whole_brain_upper_bound_sensitivity_1e15_syn": {
+          "synapses": 1.0e15,
+          "samavat_high_4p59_TB": 573.75,
+          "samavat_high_bits_per_cm3_1400cm3": 3.28e12,
+          "bartol_4p7_TB": 587.5,
+          "bartol_4p7_bits_per_cm3_1400cm3": 3.36e12,
+          "note_vs_bics8_nand": "Even at 1e15 whole-brain synapses (4.59 bits/syn), BiCS8 2Tb QLC bare-die (4.58e14 bits/cm3) is still ~139.7x denser (136.4x vs 4.7 bits/syn)."
+        },
+        "note_vs_bics8_nand": "At neocortical baseline (~1.5e14 syn, 4.1-4.59 bits/syn -> 4.39-4.92e11 bits/cm3; Bartol 4.7b -> 5.04e11), BiCS8 2Tb QLC bare-die (4.58e14 bits/cm3) is ~910x-1,040x denser (vs draft 3.33e14 -> ~670x). At 1e15 whole-brain upper bound, BiCS8 remains ~136x-140x denser.",
+        "confidence": "peer-reviewed"
+      },
+      "epigenetic_cpg_methylation": {
+        "grch38_cpg_sites_million": 29.4,
+        "t2t_chm13_cpg_sites_million": [32, 34],
+        "draft_cpg_million": 28,
+        "writable_MB_per_haploid_genome_at_1bit_per_cpg": [3.7, 4.25],
+        "audit_update": "Updated GRCh38 (~28-29.4M CpG) to complete T2T-CHM13 gapless assembly (32-34M CpG sites, ~68M cytosines across both strands).",
+        "confidence": "peer-reviewed"
+      },
+      "protein_prion_memory": {
+        "examples": "CaMKII holoenzyme phosphorylation switches, CPEB self-templating prion-like translation regulators",
+        "timescale": "hours to lifetimes",
+        "note": "Order-of-magnitude ~10^4-10^5 bits/um^3 conceptual estimate; no consensus exact bit count per cell",
+        "confidence": "third-party-est"
+      },
+      "adaptive_immune_vdj_and_crispr": {
+        "vdj_theoretical_combinatorial_diversity": "1e11 to 1e13 possible BCR/TCR sequences",
+        "vdj_empirical_circulating_clonotypes": "1e7 to 1e8 unique clonotypes typically active in an individual at one time (e.g., ~11-12M IgG/BCR baseline subsets)",
+        "crispr_note": "Bacterial/archaeal hereditary append-only archive of viral spacer DNA",
+        "audit_update": "Clarified theoretical potential (10^11-10^13) vs active circulating repertoire (10^7-10^8).",
+        "confidence": "peer-reviewed"
+      }
+    }
+  },
+  "networking_and_interconnects": {
+    "ucie": {
+      "ucie_1_2_3_max_GT_per_s": {
+        "1.0_1.1": 32,
+        "2.0": "32 (adds UCIe-3D hybrid bonding & DFx)",
+        "3.0": 64
+      },
+      "advanced_package_ucie_a_target_pJ_per_bit": 0.25,
+      "standard_package_ucie_s_target_pJ_per_bit": 0.5,
+      "reach_mm": {
+        "ucie_a": 2,
+        "ucie_s": 25
+      },
+      "velocity_v_over_c": 0.5,
+      "typical_bw_density_Tbps_per_mm": 1.0,
+      "source": "UCIe Consortium Specifications 1.0-3.0",
+      "source_url": "https://www.uciexpress.org/",
+      "confidence": "official"
+    },
+    "hbm4_io_interposer": {
+      "bw_per_gpu_TB_per_s_rubin_era": 22.0,
+      "bw_per_gpu_Tbps_at_20TBs": 160.0,
+      "bw_per_gpu_Tbps_at_22TBs": 176.0,
+      "reach_mm": 5,
+      "velocity_v_over_c": 0.5,
+      "io_energy_pJ_per_bit_range": [3.0, 10.0],
+      "confidence": "official"
+    },
+    "nvlink_5_and_6": {
+      "nvlink_5_blackwell": {
+        "bw_per_gpu_bidir_TB_per_s": 1.8,
+        "bw_per_gpu_bidir_Tbps": 14.4,
+        "lane_rate_Gbps": 200,
+        "rack_nvl72_gpus": 72,
+        "rack_agg_TB_per_s": 129.6,
+        "rack_agg_Pbps": 1.037,
+        "reach_m": 1.0,
+        "velocity_v_over_c": 0.67,
+        "energy_pJ_per_bit_range": [4.0, 10.0],
+        "note": "SerDes electrical copper twinax ~4 pJ/bit lane-side; full end-to-end w/ switch/retimers up to ~6-10 pJ/bit"
+      },
+      "nvlink_6_vera_rubin": {
+        "bw_per_gpu_bidir_TB_per_s": 3.6,
+        "bw_per_gpu_bidir_Tbps": 28.8,
+        "lane_rate_Gbps": 400,
+        "rack_nvl72_gpus": 72,
+        "rack_agg_TB_per_s": 259.2,
+        "rack_agg_Pbps": 2.074,
+        "reach_m": 1.0,
+        "velocity_v_over_c": 0.67,
+        "status": "ADDITION: Missing in draft report; introduced with Vera Rubin VR200 NVL72 (2x NVLink 5)."
+      },
+      "source": "NVIDIA Blackwell GB200 NVL72 & Vera Rubin VR200 NVL72 disclosures",
+      "source_url": "https://www.nvidia.com/en-us/data-center/technologies/nvlink/",
+      "confidence": "official"
+    },
+    "optics_pluggable_lpo_cpo": {
+      "pluggable_1p6T_osfp_dsp": {
+        "bw_Tbps": 1.6,
+        "power_W_range": [25.0, 30.0],
+        "energy_pJ_per_bit_range": [15.62, 18.75],
+        "mid_pJ_per_bit": 17.0,
+        "reach_m_typical": 100.0,
+        "velocity_v_over_c": 0.68,
+        "multiple_of_1_photon_1550nm": 1.33e8
+      },
+      "lpo_1p6T_linear_pluggable": {
+        "bw_Tbps": 1.6,
+        "power_W_range": [12.0, 16.0],
+        "energy_pJ_per_bit_range": [7.5, 10.0],
+        "note": "ADDITION: Removes DSP from module, shifting equalization to host SerDes (~30-50% power cut vs DSP pluggable)"
+      },
+      "cpo_nvidia_photonics": {
+        "platforms": "Quantum-X Photonics (InfiniBand, up to 144x800G = 115.2 Tbps or 1.6T-class ports) & Spectrum-X Photonics (Ethernet)",
+        "power_efficiency_claim_vs_pluggable": "3.5x (GTC press release) to ~5x (port-level ~5W vs 25-30W pluggable)",
+        "power_W_per_1p6T_equiv_range": [5.0, 9.0],
+        "energy_pJ_per_bit_range": [3.12, 5.62],
+        "draft_cpo_pJ_per_bit": 6.0,
+        "multiple_of_1_photon_1550nm_at_6pJ": 4.68e7,
+        "tsmc_coupe_roadmap_Tbps_per_engine": {
+          "2026_production": 3.2,
+          "2027": 6.4,
+          "2030_target": 51.2
+        },
+        "source_url": "https://nvidianews.nvidia.com/news/nvidia-announces-spectrum-x-photonics-co-packaged-optics-networking-switches-to-scale-ai-factories-to-millions-of-gpus",
+        "confidence": "official"
+      }
+    },
+    "fiber_records": {
+      "nict_2023_capacity_record": {
+        "bw_Pbps": 22.9,
+        "fiber_type": "38-core, 3-mode SDM + S/C/L-band WDM",
+        "distance_km": 13,
+        "energy_pJ_per_bit_est": 100.0,
+        "energy_confidence": "third-party-est (lab EDFA/DSP system power not reported)",
+        "source_url": "https://www.nict.go.jp/en/press/2023/12/04-1.html",
+        "confidence": "official"
+      },
+      "nict_2025_long_haul_record": {
+        "bw_Pbps": 1.02,
+        "distance_km": 1808,
+        "fiber_type": "19-core standard cladding (0.125 mm) MCF w/ Sumitomo Electric",
+        "bw_dist_product_bit_m_per_s": 1.844e21,
+        "nict_reported_Ebps_km": 1.86,
+        "note_rounding": "1.02 x 1808 = 1.844 Ebps-km; NICT's 1.86 Ebps-km reflects unrounded capacity (~1.028 Pbps).",
+        "ratio_vs_corpus_callosum_bw_dist": 9.22e12,
+        "energy_pJ_per_bit_est_range": [50, 200],
+        "energy_confidence": "third-party-est (EDFA amplification relays not metered in press release)",
+        "no_2026_superseded_record_found": "NICT OFC 2026 papers reported multi-band/field trials rather than breaking the 1.02 Pbps x 1,808 km standard-cladding record.",
+        "source_url": "https://www.nict.go.jp/en/press/2025/05/29-1.html",
+        "confidence": "official"
+      },
+      "hollow_core_fiber_azure_2025_2026": {
+        "architecture": "DNANF (Double Nested Antiresonant Nodeless Fiber, ex-Lumenisity / Southampton)",
+        "velocity_v_over_c": 0.997,
+        "silica_v_over_c": 0.68,
+        "latency_reduction_pct": [30, 33],
+        "latency_saved_us_per_km": 1.5,
+        "record_attenuation_dB_per_km": 0.091,
+        "silica_attenuation_floor_dB_per_km": 0.14,
+        "azure_deployed_km_2025_2026": 15000,
+        "manufacturing_partners": ["Corning", "Heraeus Covantics"],
+        "nyc_london_latency_audit": {
+          "draft_claim": "24.5 ms -> 16.7 ms",
+          "draft_distance_used_km": 5000,
+          "real_great_circle_km_5570_one_way_ms": {
+            "silica": 27.32,
+            "hollow": 18.64
+          },
+          "real_subsea_cable_6000km_one_way_ms": {
+            "silica": 29.43,
+            "hollow": 20.07
+          },
+          "audit_fix": "Draft's 24.5 -> 16.7 ms used a 5,000 km reference span (one-way). Actual NYC-London great-circle is 5,570 km (~6,000-6,300 km routed cable)."
+        },
+        "source": "Microsoft Azure Fiber Nature Photonics (2025) & Azure deployment announcements",
+        "source_url": "https://azure.microsoft.com/en-us/blog/",
+        "confidence": "peer-reviewed"
+      }
+    },
+    "biological_wiring_and_signaling": {
+      "white_matter_myelinated_length_marner_2003": {
+        "citation": "Marner, Nyengaard, Tang & Pakkenberg (2003), J Comp Neurol 462:144-152",
+        "doi": "10.1002/cne.10714",
+        "age_20_male_km": 176000,
+        "age_20_female_km": 149000,
+        "age_80_male_km": 97200,
+        "age_80_female_km": 82000,
+        "decline_per_decade_pct": 10,
+        "draft_range_km": [150000, 180000],
+        "white_matter_volume_cm3_range": [500, 600],
+        "wiring_density_km_per_cm3_at_550cm3": [271, 320],
+        "wiring_density_km_per_cm3_at_600cm3": [248, 293],
+        "confidence": "peer-reviewed"
+      },
+      "corpus_callosum": {
+        "axons": 2.0e8,
+        "range_axons": [2.0e8, 2.5e8],
+        "citation": "Aboitiz et al. (1992), Brain Research 598:143-153",
+        "est_aggregate_bw_Gbps": 2.0,
+        "reach_m": 0.1,
+        "bw_dist_product_bit_m_per_s": 2.0e8,
+        "confidence": "peer-reviewed"
+      },
+      "optic_nerve_both_eyes": {
+        "axons_per_eye": [1.0e6, 1.2e6],
+        "total_both_eyes_axons": [2.0e6, 2.4e6],
+        "est_aggregate_bw_Mbps": [20, 24],
+        "citations": "Balazsi / Repka / Jonas histological counts",
+        "confidence": "peer-reviewed"
+      },
+      "signaling_atp_energetics": {
+        "synaptic_vesicle_release_ATP": 1.64e5,
+        "synaptic_vesicle_energy_fJ": 13.62,
+        "citation_vesicle": "Attwell & Laughlin (2001), J Cereb Blood Flow Metab 21:1133-1145",
+        "action_potential_rodent_attwell_2001_ATP": 3.84e8,
+        "action_potential_rodent_attwell_2001_pJ": 31.88,
+        "action_potential_alle_2009_1p3x_overlap_ATP": 1.2e8,
+        "action_potential_alle_2009_pJ": 9.96,
+        "audit_note": "Draft cited 1.2e8 ATP/AP (~10 pJ) without mentioning Attwell & Laughlin's original 3.84e8 ATP (4x Na+/K+ overlap) vs Alle et al. (2009, Science) / Sengupta et al. (2010) refined ~1.3x overlap factor. Also note human pyramidal neurons are physically larger (~3x rodent spike cost) while myelinated white matter axons cost far less per unit length (Harris & Attwell 2012, J Neurosci).",
+        "brain_aggregate_local_signaling_W": [10, 15],
+        "brain_aggregate_syn_events_per_s": 1.0e15,
+        "implied_fJ_per_event_at_15W": 15.0,
+        "confidence": "peer-reviewed"
+      },
+      "human_sensory_and_conscious_bandwidth": {
+        "citation": "Zheng & Meister (2025, preprint 2024), 'The unbearable slowness of being: Why do we live at 10 bits/s?', Neuron 113:192-204",
+        "doi": "10.1016/j.neuron.2024.11.008",
+        "raw_peripheral_sensory_bps": 1.0e9,
+        "conscious_output_bps": 10.0,
+        "energy_per_conscious_bit_at_20W_J": 2.0,
+        "audit_update": "Published in Neuron Jan 2025 (draft cited preprint year 2024).",
+        "confidence": "peer-reviewed"
+      }
+    }
+  },
+  "physics_and_quantum_limits": {
+    "landauer_300K": {
+      "formula": "k_B T ln(2)",
+      "J_per_bit": 2.8710e-21,
+      "zJ_per_bit": 2.871,
+      "max_ops_per_s_per_W": 3.483e20,
+      "confidence": "derived-exact"
+    },
+    "landauer_310K": {
+      "T_K": 310.15,
+      "J_per_bit": 2.9681e-21,
+      "zJ_per_bit": 2.968,
+      "max_ops_per_s_at_20W": 6.738e21,
+      "confidence": "derived-exact"
+    },
+    "photon_1550nm": {
+      "formula": "h c / lambda",
+      "J_per_photon": 1.2816e-19,
+      "aJ_per_photon": 0.1282,
+      "multiple_of_Landauer_300K": 44.64,
+      "power_for_1p6Tbps_1photon_per_bit_uW": 0.2051,
+      "confidence": "derived-exact"
+    },
+    "atp_vs_landauer": {
+      "atp_J": 8.3027e-20,
+      "multiple_of_Landauer_310K": 27.97,
+      "confidence": "derived-exact"
+    },
+    "bremermann_limit": {
+      "audit_convention_note": "Both conventions appear in literature; show explicitly to avoid 1/ln(2) = 1.44x ambiguity.",
+      "classic_c2_over_h_bits_s_kg": 1.356e50,
+      "classic_1p4kg_brain_bits_s": 1.899e50,
+      "shannon_c2_over_h_ln2_bits_s_kg": 1.957e50,
+      "shannon_1p4kg_brain_bits_s": 2.740e50,
+      "draft_used": "c^2 / (h ln 2) = 1.96e50 bits/s/kg (2.74e50 for 1.4 kg)",
+      "confidence": "derived-exact"
+    },
+    "margolus_levitin": {
+      "formula": "2E / (pi * hbar) = 4E / h",
+      "ops_per_s_per_J": 6.037e33,
+      "ops_per_s_for_20J": 1.207e35,
+      "ops_per_s_per_kg_mc2": 5.426e50,
+      "confidence": "derived-exact"
+    },
+    "bekenstein_bound": {
+      "formula": "2 * pi * R * E / (hbar * c * ln 2)",
+      "brain_1p4kg_R_0p07m_bits": 2.525e42,
+      "confidence": "derived-exact"
+    },
+    "quantum_comms_theorems": {
+      "holevo_bound": "Unentangled 1 qubit carries <=1 classical bit (accessible info <= S(rho) - sum p_i S(rho_i)).",
+      "superdense_coding": "With pre-shared entanglement, 1 transmitted qubit carries 2 classical bits (2x Holevo); still bounded by c because the physical qubit must traverse space.",
+      "no_communication_theorem": "Entanglement alone permits zero faster-than-light classical signaling; local reduced density matrices are invariant under distant unitary/measurement operations.",
+      "confidence": "peer-reviewed"
+    }
+  },
+  "global_civilization_and_earth_anchors": {
+    "world_population_2026": {
+      "un_wpp_2024_mid_2024_B": 8.16,
+      "un_wpp_2024_mid_2025_B": 8.23,
+      "un_wpp_2024_mid_2026_B": 8.30,
+      "prompt_baseline_B": 8.2,
+      "note": "Use 8.2B (late 2024/2025) or 8.3B (mid/late 2026); only 1.2% difference. Flag explicitly in master_verify.py so all 8.2B/8.3B scaling stays internally consistent.",
+      "source": "UN World Population Prospects 2024 Revision",
+      "source_url": "https://population.un.org/wpp/",
+      "confidence": "official"
+    },
+    "global_electricity_2025_2026": {
+      "ember_2025_generation_TWh": 31779,
+      "ember_2025_avg_power_TW": 3.628,
+      "iea_2025_demand_consumption_TWh": 28400,
+      "iea_2025_demand_range_TWh": [28200, 28600],
+      "iea_2025_avg_power_TW": 3.242,
+      "iea_2026_demand_growth_pct": [3.3, 3.7],
+      "iea_2026_projected_demand_TWh": [29300, 30700],
+      "accounting_note": "Generation (~31.8k TWh) exceeds end-use demand (~28.4k TWh) by ~10-12% due to T&D losses, plant own-use, and statistical differences.",
+      "source": "Ember Global Electricity Review 2026 (2025 data); IEA Electricity 2026",
+      "source_url": "https://ember-energy.org/latest-insights/global-electricity-review-2026/",
+      "confidence": "official"
+    },
+    "global_primary_energy_TES": {
+      "ei_2025_ed_2024_data_EJ": 592,
+      "ei_2025_ed_avg_TW_8760h": 18.77,
+      "ei_2026_ed_2025_data_EJ_approx": 602,
+      "ei_2026_ed_avg_TW_8760h": 19.09,
+      "ei_2026_ed_avg_TW_julian_365p25d": 19.076,
+      "iea_tes_approx_EJ": 650,
+      "iea_tes_avg_TW_8760h": 20.61,
+      "accounting_note": "EI 75th ed. (2026) switched to Physical Energy Content method, reporting global TES surpassed 600 EJ in 2025 (+1.7% YoY; 592 x 1.017 = 602.1 EJ approx; exact decimal table not extracted from paywalled/JS xlsx release). Divided by 8,760 h (31,536,000 s) std energy yr: 602 EJ = 19.09 TW (vs 19.076 TW using 365.25-day Julian yr = 31,557,600 s). IEA TES includes wider traditional biomass accounting (~650 EJ).",
+      "source": "Energy Institute Statistical Review of World Energy 74th (2025) & 75th (2026) eds.",
+      "source_url": "https://www.energyinst.org/statistical-review",
+      "confidence": "official"
+    },
+    "global_data_centers_2024_2030": {
+      "iea_2024_electricity_TWh": 415,
+      "iea_2024_avg_GW": 47.4,
+      "iea_2024_share_global_elec_pct": 1.5,
+      "iea_2025_electricity_TWh": 485,
+      "iea_2025_avg_GW": 55.4,
+      "est_2026_electricity_TWh_range": [530, 565],
+      "est_2026_avg_GW_range": [60.5, 64.5],
+      "nameplate_capacity_GW_note": "Industry capacity trackers cite ~104 GW (2025) -> ~132 GW (2026) installed nameplate/grid-rated capacity (peak/provisioned), roughly 2x higher than average continuous electricity draw (485 TWh / 8760 h = 55.4 GW avg).",
+      "iea_2030_base_case_TWh": 945,
+      "iea_2030_avg_GW": 107.9,
+      "source": "IEA Special Report 'Energy and AI' (April 2025) & 2025/2026 updates",
+      "source_url": "https://www.iea.org/reports/energy-and-ai",
+      "confidence": "official"
+    },
+    "earth_sunlight_and_solar_farms": {
+      "toa_sunlight_TW": 173549,
+      "toa_rounded_TW": 173000,
+      "surface_sunlight_approx_TW": 120000,
+      "utility_solar_land_use_acres_per_MW_ac": {
+        "direct_avg": 7.3,
+        "total_fenced_avg": 8.9,
+        "typical_range": [5.0, 10.0]
+      },
+      "utility_solar_nameplate_W_per_m2": [24.7, 49.4],
+      "utility_solar_capacity_factor": [0.20, 0.30],
+      "utility_solar_continuous_avg_W_per_m2": {
+        "range": [4.9, 12.4],
+        "typical_us_tracking_mid": 7.0,
+        "note": "Always distinguish nameplate W/m2 (~25-50) from capacity-factor-adjusted continuous avg W/m2 (~5-10, mid ~7 W/m2)."
+      },
+      "source": "NREL utility-scale solar land-use studies; Bolinger & Bolinger (2022)",
+      "confidence": "official"
+    },
+    "earth_biosphere_dna": {
+      "citation": "Landenmark, Forgan & Cockell (2015), 'An Estimate of the Total DNA in the Biosphere', PLOS Biology 13:e1002168",
+      "doi": "10.1371/journal.pbio.1002168",
+      "total_bp": 5.3e37,
+      "uncertainty_pm_bp": 3.6e37,
+      "total_bits": 1.06e38,
+      "total_ZB": 1.325e16,
+      "mass_tonnes_verified_dsdna": 5.72e10,
+      "paper_approx_mass_tonnes": 5.0e10,
+      "audit_warning": "5e10 metric tons = 50 BILLION tonnes (NOT 50 million!). Also note compute throughput estimate >10^24 nucleotide ops/s.",
+      "confidence": "peer-reviewed"
+    },
+    "idc_global_datasphere_and_storagesphere": {
+      "created_2025_ZB": 218.4,
+      "created_2026_ZB": 274.4,
+      "created_2030_forecast_ZB": 718.5,
+      "installed_persistent_storagesphere_mid2020s_ZB": 13.0,
+      "installed_2030_forecast_ZB": 26.0,
+      "audit_note": "CRITICAL DISTINCTION: Created DataSphere (~274 ZB/yr in 2026, mostly ephemeral) is ~21x larger than persistent installed StorageSphere (~13 ZB). Never confuse created data with stored data!",
+      "source": "IDC Global DataSphere & StorageSphere Forecasts (2025-2026)",
+      "source_url": "https://www.idc.com/",
+      "confidence": "official"
+    },
+    "global_internet_bandwidth_and_traffic": {
+      "telegeography_intl_bandwidth_Tbps": 2259,
+      "telegeography_cagr_pct": 23,
+      "itu_fixed_broadband_traffic_ZB_per_yr": 7.3,
+      "source": "TeleGeography Global Internet Geography (2026); ITU Facts and Figures",
+      "source_url": "https://blog.telegeography.com/",
+      "confidence": "official"
+    },
+    "reference_geometry_and_astronomy": {
+      "sahara_area_km2": 9.2e6,
+      "manhattan_land_area_km2": 59.1,
+      "sahara_in_manhattans": 155668,
+      "olympic_pool_m3": 2500,
+      "light_year_km": 9.46073e12,
+      "light_year_m": 9.46073e15,
+      "confidence": "derived-exact"
+    },
+    "all_humanity_combined_anchors": {
+      "at_8p2B_vs_8p3B": {
+        "brain_power_GW_8p2B": 164.0,
+        "brain_power_GW_8p3B": 166.0,
+        "brain_power_pct_of_2025_elec_gen_3p628TW": [4.52, 4.58],
+        "brain_power_vs_2025_global_DC_55p4GW": [2.96, 3.00],
+        "wm_length_light_years_at_149k_to_176k_km_8p2B": [129.1, 152.5],
+        "wm_length_light_years_at_149k_to_176k_km_8p3B": [130.7, 154.4],
+        "conscious_output_Gbps_8p2B_to_8p3B": [82.0, 83.0],
+        "conscious_output_1yr_PB_8p2B_to_8p3B": [323.5, 327.4],
+        "nict_1p02Pbps_transfer_time_seconds": [2537, 2568],
+        "nict_1p02Pbps_transfer_time_minutes": [42.3, 42.8]
+      },
+      "confidence": "derived-exact"
+    }
+  },
+  "timelines_2026_2050": {
+    "cpo_and_optical_interposers": {
+      "2026": "Commercial ramp begins: NVIDIA Spectrum-X/Quantum-X Photonics, TSMC COUPE 3.2 Tbps engines (~3-6 pJ/bit port-equiv).",
+      "2027_2030": "COUPE 6.4 Tbps (2027) scaling toward optical interposers/in-package I/O (Ayar Labs / OCI-MSA, 1-3 pJ/bit).",
+      "2030_2040": "Dense WDM + TFLN + SOA integration (>51.2 Tbps/engine); push toward 0.5-1 pJ/bit at chiplet shoreline.",
+      "2040_2050": "Asymptotic electronic transceiver floor (~0.1-0.5 pJ/bit realistic CMOS/E-O limit; still ~10^6x above 1 photon/bit unless all-optical logic/detectors mature).",
+      "confidence": "projected-range"
+    },
+    "project_silica_and_glass_archival": {
+      "2026": "Nature Feb 2026 demonstrates 4.84 TB fused silica (10.1 nJ/bit) and 2.02 TB borosilicate (8.85 nJ/bit), 25.6 Mbps/beam.",
+      "2027_2032": "Multi-beam parallel laser writers (Gbps aggregate/drive) + commodity borosilicate glass -> first hyperscale cold-archive pilots.",
+      "2032_2045": "Niche/regulatory permanent archives competing with LTO tape + glacial cloud tiers (zero migration cost over 50-100+ yr TCO).",
+      "confidence": "projected-range"
+    },
+    "enzymatic_dna_storage": {
+      "2026": "Atlas Eon 100 & DNA Script/Twist EDS 3.0 active; write costs & throughput still orders of magnitude away from $1/GB archival target.",
+      "2028_2033": "DNA Data Storage Alliance projects first commercial enterprise cold archives using CMOS-array parallel enzymatic synthesis.",
+      "2033_2045": "If throughput scales 10^4-10^6x (CMOS micro-electrode + engineered TdT) & cost reaches ~$1-10/GB, viable for exabyte-scale deep archives; unlikely to replace active flash/DRAM.",
+      "2045_2050": "Potential mature extreme-density cold tier (10^3-10^4x denser than SSD), paired with parallel nanopore direct reading.",
+      "confidence": "projected-range"
+    },
+    "non_volatile_3d_memory": {
+      "2026_2030": "BiCS9/10+ 300-400+ layer CBA NAND; MRAM/ReRAM/FeRAM embed in MCU/edge/L3/AI-CIM niches.",
+      "2030_2040": "Monolithic 3D (M3D) logic+NVM/SRAM tiers reduce off-die memory hops; ferroelectric/spin memories target sub-pJ active writes.",
+      "2040_2050": "Possible collapse of active SRAM-DRAM hierarchy for inference accelerators; cold tier remains separate (glass/DNA/tape).",
+      "confidence": "projected-range"
+    }
+  }
+}

@@ -1,0 +1,586 @@
+{
+  "meta": {
+    "schema_version": "1.0.0",
+    "audit_date": "2026-12-27",
+    "author": "fact-compute",
+    "purpose": "2025-2026 frontier-model compute & training-energy addendum addressing user question: 'why not cutting-edge models instead of Llama 3.1 & DeepSeek-V3?'",
+    "human_18yr_brain_mwh": 3.156,
+    "human_18yr_body_mwh": 15778.8,
+    "dc_pj_per_flop_anchors": {
+      "fp8_efficient_2_14": "Efficient H100/H200 FP8 (~35% MFU) or early Blackwell FP8",
+      "empirical_grok_mid_2_40": "Matches Epoch AI Grok 4 (2.23 pJ/FLOP) & Grok 3 (2.44 pJ/FLOP)",
+      "bf16_or_low_mfu_4_28": "Matches Llama 3.1 405B (BF16 H100, 4.28 pJ/FLOP) & DeepSeek-V3 pretrain pure-6ND (H800, 4.28 pJ/FLOP)"
+    },
+    "disclosure_warning": "Only Llama 3.1 405B, DeepSeek-V3, and Llama 4 Scout/Maverick disclose cumulative GPU-hours (still excluding abandoned runs, R&D sweeps, and Llama 4 Behemoth teacher). All closed-lab energy figures are Epoch AI estimates or physics-grounded FLOP bands \u2014 never direct utility meters."
+  },
+  "why_closed_labs_stopped_disclosing": [
+    "Competitive & IP secrecy: exact cluster size, MFU, token mix, and training cost reveal unit economics and roadmap lead time (OpenAI stopped after GPT-3; Anthropic never published FLOPs/GPU-hours; Google stopped after PaLM/Gemini 1).",
+    "Post-training & RL split: starting with o1/o3, DeepSeek-R1, DeepSeek-V3.2 (>10% pre-train cost), and GPT-5, huge compute moved into iterative RL rollouts, synthetic data generation, and multi-stage sweeps \u2014 making a single 'pre-training run GPU-hour' figure incomplete or misleading.",
+    "Distillation & failed runs: models like Llama 4 Scout/Maverick (7.38M H100-hr combined) were codistilled from the giant unreleased Behemoth teacher; headline numbers exclude abandoned runs, data filtering, and teacher pre-training.",
+    "Regulatory asymmetry: frameworks like the EU AI Act (1e26 FLOP threshold) require confidential reporting to regulators, not public disclosure \u2014 leaving Epoch AI's cluster/satellite/CapEx inference as the primary public benchmark."
+  ],
+  "models": [
+    {
+      "id": "llama_3_1_405b",
+      "name": "Llama 3.1 405B",
+      "lab": "Meta AI",
+      "release": "Jul 2024",
+      "architecture": "Dense Transformer (405B)",
+      "total_params_b": 405,
+      "active_params_b": 405,
+      "tokens_t": 15.6,
+      "token_source_status": "disclosed",
+      "cluster_disclosed": "16,384x H100 SXM (80GB)",
+      "gpu_hours_disclosed": 30840000.0,
+      "flops": 3.8e+25,
+      "flops_status": "disclosed",
+      "energy_method": "disclosed_gpu_hours_x_node_power",
+      "chip_gwh_est_650w": 20.05,
+      "dc_gwh_est_1466w": 45.22,
+      "vs_18yr_brain_chip": 6352,
+      "vs_18yr_brain_dc": 14329,
+      "vs_18yr_body_dc": 2866,
+      "dc_pj_per_flop": 4.28,
+      "token_ratios": {
+        "vs_lena_spoken_mid_120m": 130000,
+        "vs_realistic_reading_300m": 52000,
+        "vs_extreme_ceiling_1_23b": 12683
+      },
+      "confidence": "official",
+      "sources": [
+        {
+          "label": "Meta Llama 3 Herd of Models (arXiv:2407.21783)",
+          "url": "https://arxiv.org/abs/2407.21783"
+        },
+        {
+          "label": "Llama 3.1 405B Model Card",
+          "url": "https://huggingface.co/meta-llama/Llama-3.1-405B"
+        }
+      ]
+    },
+    {
+      "id": "deepseek_v3",
+      "name": "DeepSeek-V3",
+      "lab": "DeepSeek",
+      "release": "Dec 2024",
+      "architecture": "MoE (671B total / 37B active)",
+      "total_params_b": 671,
+      "active_params_b": 37,
+      "tokens_t": 14.8,
+      "token_source_status": "disclosed",
+      "cluster_disclosed": "2,048x H800 SXM (80GB)",
+      "gpu_hours_disclosed": 2788000.0,
+      "gpu_hours_pretrain_only": 2664000.0,
+      "flops_6nd_pretrain": 3.2856e+24,
+      "flops_status": "derived_6nd_active",
+      "energy_method": "disclosed_gpu_hours_x_node_power",
+      "chip_gwh_est_650w": 1.81,
+      "dc_gwh_est_1466w": 4.09,
+      "vs_18yr_brain_chip": 574,
+      "vs_18yr_brain_dc": 1295,
+      "vs_18yr_body_dc": 259,
+      "pretrain_only_chip_gwh": 1.73,
+      "pretrain_only_dc_gwh": 3.91,
+      "pretrain_only_dc_pj_per_flop_6nd": 4.28,
+      "token_ratios": {
+        "vs_lena_spoken_mid_120m": 123333,
+        "vs_realistic_reading_300m": 49333,
+        "vs_extreme_ceiling_1_23b": 12033
+      },
+      "confidence": "official",
+      "sources": [
+        {
+          "label": "DeepSeek-V3 Technical Report (arXiv:2412.19437)",
+          "url": "https://arxiv.org/abs/2412.19437"
+        }
+      ]
+    },
+    {
+      "id": "grok_3",
+      "name": "Grok 3",
+      "lab": "xAI",
+      "release": "Feb 2025",
+      "architecture": "Undisclosed (frontier dense/MoE)",
+      "total_params_b": null,
+      "active_params_b": null,
+      "tokens_t": null,
+      "token_source_status": "undisclosed",
+      "cluster_disclosed": "Colossus Phase 1: ~80,000-100,000 H100 (built in 122 d); Epoch est. ~80k H100, 90 d",
+      "gpu_hours_disclosed": null,
+      "flops": 3.5e+26,
+      "flops_status": "epoch_ai_estimate",
+      "epoch_power_mw_est": 110.0,
+      "epoch_duration_days_est": 90.0,
+      "dc_gwh_epoch_implied": 237.6,
+      "vs_18yr_brain_dc": 75291,
+      "vs_18yr_body_dc": 15058,
+      "implied_dc_pj_per_flop": 2.44,
+      "energy_method": "epoch_ai_110mw_x_90d",
+      "energy_physics_band_check": {
+        "pj_per_flop_band": [
+          2.14,
+          2.4,
+          4.28
+        ],
+        "dc_gwh_band": [
+          208.06,
+          233.33,
+          416.11
+        ],
+        "vs_18yr_brain_band": [
+          65929,
+          73939,
+          131858
+        ]
+      },
+      "note": "First model in Epoch AI's database decisively past 1e26 FLOPs (~9.2x Llama 3.1 405B FLOPs!).",
+      "confidence": "third-party-est",
+      "sources": [
+        {
+          "label": "Epoch AI Notable AI Models / Grok 3 (~3.5e26 FLOP, ~110 MW, 90 d)",
+          "url": "https://epoch.ai/data/notable-ai-models"
+        }
+      ]
+    },
+    {
+      "id": "gpt_4_5",
+      "name": "GPT-4.5",
+      "lab": "OpenAI",
+      "release": "Feb 2025",
+      "architecture": "Undisclosed (large unsupervised pre-train)",
+      "total_params_b": null,
+      "active_params_b": null,
+      "tokens_t": null,
+      "token_source_status": "undisclosed",
+      "cluster_disclosed": "Undisclosed (Microsoft Azure H100/H200 clusters)",
+      "gpu_hours_disclosed": null,
+      "flops": 3.8e+26,
+      "flops_status": "epoch_ai_estimate",
+      "epoch_duration_days_est": 125.0,
+      "energy_method": "estimated_from_epoch_flops_band",
+      "pj_per_flop_band": [
+        2.14,
+        2.4,
+        4.28
+      ],
+      "dc_gwh_band": [
+        225.89,
+        253.33,
+        451.78
+      ],
+      "vs_18yr_brain_band": [
+        71580,
+        80276,
+        143160
+      ],
+      "note": "Exact electricity/power NOT disclosed and NOT metered publicly; GWh band assumes 2.14-4.28 pJ/FLOP DC-level (FP8 efficient to BF16/low-MFU anchor). Equals 10x Llama 3.1 405B FLOPs.",
+      "confidence": "third-party-est",
+      "sources": [
+        {
+          "label": "Epoch AI Notable AI Models / GPT-4.5 (~3.8e26 FLOP, ~125 d)",
+          "url": "https://epoch.ai/data/notable-ai-models"
+        }
+      ]
+    },
+    {
+      "id": "grok_4",
+      "name": "Grok 4",
+      "lab": "xAI",
+      "release": "Jul 2025",
+      "architecture": "Undisclosed (heavy RL + pre-train)",
+      "total_params_b": null,
+      "active_params_b": null,
+      "tokens_t": null,
+      "token_source_status": "undisclosed",
+      "cluster_disclosed": "Colossus expanded: 200,000 Hopper GPUs (e.g., H100/H200 mix)",
+      "gpu_hours_disclosed": null,
+      "flops": 5e+26,
+      "flops_status": "epoch_ai_estimate",
+      "dc_gwh_epoch_est": 310.0,
+      "vs_18yr_brain_dc": 98233,
+      "vs_18yr_body_dc": 19647,
+      "implied_dc_pj_per_flop": 2.23,
+      "epoch_cost_est_usd_m": 490,
+      "epoch_water_est_liters_m": 750,
+      "epoch_co2e_est_tonnes": 150000,
+      "energy_method": "epoch_ai_resource_footprint_report",
+      "note": "Epoch AI's 'What did it take to train Grok 4?' estimates 310 GWh (~98,233x one 18-yr human brain; ~6.9x Llama 3.1 405B DC energy; 2.23 pJ/FLOP DC-level, consistent with FP8 on Hopper/H200!), $490M, ~750M L water (incl. turbine/cooling), ~150k tCO2e. Note: Epoch's '4,000 Americans' analogy reflects total primary/life-cycle context (310 GWh electricity alone covers ~29,500 average US homes at 10.5 MWh/yr!).",
+      "confidence": "third-party-est",
+      "sources": [
+        {
+          "label": "Epoch AI: What did it take to train Grok 4? (310 GWh, $490M, 750M L, 150k tCO2e)",
+          "url": "https://epoch.ai/data-insights/grok-4-training-resources",
+          "url_status": "slug unexpanded from vertex redirect; check epoch.ai"
+        },
+        {
+          "label": "Epoch AI Notable AI Models / Grok 4 (5.0e26 FLOP)",
+          "url": "https://epoch.ai/data/notable-ai-models"
+        }
+      ]
+    },
+    {
+      "id": "gpt_5",
+      "name": "GPT-5",
+      "lab": "OpenAI",
+      "release": "2025",
+      "architecture": "Undisclosed (leaner pre-train + heavy RL/post-train)",
+      "total_params_b": null,
+      "active_params_b": null,
+      "tokens_t": null,
+      "token_source_status": "undisclosed",
+      "cluster_disclosed": "Undisclosed",
+      "gpu_hours_disclosed": null,
+      "flops_range_epoch": [
+        5e+25,
+        6.6e+25
+      ],
+      "flops": 5.8e+25,
+      "flops_status": "epoch_ai_estimate",
+      "energy_method": "estimated_from_epoch_flops_band",
+      "energy_low_flops_5e25": {
+        "pj_per_flop_band": [
+          2.14,
+          2.4,
+          4.28
+        ],
+        "dc_gwh_band": [
+          29.72,
+          33.33,
+          59.44
+        ],
+        "vs_18yr_brain_band": [
+          9418,
+          10563,
+          18837
+        ]
+      },
+      "energy_high_flops_6_6e25": {
+        "pj_per_flop_band": [
+          2.14,
+          2.4,
+          4.28
+        ],
+        "dc_gwh_band": [
+          39.23,
+          44.0,
+          78.47
+        ],
+        "vs_18yr_brain_band": [
+          12432,
+          13943,
+          24865
+        ]
+      },
+      "dc_gwh_combined_range": [
+        29.7,
+        78.5
+      ],
+      "vs_18yr_brain_combined_range": [
+        9418,
+        24865
+      ],
+      "note": "Epoch AI famously highlighted that GPT-5 appears to use ~6-8x LESS total compute than GPT-4.5 (5-6.6e25 vs 3.8e26 FLOPs) because OpenAI shifted scaling into RL/post-training and reasoning efficiency (o1/o3 lineage; o3 scaled RL compute ~10x over o1).",
+      "confidence": "third-party-est",
+      "sources": [
+        {
+          "label": "Epoch AI Notable AI Models / GPT-5 compute analysis",
+          "url": "https://epoch.ai/data/notable-ai-models"
+        }
+      ]
+    },
+    {
+      "id": "llama_4_scout",
+      "name": "Llama 4 Scout",
+      "lab": "Meta AI",
+      "release": "Apr 2025",
+      "architecture": "Multimodal MoE (109B total / 17B active, 16 experts, 10M ctx)",
+      "total_params_b": 109,
+      "active_params_b": 17,
+      "tokens_t": 40.0,
+      "token_source_status": "disclosed",
+      "cluster_disclosed": "NVIDIA H100 (80GB)",
+      "gpu_hours_disclosed": 5000000.0,
+      "flops_6nd_active": 4.08e+24,
+      "flops_status": "derived_6nd_active",
+      "energy_method": "disclosed_gpu_hours_x_node_power",
+      "chip_gwh_est_650w": 3.25,
+      "dc_gwh_est_1466w": 7.33,
+      "vs_18yr_brain_chip": 1030,
+      "vs_18yr_brain_dc": 2323,
+      "vs_18yr_body_dc": 465,
+      "token_ratios": {
+        "vs_lena_spoken_mid_120m": 333333,
+        "vs_realistic_reading_300m": 133333,
+        "vs_extreme_ceiling_1_23b": 32520
+      },
+      "note": "Disclosed 5.0M H100 GPU-hrs (likely incl. codistillation/multimodal encoder/10M-ctx stages; pure 6*17B*40T = 4.08e24 FLOPs gives only ~11.5% FP8 MFU on H100 SXM, confirming vision + context + distillation overhead!).",
+      "confidence": "official",
+      "sources": [
+        {
+          "label": "Meta Llama 4 Official Model Card (Scout & Maverick)",
+          "url": "https://github.com/meta-llama/llama-models"
+        }
+      ]
+    },
+    {
+      "id": "llama_4_maverick",
+      "name": "Llama 4 Maverick",
+      "lab": "Meta AI",
+      "release": "Apr 2025",
+      "architecture": "Multimodal MoE (~400B total / 17B active, 128 experts, 1M ctx)",
+      "total_params_b": 400,
+      "active_params_b": 17,
+      "tokens_t": 22.0,
+      "token_source_status": "disclosed",
+      "cluster_disclosed": "NVIDIA H100 (80GB)",
+      "gpu_hours_disclosed": 2380000.0,
+      "flops_6nd_active": 2.244e+24,
+      "flops_status": "derived_6nd_active",
+      "energy_method": "disclosed_gpu_hours_x_node_power",
+      "chip_gwh_est_650w": 1.55,
+      "dc_gwh_est_1466w": 3.49,
+      "vs_18yr_brain_chip": 490,
+      "vs_18yr_brain_dc": 1106,
+      "vs_18yr_body_dc": 221,
+      "token_ratios": {
+        "vs_lena_spoken_mid_120m": 183333,
+        "vs_realistic_reading_300m": 73333,
+        "vs_extreme_ceiling_1_23b": 17886
+      },
+      "note": "Disclosed 2.38M H100 GPU-hrs (~3.49 GWh DC = ~1,106x one 18-yr brain!). Notice Scout + Maverick together = 7.38M H100-hr \u2014 distilled FROM unreleased teacher Llama 4 Behemoth (whose huge training cost is excluded!).",
+      "confidence": "official",
+      "sources": [
+        {
+          "label": "Meta Llama 4 Official Model Card (Scout & Maverick)",
+          "url": "https://github.com/meta-llama/llama-models"
+        }
+      ]
+    },
+    {
+      "id": "llama_4_behemoth",
+      "name": "Llama 4 Behemoth (Teacher \u2014 Never Released)",
+      "lab": "Meta AI",
+      "release": "Previewed Apr 2025; shelved / unreleased as of late 2026",
+      "architecture": "Multimodal MoE (~2T total / 288B active, 16 experts)",
+      "total_params_b": 2000,
+      "active_params_b": 288,
+      "tokens_t": 30.0,
+      "token_source_status": "disclosed_mixture_gt_30t",
+      "cluster_disclosed": "32,000x H100-class GPUs, FP8, ~390 TFLOPS/GPU reported",
+      "gpu_hours_disclosed": null,
+      "flops_6nd_active": 5.184e+25,
+      "flops_status": "derived_6nd_active_lower_bound",
+      "energy_method": "estimated_from_6nd_flops_band",
+      "pj_per_flop_band": [
+        2.14,
+        2.4,
+        4.28
+      ],
+      "dc_gwh_band": [
+        30.82,
+        34.56,
+        61.63
+      ],
+      "vs_18yr_brain_band": [
+        9765,
+        10951,
+        19530
+      ],
+      "token_ratios": {
+        "vs_lena_spoken_mid_120m": 250000,
+        "vs_realistic_reading_300m": 100000,
+        "vs_extreme_ceiling_1_23b": 24390
+      },
+      "note": "390 TFLOPS/GPU FP8 ~ 19.7% MFU on H100 SXM (1,979 TF). 6*288B*30T = 5.18e25 FLOPs -> ~30.8-61.6 GWh DC (~9,770-19,520x 18-yr brain). Public weights were never shipped after reported MoE scaling/cost hurdles.",
+      "confidence": "third-party-est",
+      "sources": [
+        {
+          "label": "Meta Llama 4 announcement (32k GPUs, 390 TF/GPU, >30T tok)",
+          "url": "https://ai.meta.com/blog/llama-4-multimodal-intelligence/"
+        }
+      ]
+    },
+    {
+      "id": "qwen3_235b_a22b",
+      "name": "Qwen3-235B-A22B",
+      "lab": "Alibaba Qwen",
+      "release": "May 2025",
+      "architecture": "MoE (235B total / 22B active)",
+      "total_params_b": 235,
+      "active_params_b": 22,
+      "tokens_t": 36.0,
+      "token_source_status": "disclosed",
+      "cluster_disclosed": "Undisclosed (GPU-hrs NOT published for base pre-train)",
+      "gpu_hours_disclosed": null,
+      "flops_6nd_active": 4.752e+24,
+      "flops_status": "derived_6nd_active_lower_bound",
+      "energy_method": "estimated_from_6nd_flops_band",
+      "pj_per_flop_band": [
+        2.14,
+        2.4,
+        4.28
+      ],
+      "dc_gwh_band": [
+        2.82,
+        3.17,
+        5.65
+      ],
+      "vs_18yr_brain_band": [
+        895,
+        1004,
+        1790
+      ],
+      "token_ratios": {
+        "vs_lena_spoken_mid_120m": 300000,
+        "vs_realistic_reading_300m": 120000,
+        "vs_extreme_ceiling_1_23b": 29268
+      },
+      "note": "Report (arXiv:2505.09388) discloses 36T tokens (119 languages), 235B/22B MoE, and small-model post-training ablations, NOT cumulative base GPU-hours. 6*22B*36T = 4.75e24 FLOPs is a lower bound (excl. attention & post-training).",
+      "confidence": "third-party-est",
+      "sources": [
+        {
+          "label": "Qwen3 Technical Report (arXiv:2505.09388)",
+          "url": "https://arxiv.org/abs/2505.09388"
+        }
+      ]
+    },
+    {
+      "id": "kimi_k2",
+      "name": "Kimi K2",
+      "lab": "Moonshot AI",
+      "release": "Jul 2025",
+      "architecture": "MoE (1T total / 32B active, 384 experts, MLA)",
+      "total_params_b": 1000,
+      "active_params_b": 32,
+      "tokens_t": 15.5,
+      "token_source_status": "disclosed",
+      "cluster_disclosed": "NVIDIA H800 cluster (8x 400Gbps RoCE); GPU-hrs NOT disclosed",
+      "gpu_hours_disclosed": null,
+      "flops_6nd_active": 2.976e+24,
+      "flops_status": "derived_6nd_active_lower_bound",
+      "energy_method": "estimated_from_6nd_flops_band",
+      "pj_per_flop_band": [
+        2.14,
+        2.4,
+        4.28
+      ],
+      "dc_gwh_band": [
+        1.77,
+        1.98,
+        3.54
+      ],
+      "vs_18yr_brain_band": [
+        561,
+        629,
+        1121
+      ],
+      "token_ratios": {
+        "vs_lena_spoken_mid_120m": 129167,
+        "vs_realistic_reading_300m": 51667,
+        "vs_extreme_ceiling_1_23b": 12602
+      },
+      "note": "Report (arXiv:2507.20534) discloses 1T/32B MoE, 15.5T tokens, MuonClip optimizer, and H800 cluster topology \u2014 NOT total GPU-hours. 6*32B*15.5T = 2.98e24 FLOPs lower bound (~1.77-3.54 GWh DC).",
+      "confidence": "third-party-est",
+      "sources": [
+        {
+          "label": "Kimi K2: Open Agentic Intelligence (arXiv:2507.20534)",
+          "url": "https://arxiv.org/abs/2507.20534"
+        }
+      ]
+    },
+    {
+      "id": "deepseek_v3_2",
+      "name": "DeepSeek-V3.2",
+      "lab": "DeepSeek",
+      "release": "Dec 2025",
+      "architecture": "MoE (~671-685B total / 37B active, DeepSeek Sparse Attention)",
+      "total_params_b": 671,
+      "active_params_b": 37,
+      "tokens_t": null,
+      "token_source_status": "undisclosed_total_post_train_budget_gt_10pct",
+      "cluster_disclosed": "Undisclosed (continues from V3 base lineage)",
+      "gpu_hours_disclosed": null,
+      "flops": null,
+      "flops_status": "undisclosed",
+      "note": "Report (arXiv:2512.02556) notably discloses post-training RL compute EXCEEDS 10% of pre-training cost (up from 5K/2,664K = 0.19% in V3!), highlighting the 2025-2026 shift to RL-heavy budgets. DeepSeek-R1 (Jan 2025) also built on V3 base without disclosing full RL GPU-hours.",
+      "confidence": "official",
+      "sources": [
+        {
+          "label": "DeepSeek-V3.2 Technical Report (arXiv:2512.02556)",
+          "url": "https://arxiv.org/abs/2512.02556"
+        }
+      ]
+    },
+    {
+      "id": "deepseek_v4_pro_and_flash",
+      "name": "DeepSeek-V4-Pro / DeepSeek-V4-Flash",
+      "lab": "DeepSeek",
+      "release": "Apr/Jun 2026",
+      "architecture": "Hybrid CSA+HCA MoE (Pro: 1.6T / 49B active; Flash: 284B / 13B active; 1M ctx; FP4/FP8)",
+      "pro": {
+        "total_params_b": 1600,
+        "active_params_b": 49,
+        "tokens_t": 33.0,
+        "flops_6nd_active": 9.702e+24,
+        "pj_per_flop_band": [
+          2.14,
+          2.4,
+          4.28
+        ],
+        "dc_gwh_band": [
+          5.77,
+          6.47,
+          11.53
+        ],
+        "vs_18yr_brain_band": [
+          1828,
+          2050,
+          3655
+        ],
+        "token_ratios": {
+          "vs_lena_spoken_mid_120m": 275000,
+          "vs_realistic_reading_300m": 110000,
+          "vs_extreme_ceiling_1_23b": 26829
+        }
+      },
+      "flash": {
+        "total_params_b": 284,
+        "active_params_b": 13,
+        "tokens_t": 32.0,
+        "flops_6nd_active": 2.496e+24,
+        "pj_per_flop_band": [
+          2.14,
+          2.4,
+          4.28
+        ],
+        "dc_gwh_band": [
+          1.48,
+          1.66,
+          2.97
+        ],
+        "vs_18yr_brain_band": [
+          470,
+          527,
+          940
+        ],
+        "token_ratios": {
+          "vs_lena_spoken_mid_120m": 266667,
+          "vs_realistic_reading_300m": 106667,
+          "vs_extreme_ceiling_1_23b": 26016
+        }
+      },
+      "token_source_status": "disclosed",
+      "gpu_hours_disclosed": null,
+      "flops_status": "derived_6nd_active_lower_bound",
+      "energy_method": "estimated_from_6nd_flops_band_fp4_note",
+      "note": "arXiv:2606.19348 discloses Pro (~1.6T/49B, 33T tok) and Flash (284B/13B, 32T tok) using FP4 MoE expert weights + FP8 pipelines and Muon optimizer (GPU-hours undisclosed). Pure 6ND lower-bound: Pro = 9.70e24 FLOPs (~5.77-11.53 GWh DC; could be lower if FP4 halves energy per FLOP!), Flash = 2.50e24 FLOPs (~1.48-2.97 GWh DC).",
+      "confidence": "third-party-est",
+      "sources": [
+        {
+          "label": "DeepSeek-V4: Towards Highly Efficient Million-Token Context Intelligence (arXiv:2606.19348)",
+          "url": "https://arxiv.org/abs/2606.19348"
+        }
+      ]
+    }
+  ]
+}
